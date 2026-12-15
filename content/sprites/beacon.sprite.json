@@ -1,0 +1,21 @@
+{
+  "image": "beacon.png",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "animations": {
+    "idle": {
+      "frames": [
+        0,
+        1
+      ],
+      "ms": 350
+    },
+    "walk": {
+      "frames": [
+        0,
+        1
+      ],
+      "ms": 350
+    }
+  }
+}

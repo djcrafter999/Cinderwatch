@@ -192,6 +192,16 @@ const flameA = ['.......y........', '......oy........', '.....ooy.o......', '...
 const flameB = ['................', '........y.......', '.....o.yo.......', '.....ooyoo......', '....roywyo......', '....oyywyor.....', '....roywwor.....', '.....rooor......'];
 draw((t) => beacon(t, flameA)); // 9 beacon, flame 1
 draw((t) => beacon(t, flameB)); // 10 beacon, flame 2
+// The beacon players feed is an entity, so it has a sprite without the paving.
+const brazier = new Canvas(32, 16);
+[flameA, flameB].forEach((flame, i) => {
+  const x = i * 16;
+  brazier.ellipse(x + 7.5, 10.5, 6, 4.5, '#3a3638');
+  brazier.ellipse(x + 7.5, 9.5, 5, 3.5, '#57525a');
+  brazier.ellipse(x + 7.5, 9, 4, 2.5, '#b8401c');
+  brazier.art(x, 0, flame, { r: '#d9531e', o: '#f58a2a', y: '#ffd35c', w: '#fff3c0' });
+});
+brazier.save('sprites/beacon.png');
 draw((t) => { // 11 way down or out
   cave(t, 11);
   t.ellipse(7.5, 8.5, 7.4, 6.8, '#8c3b22');

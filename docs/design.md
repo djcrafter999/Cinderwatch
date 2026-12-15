@@ -51,8 +51,22 @@ needed at the gate. Everyone gets a chat line when the dark comes, when the
 stalkers come and when it is over. All of them vanish when the light is back.
 
 Shades keep away from the road on their own, so a new player can still reach
-the Warren on a clear night. Stalkers roam across it. Nothing comes inside
-the walls yet.
+the Warren on a clear night. Stalkers roam across it. They come inside
+the walls only when the beacon is low.
+
+## The beacon
+
+The beacon's fuel sets how far its light reaches: 14 tiles when full, 5 when
+empty. Nothing comes out of the dark inside that light. Full, it covers the
+whole yard up to the gate. Below about a third the light no longer covers
+the yard, and at night or in a storm one Shade, then two, come out inside
+the walls. Feeding it drives them out again.
+
+- A full beacon burns for 80 real minutes, two game days. It only burns
+  while somebody is online. A new world starts at 60%.
+- Players feed it by talking to it: an ember shard gives 5%, a cinder heart
+  40%. Finishing Feed the Beacon burns what the warden was given (55%).
+- Chat warns everyone when it falls below 34%.
 
 ## People
 
@@ -106,7 +120,7 @@ She drops one heart per kill, so a group takes turns finishing the quest.
 
 The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`,
 `weather`, and the game's own `nightwatch` (`modules/nightwatch`): night,
-storms, lanterns and the shadow creatures. Every player starts with
+storms, lanterns, the beacon and the shadow creatures. Every player starts with
 Firebolt. Both maps are shared by everyone.
 
 ## Art

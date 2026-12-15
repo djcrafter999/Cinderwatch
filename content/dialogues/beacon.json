@@ -1,0 +1,568 @@
+{
+  "npc": "cinderwatch:beacon",
+  "start": [
+    {
+      "if": [
+        {
+          "check": "nightwatch:fuel",
+          "args": {
+            "min": 0.95
+          }
+        }
+      ],
+      "to": "full"
+    },
+    {
+      "if": [
+        {
+          "check": "nightwatch:fuel",
+          "args": {
+            "min": 0.34
+          }
+        }
+      ],
+      "to": "steady"
+    },
+    {
+      "if": [
+        {
+          "check": "nightwatch:fuel",
+          "args": {
+            "min": 0.01
+          }
+        }
+      ],
+      "to": "low"
+    },
+    {
+      "to": "out"
+    }
+  ],
+  "nodes": {
+    "full": {
+      "text": "The beacon roars. It will not take any more, and its light reaches every wall."
+    },
+    "steady": {
+      "text": "The beacon burns steadily. Ember shards and cinder hearts would keep it that way.",
+      "choices": [
+        {
+          "text": "Feed it an ember shard.",
+          "if": [
+            {
+              "item": "cinderwatch:ember_shard"
+            }
+          ],
+          "do": [
+            {
+              "run": "nightwatch:feed",
+              "args": {
+                "item": "cinderwatch:ember_shard",
+                "count": 1
+              }
+            }
+          ],
+          "to": [
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.95
+                  }
+                }
+              ],
+              "to": "full"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.34
+                  }
+                }
+              ],
+              "to": "steady"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.01
+                  }
+                }
+              ],
+              "to": "low"
+            },
+            {
+              "to": "out"
+            }
+          ]
+        },
+        {
+          "text": "Feed it five ember shards.",
+          "if": [
+            {
+              "item": "cinderwatch:ember_shard",
+              "count": 5
+            }
+          ],
+          "do": [
+            {
+              "run": "nightwatch:feed",
+              "args": {
+                "item": "cinderwatch:ember_shard",
+                "count": 5
+              }
+            }
+          ],
+          "to": [
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.95
+                  }
+                }
+              ],
+              "to": "full"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.34
+                  }
+                }
+              ],
+              "to": "steady"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.01
+                  }
+                }
+              ],
+              "to": "low"
+            },
+            {
+              "to": "out"
+            }
+          ]
+        },
+        {
+          "text": "Feed it a cinder heart.",
+          "if": [
+            {
+              "item": "cinderwatch:cinder_heart"
+            }
+          ],
+          "do": [
+            {
+              "run": "nightwatch:feed",
+              "args": {
+                "item": "cinderwatch:cinder_heart",
+                "count": 1
+              }
+            }
+          ],
+          "to": [
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.95
+                  }
+                }
+              ],
+              "to": "full"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.34
+                  }
+                }
+              ],
+              "to": "steady"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.01
+                  }
+                }
+              ],
+              "to": "low"
+            },
+            {
+              "to": "out"
+            }
+          ]
+        },
+        {
+          "text": "Leave it."
+        }
+      ]
+    },
+    "low": {
+      "text": "The beacon is low. Its light no longer reaches the walls, and the dark is coming in behind it.",
+      "choices": [
+        {
+          "text": "Feed it an ember shard.",
+          "if": [
+            {
+              "item": "cinderwatch:ember_shard"
+            }
+          ],
+          "do": [
+            {
+              "run": "nightwatch:feed",
+              "args": {
+                "item": "cinderwatch:ember_shard",
+                "count": 1
+              }
+            }
+          ],
+          "to": [
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.95
+                  }
+                }
+              ],
+              "to": "full"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.34
+                  }
+                }
+              ],
+              "to": "steady"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.01
+                  }
+                }
+              ],
+              "to": "low"
+            },
+            {
+              "to": "out"
+            }
+          ]
+        },
+        {
+          "text": "Feed it five ember shards.",
+          "if": [
+            {
+              "item": "cinderwatch:ember_shard",
+              "count": 5
+            }
+          ],
+          "do": [
+            {
+              "run": "nightwatch:feed",
+              "args": {
+                "item": "cinderwatch:ember_shard",
+                "count": 5
+              }
+            }
+          ],
+          "to": [
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.95
+                  }
+                }
+              ],
+              "to": "full"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.34
+                  }
+                }
+              ],
+              "to": "steady"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.01
+                  }
+                }
+              ],
+              "to": "low"
+            },
+            {
+              "to": "out"
+            }
+          ]
+        },
+        {
+          "text": "Feed it a cinder heart.",
+          "if": [
+            {
+              "item": "cinderwatch:cinder_heart"
+            }
+          ],
+          "do": [
+            {
+              "run": "nightwatch:feed",
+              "args": {
+                "item": "cinderwatch:cinder_heart",
+                "count": 1
+              }
+            }
+          ],
+          "to": [
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.95
+                  }
+                }
+              ],
+              "to": "full"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.34
+                  }
+                }
+              ],
+              "to": "steady"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.01
+                  }
+                }
+              ],
+              "to": "low"
+            },
+            {
+              "to": "out"
+            }
+          ]
+        },
+        {
+          "text": "Leave it."
+        }
+      ]
+    },
+    "out": {
+      "text": "Only a red glow is left. Ember shards would bring it back.",
+      "choices": [
+        {
+          "text": "Feed it an ember shard.",
+          "if": [
+            {
+              "item": "cinderwatch:ember_shard"
+            }
+          ],
+          "do": [
+            {
+              "run": "nightwatch:feed",
+              "args": {
+                "item": "cinderwatch:ember_shard",
+                "count": 1
+              }
+            }
+          ],
+          "to": [
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.95
+                  }
+                }
+              ],
+              "to": "full"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.34
+                  }
+                }
+              ],
+              "to": "steady"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.01
+                  }
+                }
+              ],
+              "to": "low"
+            },
+            {
+              "to": "out"
+            }
+          ]
+        },
+        {
+          "text": "Feed it five ember shards.",
+          "if": [
+            {
+              "item": "cinderwatch:ember_shard",
+              "count": 5
+            }
+          ],
+          "do": [
+            {
+              "run": "nightwatch:feed",
+              "args": {
+                "item": "cinderwatch:ember_shard",
+                "count": 5
+              }
+            }
+          ],
+          "to": [
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.95
+                  }
+                }
+              ],
+              "to": "full"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.34
+                  }
+                }
+              ],
+              "to": "steady"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.01
+                  }
+                }
+              ],
+              "to": "low"
+            },
+            {
+              "to": "out"
+            }
+          ]
+        },
+        {
+          "text": "Feed it a cinder heart.",
+          "if": [
+            {
+              "item": "cinderwatch:cinder_heart"
+            }
+          ],
+          "do": [
+            {
+              "run": "nightwatch:feed",
+              "args": {
+                "item": "cinderwatch:cinder_heart",
+                "count": 1
+              }
+            }
+          ],
+          "to": [
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.95
+                  }
+                }
+              ],
+              "to": "full"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.34
+                  }
+                }
+              ],
+              "to": "steady"
+            },
+            {
+              "if": [
+                {
+                  "check": "nightwatch:fuel",
+                  "args": {
+                    "min": 0.01
+                  }
+                }
+              ],
+              "to": "low"
+            },
+            {
+              "to": "out"
+            }
+          ]
+        },
+        {
+          "text": "Leave it."
+        }
+      ]
+    }
+  }
+}
