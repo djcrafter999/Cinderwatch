@@ -1,7 +1,7 @@
 {
   "image": "ash.png",
   "columns": 8,
-  "count": 17,
+  "count": 26,
   "tiles": {
     "4": {
       "blocksMove": true,
@@ -57,6 +57,58 @@
           "intensity": 0.55
         }
       }
+    },
+    "18": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "19": {
+      "blocksMove": true,
+      "blocksSight": true,
+      "properties": {
+        "light": {
+          "radius": 5,
+          "color": "#8fe0d0",
+          "flicker": 0.05,
+          "intensity": 0.6
+        }
+      }
+    },
+    "20": {
+      "blocksMove": true,
+      "properties": {
+        "light": {
+          "radius": 3,
+          "color": "#ff7a2c",
+          "flicker": 0.08,
+          "intensity": 0.6
+        }
+      },
+      "animation": [
+        {
+          "tile": 20,
+          "ms": 600
+        },
+        {
+          "tile": 21,
+          "ms": 600
+        }
+      ]
+    },
+    "21": {
+      "blocksMove": true,
+      "properties": {
+        "light": {
+          "radius": 3,
+          "color": "#ff7a2c",
+          "flicker": 0.08,
+          "intensity": 0.6
+        }
+      }
+    },
+    "23": {
+      "blocksMove": true,
+      "blocksSight": true
     }
   }
 }

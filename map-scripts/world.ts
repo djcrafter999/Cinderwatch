@@ -1,8 +1,9 @@
 import type { MapBuilder } from '@flagstone-engine/schema';
 
 /**
- * Builds the maps from nothing: Cinderwatch Outpost (`outpost`) and the
- * Ash-Warren (`ash_warren`) under the waste east of it, joined by portals.
+ * Builds the maps from nothing: Cinderwatch Outpost (`outpost`) and, under
+ * the waste east of it, the Ash-Warren (`ash_warren`), the Sunken Works
+ * (`sunken_works`) and the Ember Deep (`ember_deep`), joined by portals.
  *
  * The files in content/maps/ are this script's output. To change the maps,
  * edit this script, delete content/maps/ and run:
@@ -25,8 +26,21 @@ const ROCK = 14;
 const EMBER_VEIN = 15;
 const BONES = 16;
 const LANTERN = 17;
+const WORKS_FLOOR = 18;
+const WORKS_WALL = 19;
+const WORKS_LAMP = 20;
+const SLAG = 21;
+const DEEP_FLOOR = 23;
+const DEEP_ROCK = 24;
+const WORKS_BONES = 25;
+const DEEP_BONES = 26;
 
 const layers = [{ id: 'ground', pass: 'ground' as const }];
+
+/** A faint glow on a way up or down, so it can be found in the dark. */
+const glow = (map: ReturnType<MapBuilder['newMap']>, id: string, x: number, y: number): void => {
+  map.place({ id, type: 'light', x, y, props: { radius: 3, color: '#ffcf8a', intensity: 0.6, flicker: 0.1 } });
+};
 
 function buildOutpost(b: MapBuilder): void {
   const map = b.newMap('outpost', { width: 38, height: 26, tilesets: ['cinderwatch:ash'], layers });
@@ -109,12 +123,16 @@ function buildWarren(b: MapBuilder): void {
   chamber(30, 12, 10, 9); // the ember gallery
   map.rect(34, 9, 1, 3, CAVE); // one tile wide: a place to hold
   chamber(29, 2, 11, 7); // the brood den
+  map.rect(40, 5, 1, 6, CAVE); // behind her: the way down
   // Two pillars to fight around in the crossways.
   map.rect(17, 14, 1, 1, ROCK).rect(20, 17, 1, 1, ROCK);
   map.scatter(BONES, { count: 26, seed: 5, onTile: CAVE });
 
   map.set(2, 16, TUNNEL_MOUTH);
   map.place({ id: 'to_outpost', type: 'portal', x: 2, y: 16, props: { to: { map: 'cinderwatch:outpost', x: 34, y: 13 } } });
+  map.set(40, 10, TUNNEL_MOUTH);
+  glow(map, 'way_down', 40, 10);
+  map.place({ id: 'to_works', type: 'portal', x: 40, y: 10, props: { to: { map: 'cinderwatch:sunken_works', x: 3, y: 6 } } });
   const spawner = (id: string, npc: string, x: number, y: number, count: number, radius: number, respawnMs: number): void => {
     map.place({ id, type: 'npc_spawner', x, y, props: { npc: `cinderwatch:${npc}`, count, radius, respawnMs } });
   };
@@ -126,8 +144,79 @@ function buildWarren(b: MapBuilder): void {
   spawner('broodmother', 'broodmother', 34, 4, 1, 0, 120000);
 }
 
+/** Floor 2: halls somebody built here long before the outpost. Two ways round to the shaft. */
+function buildWorks(b: MapBuilder): void {
+  const map = b.newMap('sunken_works', { width: 48, height: 34, tilesets: ['cinderwatch:ash'], layers });
+  map.props({ properties: { lighting: { ambient: '#12151a' } } });
+  map.fill(ROCK).scatter(EMBER_VEIN, { count: 14, seed: 21, onTile: ROCK });
+  const hall = (x: number, y: number, w: number, h: number): void => {
+    map.room(x, y, w, h, { floor: WORKS_FLOOR, wall: WORKS_WALL });
+  };
+  const each = (tile: number, spots: readonly (readonly [number, number])[]): void => {
+    for (const [x, y] of spots) map.set(x, y, tile);
+  };
+  hall(12, 2, 17, 12); // the pillar hall
+  hall(33, 2, 13, 11); // the furnace room
+  hall(13, 18, 16, 13); // the cistern walk
+  hall(2, 17, 8, 12); // the bunks: a dead end
+  hall(33, 17, 13, 14); // the shaft hall
+
+  // The break in from the Warren, and the passages. A passage two wide is open ground, one wide can be held.
+  map.rect(3, 4, 5, 5, CAVE).rect(2, 5, 7, 3, CAVE).rect(9, 6, 4, 2, CAVE);
+  map.rect(28, 7, 6, 2, WORKS_FLOOR); // pillar hall to furnace room
+  map.rect(20, 13, 2, 6, WORKS_FLOOR); // pillar hall to cistern walk
+  map.rect(9, 24, 5, 1, WORKS_FLOOR); // cistern walk to bunks
+  map.rect(28, 24, 6, 1, WORKS_FLOOR); // cistern walk to shaft hall
+  map.rect(39, 12, 1, 6, WORKS_FLOOR); // furnace room to shaft hall
+
+  for (const x of [16, 20, 24]) for (const y of [5, 10]) map.set(x, y, WORKS_WALL);
+  map.rect(37, 4, 5, 1, SLAG).rect(37, 10, 2, 1, SLAG).rect(41, 10, 2, 1, SLAG); // the furnaces still burn
+  map.rect(16, 21, 4, 3, CISTERN).rect(22, 21, 4, 3, CISTERN).rect(16, 26, 4, 3, CISTERN).rect(22, 26, 4, 3, CISTERN);
+  each(WORKS_WALL, [[5, 19], [5, 22], [5, 26], [36, 20], [42, 20], [36, 27], [42, 27]]);
+  map.scatter(WORKS_BONES, { count: 22, seed: 23, onTile: WORKS_FLOOR });
+  each(WORKS_LAMP, [[12, 5], [12, 8], [18, 2], [23, 2], [28, 6], [28, 9], [19, 13], [22, 13], [33, 6], [33, 9], [13, 23], [13, 25], [28, 23], [28, 25], [38, 17], [40, 17], [45, 24], [2, 23], [21, 30]]);
+
+  map.set(2, 6, TUNNEL_MOUTH);
+  glow(map, 'way_up', 2, 6);
+  map.place({ id: 'to_warren', type: 'portal', x: 2, y: 6, props: { to: { map: 'cinderwatch:ash_warren', x: 40, y: 9 } } });
+  map.set(39, 28, TUNNEL_MOUTH);
+  glow(map, 'way_down', 39, 28);
+  map.place({ id: 'to_deep', type: 'portal', x: 39, y: 28, props: { to: { map: 'cinderwatch:ember_deep', x: 3, y: 18 } } });
+}
+
+/** Floor 3: caverns over the fire. A river of slag splits the first; two crossings, and two roads to the last. */
+function buildDeep(b: MapBuilder): void {
+  const map = b.newMap('ember_deep', { width: 46, height: 36, tilesets: ['cinderwatch:ash'], layers });
+  map.props({ properties: { lighting: { ambient: '#150d10' }, weather: 'cinderwatch:ember_haze' } });
+  map.fill(DEEP_ROCK);
+  const cavern = (x: number, y: number, w: number, h: number): void => {
+    map.rect(x + 2, y, w - 4, h, DEEP_FLOOR).rect(x + 1, y + 1, w - 2, h - 2, DEEP_FLOOR).rect(x, y + 2, w, h - 4, DEEP_FLOOR);
+  };
+  cavern(2, 15, 7, 7); // the landing
+  map.rect(9, 17, 5, 2, DEEP_FLOOR);
+  cavern(13, 5, 16, 26); // the river cavern
+  map.rect(28, 8, 6, 2, DEEP_FLOOR);
+  cavern(32, 3, 11, 8); // the north ledge
+  map.rect(28, 26, 6, 2, DEEP_FLOOR);
+  cavern(32, 25, 11, 8); // the south ledge
+  cavern(32, 13, 12, 10); // the last hearth
+  map.rect(38, 10, 1, 4, DEEP_FLOOR).rect(38, 22, 1, 4, DEEP_FLOOR); // one tile wide: places to hold
+
+  map.rect(20, 4, 2, 28, SLAG); // the river
+  map.rect(20, 11, 2, 1, DEEP_FLOOR).rect(20, 24, 2, 2, DEEP_FLOOR); // a narrow crossing and a wide one
+  map.rect(35, 5, 2, 2, SLAG).rect(39, 29, 2, 2, SLAG).rect(15, 14, 2, 2, SLAG).rect(25, 18, 2, 3, SLAG);
+  for (const [x, y] of [[34, 15], [41, 15], [34, 20], [41, 20]] as const) map.set(x, y, SLAG);
+  map.scatter(DEEP_BONES, { count: 16, seed: 31, onTile: DEEP_FLOOR });
+
+  map.set(2, 18, TUNNEL_MOUTH);
+  glow(map, 'way_up', 2, 18);
+  map.place({ id: 'to_works', type: 'portal', x: 2, y: 18, props: { to: { map: 'cinderwatch:sunken_works', x: 39, y: 26 } } });
+}
+
 export default (b: MapBuilder): string => {
   buildOutpost(b);
   buildWarren(b);
-  return 'Built Cinderwatch Outpost and the Ash-Warren.';
+  buildWorks(b);
+  buildDeep(b);
+  return 'Built Cinderwatch Outpost, the Ash-Warren, the Sunken Works and the Ember Deep.';
 };

@@ -1,0 +1,17 @@
+{
+  "width": 48,
+  "height": 34,
+  "floors": [0],
+  "tilesets": ["cinderwatch:ash"],
+  "layers": [
+    {
+      "id": "ground",
+      "pass": "ground"
+    }
+  ],
+  "properties": {
+    "lighting": {
+      "ambient": "#12151a"
+    }
+  }
+}
