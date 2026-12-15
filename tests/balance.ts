@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import type {} from '@flagstone-engine/combat/shared';
 import type {} from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/npc/shared';
+import type {} from '@flagstone-engine/stats/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import type {} from '@flagstone-engine/weather/shared';
 import type { scenario } from '@flagstone-engine/testkit';
@@ -57,6 +58,8 @@ export interface FightPlan {
   readonly spawn?: readonly [npc: string, x: number, y: number];
   /** Where the players start, one tile each. */
   readonly at: readonly (readonly [x: number, y: number])[];
+  /** Level of every player; 1 if not given. */
+  readonly level?: number;
   /** Item names (`short_sword`) every player wears. */
   readonly gear?: readonly string[];
 }
@@ -87,6 +90,9 @@ export async function playFight(
       const worn = await bot.intent('inventory:move', { from: { bag: 0 }, to: { equip: slot } });
       if (!worn.ok) throw new Error(`could not wear ${item}`);
     }
+    const stats = world.server.modules.use('stats');
+    while (stats.level(idOf(bot)) < (plan.level ?? 1)) stats.addXp(idOf(bot), stats.xpToNext(stats.level(idOf(bot))));
+    stats.restore(idOf(bot));
     bots.push(bot);
   }
   for (const [i, bot] of bots.entries()) {

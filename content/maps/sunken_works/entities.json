@@ -2,5 +2,11 @@
   {"id":"way_up","type":"light","x":2,"y":6,"props":{"radius":3,"color":"#ffcf8a","intensity":0.6,"flicker":0.1}},
   {"id":"to_warren","type":"portal","x":2,"y":6,"props":{"to":{"map":"cinderwatch:ash_warren","x":40,"y":9}}},
   {"id":"way_down","type":"light","x":39,"y":28,"props":{"radius":3,"color":"#ffcf8a","intensity":0.6,"flicker":0.1}},
-  {"id":"to_deep","type":"portal","x":39,"y":28,"props":{"to":{"map":"cinderwatch:ember_deep","x":3,"y":18}}}
+  {"id":"to_deep","type":"portal","x":39,"y":28,"props":{"to":{"map":"cinderwatch:ember_deep","x":3,"y":18}}},
+  {"id":"crawlers_pillars","type":"npc_spawner","x":21,"y":8,"props":{"npc":"cinderwatch:soot_crawler","count":3,"radius":4,"respawnMs":40000}},
+  {"id":"crawlers_bunks","type":"npc_spawner","x":6,"y":24,"props":{"npc":"cinderwatch:soot_crawler","count":3,"radius":2,"respawnMs":40000}},
+  {"id":"crawler_cistern","type":"npc_spawner","x":15,"y":28,"props":{"npc":"cinderwatch:soot_crawler","count":1,"radius":1,"respawnMs":40000}},
+  {"id":"husk_cistern","type":"npc_spawner","x":26,"y":24,"props":{"npc":"cinderwatch:works_husk","count":1,"radius":1,"respawnMs":50000}},
+  {"id":"husks_furnace","type":"npc_spawner","x":39,"y":7,"props":{"npc":"cinderwatch:works_husk","count":2,"radius":3,"respawnMs":50000}},
+  {"id":"husks_shaft","type":"npc_spawner","x":39,"y":21,"props":{"npc":"cinderwatch:works_husk","count":2,"radius":3,"respawnMs":50000}}
 ]

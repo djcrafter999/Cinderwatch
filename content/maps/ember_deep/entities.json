@@ -1,4 +1,11 @@
 [
   {"id":"way_up","type":"light","x":2,"y":18,"props":{"radius":3,"color":"#ffcf8a","intensity":0.6,"flicker":0.1}},
-  {"id":"to_works","type":"portal","x":2,"y":18,"props":{"to":{"map":"cinderwatch:sunken_works","x":39,"y":26}}}
+  {"id":"to_works","type":"portal","x":2,"y":18,"props":{"to":{"map":"cinderwatch:sunken_works","x":39,"y":26}}},
+  {"id":"husk_near_bank","type":"npc_spawner","x":16,"y":10,"props":{"npc":"cinderwatch:works_husk","count":1,"radius":2,"respawnMs":50000}},
+  {"id":"spitter_near_bank","type":"npc_spawner","x":16,"y":25,"props":{"npc":"cinderwatch:ember_spitter","count":1,"radius":1,"respawnMs":60000}},
+  {"id":"spitter_far_bank","type":"npc_spawner","x":25,"y":13,"props":{"npc":"cinderwatch:ember_spitter","count":1,"radius":2,"respawnMs":60000}},
+  {"id":"husk_far_bank","type":"npc_spawner","x":24,"y":24,"props":{"npc":"cinderwatch:works_husk","count":1,"radius":1,"respawnMs":50000}},
+  {"id":"spitters_north","type":"npc_spawner","x":39,"y":7,"props":{"npc":"cinderwatch:ember_spitter","count":2,"radius":2,"respawnMs":60000}},
+  {"id":"spitters_south","type":"npc_spawner","x":36,"y":29,"props":{"npc":"cinderwatch:ember_spitter","count":2,"radius":2,"respawnMs":60000}},
+  {"id":"hulk","type":"npc_spawner","x":39,"y":18,"props":{"npc":"cinderwatch:slag_hulk","count":1,"radius":0,"respawnMs":180000}}
 ]

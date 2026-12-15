@@ -48,6 +48,54 @@
     "value": 14
   },
   {
+    "id": "soot_silk",
+    "name": "Soot Silk",
+    "description": "Crawler thread, wound on a stick. Stronger than rope.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "silk",
+    "stackable": true,
+    "tags": [
+      "salvage"
+    ],
+    "value": 18
+  },
+  {
+    "id": "old_brass",
+    "name": "Old Brass",
+    "description": "A cog from the Sunken Works. Nobody in the outpost can make one.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "brass",
+    "stackable": true,
+    "tags": [
+      "salvage"
+    ],
+    "value": 22
+  },
+  {
+    "id": "fire_gland",
+    "name": "Fire Gland",
+    "description": "What an ember spitter spits with. Keep it away from your pockets.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "gland",
+    "stackable": true,
+    "tags": [
+      "salvage"
+    ],
+    "value": 36
+  },
+  {
+    "id": "slag_core",
+    "name": "Slag Core",
+    "description": "The hot middle of something that should not have walked.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "core",
+    "stackable": true,
+    "tags": [
+      "salvage"
+    ],
+    "value": 110
+  },
+  {
     "id": "potion",
     "name": "Healing Potion",
     "description": "Restores 30 health.",
@@ -87,5 +135,30 @@
       }
     ],
     "value": 30
+  },
+  {
+    "id": "first_ember",
+    "name": "The First Ember",
+    "description": "The flame the beacon was first lit from, still burning in its lamp. Warden Maren is waiting for it.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "relic",
+    "tags": [
+      "relic"
+    ]
+  },
+  {
+    "id": "emberbrand",
+    "name": "Emberbrand",
+    "description": "An old sword of the outpost, its edge lit from the First Ember.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "brand",
+    "slot": "main_hand",
+    "modifiers": [
+      {
+        "target": "attack",
+        "add": 6
+      }
+    ],
+    "value": 90
   }
 ]

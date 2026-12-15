@@ -17,6 +17,7 @@ back salvage, and keep the town's beacon fed.
 2. Quartermaster Tobin buys what they bring back and sells supplies.
 3. Maren then asks for beacon fuel, which means killing the Broodmother.
    That fight is meant for a group.
+4. With the beacon fed, she sends them deeper, for the First Ember.
 
 ## Maps
 
@@ -88,7 +89,7 @@ gone after 2 minutes: long enough for a companion to bring it home.
 
 ## People
 
-- Warden Maren gives both quests.
+- Warden Maren gives every quest.
 - Quartermaster Tobin runs the shop. He buys items tagged `salvage` at half
   their value, and sells potions, short swords and a few scrap coats.
 
@@ -101,6 +102,10 @@ gone after 2 minutes: long enough for a companion to bring it home.
 | Shade | 3 | Night or storm; attacks within 4 tiles; back after 45 s | Shade ash, sometimes an ember shard |
 | Ash Stalker | 5 | Storm at night; attacks within 6 tiles; back after 3 minutes | 2 to 3 shade ash, 2 to 3 ember shards |
 | Broodmother | 4 | Attacks within 4 tiles, back after 2 minutes | A cinder heart, 2 to 4 ember shards |
+| Soot Crawler | 3 | Floor 2, in packs; attacks within 4 tiles; back after 40 s | Soot silk (worth 18) |
+| Works Husk | 4 | Floors 2 and 3, slow; attacks within 4 tiles; back after 50 s | 1 or 2 old brass (22 each) |
+| Ember Spitter | 5 | Floor 3; attacks within 5 tiles and hits from 4 tiles away; back after 60 s | A fire gland (36), 1 or 2 ember shards |
+| Slag Hulk | 6 | Keeps the last hearth; attacks within 4 tiles; back after 3 minutes | A slag core (110), 3 to 5 ember shards |
 
 The Broodmother is the first fight for two players, and the gate to the
 deeper Warren. The challenge for three to five comes later, in a vault boss.
@@ -123,6 +128,20 @@ for every new enemy and boss and add a row here.
 | Broodmother, two players | About 60% | 62% |
 | Broodmother, three players | About 90% | 100% |
 
+The deep Warren is measured at the level players reach it, with a short sword
+and a scrap coat: level 3 for floor 2, level 4 for floor 3.
+
+| Fight | Target | Now |
+|-------|--------|-----|
+| Soot Crawler, one player | Safe, one at a time | 100% |
+| Works Husk, one player | A gamble | 57% |
+| Works Husk, two players | Safe | 100% |
+| Ember Spitter, one player | A gamble | 52% |
+| Ember Spitter, two players | Safe | 100% |
+| Slag Hulk, two players | Hopeless | 0% |
+| Slag Hulk, three players | About 60% | 65% |
+| Slag Hulk, four players | Safe | 100% |
+
 Ash rats may also drop a potion or a short sword.
 
 ## Quests
@@ -131,8 +150,12 @@ Ash rats may also drop a potion or a short sword.
 |-------|-------|------|
 | Thin the Warren (`warren_tails`) | 3 ash-rat tails | 60 XP, 25 gold, a potion |
 | Feed the Beacon (`feed_the_beacon`), after the first | 3 ember shards, 1 cinder heart | 150 XP, 60 gold, a scrap coat |
+| The First Ember (`first_ember`), after the second | Reach the Sunken Works, then the Ember Deep, then bring up the First Ember | 500 XP, 150 gold, the Emberbrand (attack +6) |
 
-She drops one heart per kill, so a group takes turns finishing the quest.
+Everyone on the quest who fought the Slag Hulk gets a First Ember when it
+dies, so a group needs one kill. Bringing one home fills the beacon.
+
+The Broodmother drops one heart per kill, so a group takes turns finishing the quest.
 
 ## Modules
 

@@ -4,6 +4,33 @@
     {
       "if": [
         {
+          "quest": "cinderwatch:first_ember",
+          "is": "ready"
+        }
+      ],
+      "to": "ember_turn_in"
+    },
+    {
+      "if": [
+        {
+          "quest": "cinderwatch:first_ember",
+          "is": "active"
+        }
+      ],
+      "to": "ember_waiting"
+    },
+    {
+      "if": [
+        {
+          "quest": "cinderwatch:first_ember",
+          "is": "done"
+        }
+      ],
+      "to": "ember_home"
+    },
+    {
+      "if": [
+        {
           "quest": "cinderwatch:feed_the_beacon",
           "is": "ready"
         }
@@ -135,7 +162,56 @@
       ]
     },
     "beacon_lit": {
-      "text": "Look at it burn. Cinderwatch stands another season because of you, {player}."
+      "text": "Look at it burn. Cinderwatch stands another season because of you, {player}.",
+      "choices": [
+        {
+          "text": "What else is down there?",
+          "to": "ember_offer"
+        },
+        {
+          "text": "Good."
+        }
+      ]
+    },
+    "ember_offer": {
+      "text": "Older halls than ours, behind the brood den, and fire under those. Our beacon was lit from a flame somebody carried up from there: the First Ember. I want it back. Take friends, {player}. Take more than one.",
+      "choices": [
+        {
+          "text": "I will bring it up.",
+          "do": [
+            {
+              "startQuest": "cinderwatch:first_ember"
+            }
+          ],
+          "to": "ember_accepted"
+        },
+        {
+          "text": "Not yet."
+        }
+      ]
+    },
+    "ember_accepted": {
+      "text": "Go past the Broodmother, through the old works, and down the shaft. What you haul up, Tobin will pay well for. Fall down there and half of it stays there."
+    },
+    "ember_waiting": {
+      "text": "Behind the brood den, through the works, down the shaft. The First Ember is in the last hearth, and something keeps it."
+    },
+    "ember_turn_in": {
+      "text": "That light. I had stopped believing in it.",
+      "choices": [
+        {
+          "text": "Put it on the beacon.",
+          "do": [
+            {
+              "completeQuest": "cinderwatch:first_ember"
+            }
+          ],
+          "to": "ember_home"
+        }
+      ]
+    },
+    "ember_home": {
+      "text": "The First Ember is home, {player}. Carry that sword where people can see it."
     }
   }
 }
