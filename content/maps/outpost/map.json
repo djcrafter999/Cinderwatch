@@ -8,5 +8,24 @@
       "id": "ground",
       "pass": "ground"
     }
-  ]
+  ],
+  "properties": {
+    "weather": {
+      "kinds": [
+        {
+          "id": "clear",
+          "weight": 7
+        },
+        {
+          "id": "cinderwatch:ash_rain",
+          "weight": 2
+        },
+        {
+          "id": "cinderwatch:ash_fog",
+          "weight": 1
+        }
+      ],
+      "changeEveryMs": 300000
+    }
+  }
 }

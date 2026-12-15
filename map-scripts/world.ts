@@ -31,6 +31,18 @@ const layers = [{ id: 'ground', pass: 'ground' as const }];
 
 function buildOutpost(b: MapBuilder): void {
   const map = b.newMap('outpost', { width: 38, height: 26, tilesets: ['cinderwatch:ash'], layers });
+  map.props({
+    properties: {
+      weather: {
+        kinds: [
+          { id: 'clear', weight: 7 },
+          { id: 'cinderwatch:ash_rain', weight: 2 },
+          { id: 'cinderwatch:ash_fog', weight: 1 },
+        ],
+        changeEveryMs: 300_000,
+      },
+    },
+  });
   map.fill(ASH).scatter(CINDERS, { count: 18, seed: 7, onTile: ASH });
 
   // The outer wall, and the gate where the road leaves for the waste.

@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { LightSource } from '@flagstone-engine/lighting/shared';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
+import type {} from '@flagstone-engine/weather/shared';
 import type {} from './shared.ts';
 
 const game = fileURLToPath(new URL('../..', import.meta.url));
@@ -38,3 +39,22 @@ scenario('everyone carries a lantern that others can see, above and below ground
   await world.advance({ ticks: 2 });
   expect(alice.self().get(LightSource)?.radius).toBe(5);
 });
+
+scenario('ash rain and fog are storms, and the weather changes by itself', async (t) => {
+  const world = await t.startGame(game);
+  const watch = world.server.modules.use('nightwatch');
+  const weather = world.server.modules.use('weather');
+  const OUTPOST = 'cinderwatch:outpost';
+  for (const [id, storm] of [['cinderwatch:ash_rain', true], ['cinderwatch:ash_fog', true], [null, false]] as const) {
+    expect(weather.set(id, OUTPOST)).toBe(true);
+    expect(watch.isStorm()).toBe(storm);
+  }
+  // Two game days see every kind, and it never reaches underground.
+  const seen = new Set<string | null>();
+  for (let i = 0; i < 16; i++) {
+    await world.advance({ ms: 5 * MINUTE });
+    seen.add(weather.current(OUTPOST));
+    expect(weather.current('cinderwatch:ash_warren')).toBeNull();
+  }
+  expect([...seen].sort()).toEqual(['cinderwatch:ash_fog', 'cinderwatch:ash_rain', null].sort());
+}, 120_000);
