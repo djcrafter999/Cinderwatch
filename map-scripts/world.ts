@@ -1,74 +1,100 @@
 import type { MapBuilder } from '@flagstone-engine/schema';
 
 /**
- * Builds the maps from nothing: the town (walls, a road, the elder's house)
- * and the forest east of it, joined by portals.
+ * Builds the maps from nothing: Cinderwatch Outpost (`outpost`) and the
+ * Ash-Warren (`ash_warren`) under the waste east of it, joined by portals.
  *
  * The files in content/maps/ are this script's output. To change the maps,
  * edit this script, delete content/maps/ and run:
- *   flagstone map script map-scripts/world.ts
- * For small changes the other `flagstone map` commands edit the files directly.
+ *   npx flagstone map script map-scripts/world.ts
  */
 
-/** Global tile IDs of the placeholder tileset (`flagstone docs content`). */
-const GRASS = 1;
-const DIRT = 2;
-const FLOOR = 4;
+/** Global tile IDs of the ash tileset (its tile index + 1). */
+const ASH = 1;
+const CINDERS = 2;
+const ROAD = 3;
+const PLANKS = 4;
 const WALL = 5;
-const WATER = 6;
-const TREE = 7;
+const CISTERN = 6;
+const BURNT_TREE = 7;
 const DOOR = 8;
-const PORTAL = 11;
+const PAVING = 9;
+const BEACON = 10;
+const TUNNEL_MOUTH = 12;
+const CAVE = 13;
+const ROCK = 14;
+const EMBER_VEIN = 15;
+const BONES = 16;
+
+const layers = [{ id: 'ground', pass: 'ground' as const }];
+
+function buildOutpost(b: MapBuilder): void {
+  const map = b.newMap('outpost', { width: 38, height: 26, tilesets: ['cinderwatch:ash'], layers });
+  map.fill(ASH).scatter(CINDERS, { count: 18, seed: 7, onTile: ASH });
+
+  // The outer wall, and the gate where the road leaves for the waste.
+  map.rect(0, 0, 30, 26, WALL, { outline: true });
+  map.rect(1, 13, 35, 1, ROAD).set(29, 13, DOOR);
+
+  // The beacon stands in the middle of the square; the road goes round it.
+  map.rect(12, 10, 7, 7, PAVING).set(15, 13, BEACON);
+
+  // The warden's hall (north), the quartermaster's store and the bunkhouse (south).
+  map.rect(15, 7, 1, 3, ROAD);
+  map.room(12, 2, 7, 5, { floor: PLANKS, wall: WALL, doors: [{ x: 15, y: 6, tile: DOOR }] });
+  map.rect(24, 14, 1, 3, ROAD);
+  map.room(21, 17, 7, 5, { floor: PLANKS, wall: WALL, doors: [{ x: 24, y: 17, tile: DOOR }] });
+  map.rect(6, 14, 1, 3, ROAD);
+  map.room(3, 17, 7, 5, { floor: PLANKS, wall: WALL, doors: [{ x: 6, y: 17, tile: DOOR }] });
+  map.rect(4, 6, 3, 2, CISTERN);
+  for (const [x, y] of [[24, 4], [9, 3], [26, 8], [15, 21], [33, 4], [31, 9], [35, 8], [32, 18], [35, 21], [31, 23]] as const)
+    map.set(x, y, BURNT_TREE);
+
+  map.place({ id: 'start', type: 'spawn_point', x: 9, y: 13 });
+  map.place({ id: 'warden', type: 'npc_spawner', x: 15, y: 5, props: { npc: 'cinderwatch:warden' } });
+  map.place({ id: 'quartermaster', type: 'npc_spawner', x: 24, y: 18, props: { npc: 'cinderwatch:quartermaster' } });
+  map.set(35, 13, TUNNEL_MOUTH);
+  map.place({ id: 'to_warren', type: 'portal', x: 35, y: 13, props: { to: { map: 'cinderwatch:ash_warren', x: 3, y: 16 } } });
+}
+
+function buildWarren(b: MapBuilder): void {
+  const map = b.newMap('ash_warren', { width: 42, height: 32, tilesets: ['cinderwatch:ash'], layers });
+  map.fill(ROCK).scatter(EMBER_VEIN, { count: 60, seed: 11, onTile: ROCK });
+
+  /** A chamber with its corners left as rock, so it looks dug and not built. */
+  const chamber = (x: number, y: number, w: number, h: number): void => {
+    map.rect(x + 1, y, w - 2, h, CAVE).rect(x, y + 1, w, h - 2, CAVE);
+  };
+  chamber(2, 13, 7, 7); // the mouth
+  map.rect(9, 15, 5, 2, CAVE);
+  chamber(14, 11, 10, 10); // the crossways
+  map.rect(18, 8, 2, 3, CAVE);
+  chamber(12, 2, 13, 6); // the north nest
+  map.rect(18, 21, 2, 3, CAVE);
+  chamber(12, 24, 13, 6); // the south nest
+  map.rect(24, 15, 6, 2, CAVE);
+  chamber(30, 12, 10, 9); // the ember gallery
+  map.rect(34, 9, 1, 3, CAVE); // one tile wide: a place to hold
+  chamber(29, 2, 11, 7); // the brood den
+  // Two pillars to fight around in the crossways.
+  map.rect(17, 14, 1, 1, ROCK).rect(20, 17, 1, 1, ROCK);
+  map.scatter(BONES, { count: 26, seed: 5, onTile: CAVE });
+
+  map.set(2, 16, TUNNEL_MOUTH);
+  map.place({ id: 'to_outpost', type: 'portal', x: 2, y: 16, props: { to: { map: 'cinderwatch:outpost', x: 34, y: 13 } } });
+  const spawner = (id: string, npc: string, x: number, y: number, count: number, radius: number, respawnMs: number): void => {
+    map.place({ id, type: 'npc_spawner', x, y, props: { npc: `cinderwatch:${npc}`, count, radius, respawnMs } });
+  };
+  spawner('rats_crossways', 'ash_rat', 19, 14, 2, 3, 20000);
+  spawner('rats_north', 'ash_rat', 18, 4, 4, 3, 20000);
+  spawner('rats_south', 'ash_rat', 18, 27, 4, 3, 20000);
+  spawner('cinder_rats_low', 'cinder_rat', 33, 18, 1, 1, 30000);
+  spawner('cinder_rats_high', 'cinder_rat', 37, 14, 1, 1, 30000);
+  spawner('broodmother', 'broodmother', 34, 4, 1, 0, 120000);
+}
 
 export default (b: MapBuilder): string => {
-  const town = b.newMap('town', {
-    width: 24,
-    height: 18,
-    tilesets: ['cinderwatch:placeholder'],
-    layers: [{ id: 'ground', pass: 'ground' }],
-  });
-  town.fill(GRASS).rect(0, 0, 24, 18, WALL, { outline: true });
-  town.rect(1, 9, 22, 1, DIRT).rect(11, 6, 1, 3, DIRT);
-  // The elder's house, door facing the road; she stands at the door (talk to her: E or click).
-  town.room(8, 2, 7, 5, { floor: FLOOR, wall: WALL, doors: [{ x: 11, y: 6, tile: DOOR }] });
-  town.rect(3, 12, 3, 2, WATER);
-  for (const [x, y] of [
-    [2, 3],
-    [18, 3],
-    [20, 13],
-    [15, 14],
-  ] as const)
-    town.set(x, y, TREE);
-  town.place({ id: 'start', type: 'spawn_point', x: 6, y: 9 });
-  town.place({ id: 'elder', type: 'npc_spawner', x: 11, y: 5, props: { npc: 'cinderwatch:elder' } });
-  town.set(22, 9, PORTAL);
-  town.place({ id: 'to_forest', type: 'portal', x: 22, y: 9, props: { to: { map: 'cinderwatch:forest', x: 2, y: 12 } } });
-
-  const forest = b.newMap('forest', {
-    width: 28,
-    height: 24,
-    tilesets: ['cinderwatch:placeholder'],
-    layers: [{ id: 'ground', pass: 'ground' }],
-  });
-  forest.fill(GRASS).rect(0, 0, 28, 24, TREE, { outline: true });
-  for (let y = 2; y < 22; y += 3) for (let x = 4 + (y % 2) * 2; x < 26; x += 5) forest.set(x, y, TREE);
-  forest.rect(1, 12, 10, 1, DIRT);
-  forest.set(1, 12, PORTAL);
-  forest.place({ id: 'to_town', type: 'portal', x: 1, y: 12, props: { to: { map: 'cinderwatch:town', x: 21, y: 9 } } });
-  forest.place({
-    id: 'rats_north',
-    type: 'npc_spawner',
-    x: 14,
-    y: 6,
-    props: { npc: 'cinderwatch:rat', count: 3, radius: 3, respawnMs: 20000 },
-  });
-  forest.place({
-    id: 'rats_south',
-    type: 'npc_spawner',
-    x: 20,
-    y: 17,
-    props: { npc: 'cinderwatch:rat', count: 3, radius: 3, respawnMs: 20000 },
-  });
-
-  return 'Built the town (elder, portal east) and the forest (rats).';
+  buildOutpost(b);
+  buildWarren(b);
+  return 'Built Cinderwatch Outpost and the Ash-Warren.';
 };

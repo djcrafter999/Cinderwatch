@@ -1,0 +1,23 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "cinderwatch:cinder_heart",
+      "chance": 1
+    },
+    {
+      "item": "cinderwatch:ember_shard",
+      "chance": 1,
+      "min": 2,
+      "max": 4
+    },
+    {
+      "item": "cinderwatch:scrap_coat",
+      "chance": 0.25
+    }
+  ],
+  "currency": {
+    "min": 20,
+    "max": 35
+  }
+}

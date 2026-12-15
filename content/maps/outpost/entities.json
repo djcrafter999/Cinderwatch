@@ -1,0 +1,6 @@
+[
+  {"id":"start","type":"spawn_point","x":9,"y":13},
+  {"id":"warden","type":"npc_spawner","x":15,"y":5,"props":{"npc":"cinderwatch:warden"}},
+  {"id":"quartermaster","type":"npc_spawner","x":24,"y":18,"props":{"npc":"cinderwatch:quartermaster"}},
+  {"id":"to_warren","type":"portal","x":35,"y":13,"props":{"to":{"map":"cinderwatch:ash_warren","x":3,"y":16}}}
+]

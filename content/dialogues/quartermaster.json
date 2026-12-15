@@ -1,0 +1,22 @@
+{
+  "npc": "cinderwatch:quartermaster",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "text": "Stores are thin, {player}. I sell what we can spare, and I pay for anything you drag out of the Warren.",
+      "choices": [
+        {
+          "text": "Let me see.",
+          "do": [
+            {
+              "openShop": "cinderwatch:quartermaster"
+            }
+          ]
+        },
+        {
+          "text": "Not now."
+        }
+      ]
+    }
+  }
+}

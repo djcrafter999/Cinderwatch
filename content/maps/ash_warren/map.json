@@ -1,8 +1,8 @@
 {
-  "width": 28,
-  "height": 24,
+  "width": 42,
+  "height": 32,
   "floors": [0],
-  "tilesets": ["cinderwatch:placeholder"],
+  "tilesets": ["cinderwatch:ash"],
   "layers": [
     {
       "id": "ground",

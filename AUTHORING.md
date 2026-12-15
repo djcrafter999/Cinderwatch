@@ -1,8 +1,9 @@
 # Making Cinderwatch
 
-This folder is a complete, small Flagstone game: a village with an elder,
-a forest east of it with rats, and a quest the elder gives by dialogue
-(bring her 3 rat tails, get 25 gold and a potion). It runs on the RPG kit:
+This guide came with the Flagstone template. Its examples still use the
+template's names (`town`, `forest`, `elder`, `rat`, the `placeholder` art);
+in this game those became `outpost`, `ash_warren`, `warden`, `ash_rat` and
+the `ash` tileset, see `docs/design.md`. The game runs on the RPG kit:
 stats, inventory, combat, NPCs, chat, flags, quests, dialogue, skills,
 shops, trade, parties, guilds and PvP. Change it into your game step by
 step, keeping it valid and its tests passing.

@@ -1,9 +1,9 @@
 {
-  "name": "Rat Tails",
-  "description": "The elder wants proof that the forest rats are being dealt with.",
+  "name": "Thin the Warren",
+  "description": "Ash rats are tunnelling toward the outpost walls. Warden Maren wants proof that somebody is dealing with them.",
   "stages": [
     {
-      "text": "Bring the elder three rat tails from the forest east of town.",
+      "text": "Bring Warden Maren three ash-rat tails from the Ash-Warren, east of the gate.",
       "objectives": [
         {
           "collect": "cinderwatch:rat_tail",
@@ -13,6 +13,7 @@
     }
   ],
   "rewards": {
+    "xp": 60,
     "currency": 25,
     "items": [
       {

@@ -1,0 +1,9 @@
+{
+  "name": "Quartermaster Tobin",
+  "sprite": "cinderwatch:quartermaster",
+  "faction": "outpost",
+  "attackable": false,
+  "behaviour": {
+    "fightsBack": false
+  }
+}

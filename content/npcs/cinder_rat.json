@@ -1,0 +1,17 @@
+{
+  "name": "Cinder Rat",
+  "sprite": "cinderwatch:cinder_rat",
+  "speedMs": 350,
+  "level": 2,
+  "bonus": {
+    "health": -30
+  },
+  "xp": 45,
+  "loot": "cinderwatch:cinder_rat",
+  "behaviour": {
+    "aggroRadius": 3,
+    "wander": 2,
+    "wanderChance": 0.15,
+    "leash": 7
+  }
+}

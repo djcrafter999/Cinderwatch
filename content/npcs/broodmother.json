@@ -1,0 +1,18 @@
+{
+  "name": "Broodmother",
+  "sprite": "cinderwatch:broodmother",
+  "speedMs": 500,
+  "level": 4,
+  "bonus": {
+    "health": 30
+  },
+  "xp": 200,
+  "attack": {
+    "swingMs": 2000
+  },
+  "loot": "cinderwatch:broodmother",
+  "behaviour": {
+    "aggroRadius": 4,
+    "leash": 7
+  }
+}
