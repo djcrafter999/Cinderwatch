@@ -28,6 +28,15 @@ back salvage, and keep the town's beacon fed.
 The tunnel from the ember gallery to the brood den is one tile wide, so one
 player can hold it.
 
+## Day and night
+
+A day lasts 40 real minutes: 28 of day, then 12 of night, from 21:30 to
+04:42 on the game's clock. A new world starts at 08:00.
+
+At night the outpost is lit by the beacon and the lanterns on its walls and
+doors. The Ash-Warren is always dark, apart from its ember veins. Every
+player carries a lantern that lights 5 tiles and that others can see.
+
 ## People
 
 - Warden Maren gives both quests.
@@ -58,7 +67,8 @@ She drops one heart per kill, so a group takes turns finishing the quest.
 
 ## Modules
 
-The RPG kit (`kitRpg()` in `flagstone.config.ts`). Every player starts with
+The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`, and the
+game's own `nightwatch` (`modules/nightwatch`): night and lanterns. Every player starts with
 Firebolt. Both maps are shared by everyone.
 
 ## Art

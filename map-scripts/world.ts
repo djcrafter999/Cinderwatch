@@ -25,6 +25,7 @@ const CAVE = 13;
 const ROCK = 14;
 const EMBER_VEIN = 15;
 const BONES = 16;
+const LANTERN = 17;
 
 const layers = [{ id: 'ground', pass: 'ground' as const }];
 
@@ -50,6 +51,11 @@ function buildOutpost(b: MapBuilder): void {
   for (const [x, y] of [[24, 4], [9, 3], [26, 8], [15, 21], [33, 4], [31, 9], [35, 8], [32, 18], [35, 21], [31, 23]] as const)
     map.set(x, y, BURNT_TREE);
 
+  // Lanterns by the gate and the doors, and along the outer wall.
+  for (const [x, y] of [[29, 12], [29, 14], [14, 6], [16, 6], [23, 17], [25, 17], [5, 17], [7, 17], [0, 6], [0, 20], [9, 0], [21, 0], [10, 25], [20, 25], [29, 5], [29, 21]] as const)
+    map.set(x, y, LANTERN);
+  map.place({ id: 'beacon_light', type: 'light', x: 15, y: 13, props: { radius: 12, color: '#ffb060', intensity: 1.2, flicker: 0.15 } });
+
   map.place({ id: 'start', type: 'spawn_point', x: 9, y: 13 });
   map.place({ id: 'warden', type: 'npc_spawner', x: 15, y: 5, props: { npc: 'cinderwatch:warden' } });
   map.place({ id: 'quartermaster', type: 'npc_spawner', x: 24, y: 18, props: { npc: 'cinderwatch:quartermaster' } });
@@ -59,6 +65,7 @@ function buildOutpost(b: MapBuilder): void {
 
 function buildWarren(b: MapBuilder): void {
   const map = b.newMap('ash_warren', { width: 42, height: 32, tilesets: ['cinderwatch:ash'], layers });
+  map.props({ properties: { lighting: { ambient: '#1d1720' } } }); // always dark
   map.fill(ROCK).scatter(EMBER_VEIN, { count: 60, seed: 11, onTile: ROCK });
 
   /** A chamber with its corners left as rock, so it looks dug and not built. */

@@ -81,7 +81,7 @@ const noise = (x, y, seed) => {
 
 // --- Tiles (16x16 each, 8 per row) ---------------------------------------
 
-const tiles = new Canvas(128, 32);
+const tiles = new Canvas(128, 48);
 let tile = 0;
 const draw = (paint) => {
   const ox = (tile % 8) * 16;
@@ -136,7 +136,7 @@ draw((t) => { // 3 plank floor
   for (let y = 3; y < 16; y += 4) t.rect(0, y, 16, 1, '#64452c');
   for (const [x, y] of [[5, 0], [12, 4], [3, 8], [10, 12]]) t.rect(x, y, 1, 3, '#64452c');
 });
-draw((t) => { // 4 keep wall
+const keepWall = (t) => {
   t.rect(0, 0, 16, 16, '#3b383f');
   for (let row = 0; row < 4; row++)
     for (let x = row % 2 === 0 ? 0 : -4; x < 16; x += 8)
@@ -144,7 +144,8 @@ draw((t) => { // 4 keep wall
         t.rect(i, row * 4, 1, 3, '#5d5963');
         t.set(i, row * 4, '#716d78');
       }
-});
+};
+draw((t) => keepWall(t)); // 4 keep wall
 draw((t) => { // 5 cistern
   t.rect(0, 0, 16, 16, '#2c4a5c');
   for (const [x, y] of [[2, 3], [9, 6], [4, 10], [11, 13]]) t.rect(x, y, 4, 1, '#4d7287');
@@ -213,6 +214,13 @@ draw((t) => { // 15 bones and rubble
   t.rect(8, 4, 1, 3, '#cfc4b0');
   t.rect(9, 11, 4, 2, '#635653');
   t.rect(5, 12, 2, 2, '#635653');
+});
+draw((t) => { // 16 keep wall with a lantern
+  keepWall(t);
+  t.rect(7, 2, 2, 2, '#2b2120');
+  t.rect(5, 4, 6, 8, '#2b2120');
+  t.rect(6, 5, 4, 6, '#ffb040');
+  t.rect(7, 6, 2, 4, '#fff3c0');
 });
 tiles.save('tilesets/ash.png');
 
