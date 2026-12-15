@@ -57,8 +57,21 @@ dense ash fog (1 in 10). Ash rain and fog both count as a storm.
 | Cinder Rat | 2 | Attacks within 3 tiles | An ember shard |
 | Broodmother | 4 | Attacks within 4 tiles, back after 2 minutes | A cinder heart, 2 to 4 ember shards |
 
-A lone new player loses to the Broodmother; two or more with no gear can
-beat her. `tests/game.test.ts` holds one losing and three winning.
+The Broodmother is the first fight for two players, and the gate to the
+deeper Warren. The challenge for three to five comes later, in a vault boss.
+
+### Win rates
+
+How often level 1 players with no gear and no potions win, as bots play it.
+`tests/balance.ts` measures it for any enemy, party size and gear; run it
+for every new enemy and boss and add a row here.
+
+| Fight | Target | Now |
+|-------|--------|-----|
+| Cinder Rat, one player | Safe | 97% |
+| Broodmother, one player | About 0% | 0% |
+| Broodmother, two players | About 60% | 64% |
+| Broodmother, three players | About 90% | 100% |
 
 Ash rats may also drop a potion or a short sword.
 

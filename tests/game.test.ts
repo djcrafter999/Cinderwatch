@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url';
 import type {} from '@flagstone-engine/combat/shared';
 import { OpenDialogue } from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/inventory/shared';
@@ -9,18 +8,10 @@ import type {} from '@flagstone-engine/shops/shared';
 import type {} from '@flagstone-engine/stats/shared';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
+import { BROODMOTHER, type Bot, fight, game, idOf, near, playFight, type World } from './balance.ts';
 
-const game = fileURLToPath(new URL('..', import.meta.url));
 const TAILS = 'cinderwatch:warren_tails';
 const BEACON = 'cinderwatch:feed_the_beacon';
-
-type World = Awaited<ReturnType<Parameters<Parameters<typeof scenario>[1]>[0]['startGame']>>;
-type Bot = Awaited<ReturnType<World['bot']>>;
-
-const near = (a: { x: number; y: number }, b: { x: number; y: number }) =>
-  Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) <= 1;
-
-const idOf = (bot: Bot) => bot.self().id as EntityId;
 
 async function talk(world: World, bot: Bot, name: string): Promise<string | undefined> {
   const npc = bot.find(name);
@@ -28,25 +19,6 @@ async function talk(world: World, bot: Bot, name: string): Promise<string | unde
   expect(await bot.intent('dialogue:talk', { entity: npc.id })).toEqual({ ok: true });
   await world.advance({ ticks: 1 });
   return bot.self().get(OpenDialogue)?.text;
-}
-
-/** Every bot chases and attacks one NPC, until it or all of them are dead. */
-async function fight(world: World, bots: Bot[], target: number, firebolt = false): Promise<boolean> {
-  const npc = world.server.modules.use('npc');
-  const combat = world.server.modules.use('combat');
-  for (let i = 0; i < 240 && npc.state(target as EntityId) !== 'dead'; i++) {
-    const alive = bots.filter((bot) => !combat.isDead(idOf(bot)));
-    if (alive.length === 0) return false;
-    for (const bot of alive) {
-      const seen = bot.see(target);
-      if (seen === undefined) continue;
-      await bot.intent('combat:target', { entity: target });
-      if (!near(bot.self(), seen)) await bot.intent('core:moveTo', { x: seen.x, y: seen.y, floor: 0 });
-      if (firebolt) await bot.intent('skills:use', { skill: 'cinderwatch:firebolt', entity: target });
-    }
-    await world.advance({ ms: 500 });
-  }
-  return npc.state(target as EntityId) === 'dead';
 }
 
 async function pickUpAll(world: World, bot: Bot): Promise<void> {
@@ -129,7 +101,7 @@ scenario(
     expect(await alice.moveTo(14, 15)).toEqual({ ok: true });
     const rat = alice.find('Ash Rat');
     if (rat === undefined) throw new Error('no rat in sight');
-    expect(await fight(world, [alice], rat.id)).toBe(true);
+    expect(await fight(world, [alice], rat.id, false)).toBe(true);
     await pickUpAll(world, alice);
     expect(inventory.count(idOf(alice), 'cinderwatch:rat_tail')).toBe(1);
     // And back up again.
@@ -153,41 +125,18 @@ scenario(
       .entities()
       .find((e) => e.name === 'Cinder Rat' && combat.target(e.id as EntityId) === idOf(alice));
     if (attacker === undefined) throw new Error('no cinder rat is attacking');
-    expect(await fight(world, [alice], attacker.id, true)).toBe(true);
+    expect(await fight(world, [alice], attacker.id)).toBe(true);
     await pickUpAll(world, alice);
     expect(inventory.count(idOf(alice), 'cinderwatch:ember_shard')).toBeGreaterThanOrEqual(1);
   },
   60_000,
 );
 
-/** Sends `count` level 1 players with no gear at the Broodmother; true if they win. */
-async function raid(world: World, count: number): Promise<{ won: boolean; bots: Bot[] }> {
-  const bots: Bot[] = [];
-  for (let i = 0; i < count; i++) {
-    const bot = await world.bot(`delver${i}`);
-    bots.push(bot);
-    await world.command(`teleport delver${i} ${33 + i} 8 0 cinderwatch:ash_warren`);
-    await bot.waitFor(() => bot.mapId() === 'cinderwatch:ash_warren', { what: 'the brood den' });
-  }
-  const mother = bots[0]?.find('Broodmother');
-  if (mother === undefined) throw new Error('the Broodmother is not in sight');
-  return { won: await fight(world, bots, mother.id, true), bots };
-}
-
 scenario(
-  'the Broodmother beats a lone new player',
+  'one of a group that kills the Broodmother takes her heart',
   async (t) => {
-    expect((await raid(await t.startGame(game, { seed: 5 }), 1)).won).toBe(false);
-  },
-  60_000,
-);
-
-scenario(
-  'three new players together kill the Broodmother and take her heart',
-  async (t) => {
-    const world = await t.startGame(game, { seed: 5 });
+    const { won, world, bots } = await playFight(t, BROODMOTHER, 3, 5);
     const inventory = world.server.modules.use('inventory');
-    const { won, bots } = await raid(world, 3);
     expect(won).toBe(true);
     for (const bot of bots) await pickUpAll(world, bot);
     const hearts = bots.reduce((sum, bot) => sum + inventory.count(idOf(bot), 'cinderwatch:cinder_heart'), 0);
