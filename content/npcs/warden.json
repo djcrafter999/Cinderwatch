@@ -1,0 +1,9 @@
+{
+  "name": "Warden Maren",
+  "sprite": "cinderwatch:warden",
+  "faction": "outpost",
+  "attackable": false,
+  "behaviour": {
+    "fightsBack": false
+  }
+}

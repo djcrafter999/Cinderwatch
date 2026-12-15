@@ -1,0 +1,34 @@
+{
+  "name": "Feed the Beacon",
+  "description": "The beacon keeps the waste back, and it is burning low. The Broodmother at the bottom of the Warren sits on the best fuel there is.",
+  "stages": [
+    {
+      "text": "Bring Warden Maren three ember shards and the Broodmother's cinder heart.",
+      "objectives": [
+        {
+          "collect": "cinderwatch:ember_shard",
+          "count": 3
+        },
+        {
+          "collect": "cinderwatch:cinder_heart",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "requires": {
+    "quests": [
+      "cinderwatch:warren_tails"
+    ]
+  },
+  "rewards": {
+    "xp": 150,
+    "currency": 60,
+    "items": [
+      {
+        "item": "cinderwatch:scrap_coat",
+        "count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+[
+  {"id":"to_outpost","type":"portal","x":2,"y":16,"props":{"to":{"map":"cinderwatch:outpost","x":34,"y":13}}},
+  {"id":"rats_crossways","type":"npc_spawner","x":19,"y":14,"props":{"npc":"cinderwatch:ash_rat","count":2,"radius":3,"respawnMs":20000}},
+  {"id":"rats_north","type":"npc_spawner","x":18,"y":4,"props":{"npc":"cinderwatch:ash_rat","count":4,"radius":3,"respawnMs":20000}},
+  {"id":"rats_south","type":"npc_spawner","x":18,"y":27,"props":{"npc":"cinderwatch:ash_rat","count":4,"radius":3,"respawnMs":20000}},
+  {"id":"cinder_rats_low","type":"npc_spawner","x":33,"y":18,"props":{"npc":"cinderwatch:cinder_rat","count":1,"radius":1,"respawnMs":30000}},
+  {"id":"cinder_rats_high","type":"npc_spawner","x":37,"y":14,"props":{"npc":"cinderwatch:cinder_rat","count":1,"radius":1,"respawnMs":30000}},
+  {"id":"broodmother","type":"npc_spawner","x":34,"y":4,"props":{"npc":"cinderwatch:broodmother","count":1,"radius":0,"respawnMs":120000}}
+]

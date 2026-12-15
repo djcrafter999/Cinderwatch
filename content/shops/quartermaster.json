@@ -1,0 +1,25 @@
+{
+  "name": "Outpost Stores",
+  "stock": [
+    {
+      "item": "cinderwatch:potion",
+      "price": 8
+    },
+    {
+      "item": "cinderwatch:short_sword",
+      "price": 20
+    },
+    {
+      "item": "cinderwatch:scrap_coat",
+      "price": 45,
+      "count": 2,
+      "restockMs": 300000
+    }
+  ],
+  "buys": {
+    "tags": [
+      "salvage"
+    ]
+  },
+  "sellRate": 0.5
+}

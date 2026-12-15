@@ -1,0 +1,279 @@
+/**
+ * Draws Cinderwatch's own art: the ash tileset, the townsfolk, the vermin
+ * and the item icons. Original work, no source images.
+ *
+ *   node art-scripts/ash.mjs
+ *
+ * Everything is drawn on a half-size grid and doubled, so one drawn pixel is
+ * 2x2 on screen. The output is the PNG files in content/; the .tileset.json
+ * and .sprite.json files next to them are edited by hand.
+ */
+import { writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { crc32, deflateSync } from 'node:zlib';
+
+const content = fileURLToPath(new URL('../content/', import.meta.url));
+
+// --- A small canvas and PNG writer ---------------------------------------
+
+const rgba = (hex) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)).concat(255);
+
+class Canvas {
+  constructor(width, height) {
+    this.width = width;
+    this.height = height;
+    this.data = new Uint8Array(width * height * 4);
+  }
+  set(x, y, hex) {
+    if (x < 0 || y < 0 || x >= this.width || y >= this.height) return;
+    this.data.set(rgba(hex), (y * this.width + x) * 4);
+  }
+  rect(x, y, w, h, hex) {
+    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.set(i, j, hex);
+  }
+  ellipse(cx, cy, rx, ry, hex) {
+    for (let y = Math.floor(cy - ry); y <= cy + ry; y++)
+      for (let x = Math.floor(cx - rx); x <= cx + rx; x++)
+        if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) this.set(x, y, hex);
+  }
+  /** Rows of characters; each names a colour of `palette`, '.' is empty. */
+  art(x, y, rows, palette) {
+    rows.forEach((row, j) => {
+      [...row].forEach((c, i) => {
+        if (c !== '.') this.set(x + i, y + j, palette[c]);
+      });
+    });
+  }
+  save(file, scale = 2) {
+    const w = this.width * scale;
+    const h = this.height * scale;
+    const raw = Buffer.alloc((w * 4 + 1) * h);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const from = (Math.floor(y / scale) * this.width + Math.floor(x / scale)) * 4;
+        raw.set(this.data.subarray(from, from + 4), y * (w * 4 + 1) + 1 + x * 4);
+      }
+    const chunk = (type, data) => {
+      const body = Buffer.concat([Buffer.from(type), data]);
+      const out = Buffer.alloc(body.length + 8);
+      out.writeUInt32BE(data.length, 0);
+      body.copy(out, 4);
+      out.writeUInt32BE(crc32(body), body.length + 4);
+      return out;
+    };
+    const header = Buffer.alloc(13);
+    header.writeUInt32BE(w, 0);
+    header.writeUInt32BE(h, 4);
+    header.set([8, 6, 0, 0, 0], 8);
+    const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+    const png = [signature, chunk('IHDR', header), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))];
+    writeFileSync(content + file, Buffer.concat(png));
+    console.log(`${file}: ${w}x${h}`);
+  }
+}
+
+/** Repeatable noise: the same pixel gets the same value in every run. */
+const noise = (x, y, seed) => {
+  let n = Math.imul(x + 1, 374761393) ^ Math.imul(y + 1, 668265263) ^ Math.imul(seed + 1, 1274126177);
+  n = Math.imul(n ^ (n >>> 13), 1103515245);
+  return ((n ^ (n >>> 16)) >>> 0) / 2 ** 32;
+};
+
+// --- Tiles (16x16 each, 8 per row) ---------------------------------------
+
+const tiles = new Canvas(128, 32);
+let tile = 0;
+const draw = (paint) => {
+  const ox = (tile % 8) * 16;
+  const oy = Math.floor(tile / 8) * 16;
+  paint({
+    speckle(base, light, dark, seed) {
+      for (let y = 0; y < 16; y++)
+        for (let x = 0; x < 16; x++) {
+          const n = noise(x, y, seed);
+          tiles.set(ox + x, oy + y, n < 0.07 ? dark : n > 0.93 ? light : base);
+        }
+    },
+    set: (x, y, c) => tiles.set(ox + x, oy + y, c),
+    rect: (x, y, w, h, c) => tiles.rect(ox + x, oy + y, w, h, c),
+    ellipse: (x, y, rx, ry, c) => tiles.ellipse(ox + x, oy + y, rx, ry, c),
+    art: (rows, palette) => tiles.art(ox, oy, rows, palette),
+  });
+  tile++;
+};
+
+const ash = (t, seed) => t.speckle('#6f6a68', '#7d7875', '#615c5b', seed);
+const cave = (t, seed) => t.speckle('#4a3f3d', '#564a47', '#3e3433', seed);
+const rock = (t) => {
+  t.rect(0, 0, 16, 16, '#231c1f');
+  for (const [x, y, w, h] of [[0, 1, 7, 5], [8, 0, 7, 6], [2, 7, 8, 4], [11, 7, 5, 5], [0, 12, 6, 4], [7, 12, 8, 4]]) {
+    t.rect(x, y, w, h, '#30272a');
+    t.rect(x, y, w, 1, '#403438');
+  }
+};
+const beacon = (t, flame) => {
+  t.speckle('#8a8580', '#96918b', '#7c7772', 8);
+  t.ellipse(7.5, 10.5, 6, 4.5, '#3a3638');
+  t.ellipse(7.5, 9.5, 5, 3.5, '#57525a');
+  t.ellipse(7.5, 9, 4, 2.5, '#b8401c');
+  t.art(flame, { r: '#d9531e', o: '#f58a2a', y: '#ffd35c', w: '#fff3c0' });
+};
+
+draw((t) => ash(t, 1)); // 0 ash
+draw((t) => { // 1 ash with live cinders
+  ash(t, 2);
+  for (const [x, y] of [[3, 4], [11, 2], [8, 9], [13, 12], [4, 13]]) {
+    t.set(x, y, '#d9531e');
+    t.set(x + 1, y, '#8c3b22');
+  }
+});
+draw((t) => { // 2 trodden road
+  t.speckle('#8d7a64', '#9a8770', '#7d6b57', 3);
+  for (const [x, y] of [[2, 5], [9, 3], [6, 11], [12, 13]]) t.rect(x, y, 3, 1, '#75634f');
+});
+draw((t) => { // 3 plank floor
+  t.rect(0, 0, 16, 16, '#8a6240');
+  for (let y = 3; y < 16; y += 4) t.rect(0, y, 16, 1, '#64452c');
+  for (const [x, y] of [[5, 0], [12, 4], [3, 8], [10, 12]]) t.rect(x, y, 1, 3, '#64452c');
+});
+draw((t) => { // 4 keep wall
+  t.rect(0, 0, 16, 16, '#3b383f');
+  for (let row = 0; row < 4; row++)
+    for (let x = row % 2 === 0 ? 0 : -4; x < 16; x += 8)
+      for (let i = Math.max(0, x); i < Math.min(16, x + 7); i++) {
+        t.rect(i, row * 4, 1, 3, '#5d5963');
+        t.set(i, row * 4, '#716d78');
+      }
+});
+draw((t) => { // 5 cistern
+  t.rect(0, 0, 16, 16, '#2c4a5c');
+  for (const [x, y] of [[2, 3], [9, 6], [4, 10], [11, 13]]) t.rect(x, y, 4, 1, '#4d7287');
+});
+draw((t) => { // 6 burnt tree
+  ash(t, 6);
+  t.art(
+    [
+      '................',
+      '...k.....k......',
+      '...kk...kk..k...',
+      '....kk..k..kk...',
+      '.k...kk.k.kk....',
+      '.kk...kkkkk.....',
+      '..kkk..kkk......',
+      '....kkkkkb......',
+      '......kkkb......',
+      '......kkb.......',
+      '......kkb.......',
+      '......kkb.......',
+      '......kkb.......',
+      '.....kkkbb......',
+      '....kk.kk.bb....',
+      '................',
+    ],
+    { k: '#221c1e', b: '#3d3133' },
+  );
+});
+draw((t) => { // 7 doorway
+  t.rect(0, 0, 16, 16, '#4b2f1b');
+  t.rect(1, 0, 14, 16, '#7a4e2b');
+  for (const x of [5, 10]) t.rect(x, 0, 1, 16, '#5c3920');
+  for (const y of [3, 12]) t.rect(1, y, 14, 1, '#8f8a86');
+  t.rect(12, 7, 2, 2, '#d8b04a');
+});
+draw((t) => { // 8 paving
+  t.rect(0, 0, 16, 16, '#6f6a66');
+  for (const [x, y] of [[0, 0], [8, 0], [0, 8], [8, 8]]) {
+    t.rect(x, y, 7, 7, '#8a8580');
+    t.rect(x, y, 7, 1, '#96918b');
+  }
+});
+const flameA = ['.......y........', '......oy........', '.....ooy.o......', '.....oyyoo......', '....royyyor.....', '....ooywyoo.....', '....roywyor.....', '.....rooor......'];
+const flameB = ['................', '........y.......', '.....o.yo.......', '.....ooyoo......', '....roywyo......', '....oyywyor.....', '....roywwor.....', '.....rooor......'];
+draw((t) => beacon(t, flameA)); // 9 beacon, flame 1
+draw((t) => beacon(t, flameB)); // 10 beacon, flame 2
+draw((t) => { // 11 way down or out
+  cave(t, 11);
+  t.ellipse(7.5, 8.5, 7.4, 6.8, '#8c3b22');
+  t.ellipse(7.5, 8.5, 6.2, 5.6, '#1b1416');
+  t.ellipse(7.5, 9.5, 4, 3.4, '#0a0708');
+});
+draw((t) => cave(t, 12)); // 12 cave floor
+draw((t) => rock(t)); // 13 cave rock
+draw((t) => { // 14 ember vein
+  rock(t);
+  for (const [x, y] of [[3, 3], [4, 4], [5, 5], [6, 5], [7, 6], [8, 7], [9, 7], [10, 8], [11, 9], [11, 10], [12, 11]]) {
+    t.set(x, y, '#ffb040');
+    t.set(x, y + 1, '#d9531e');
+  }
+});
+draw((t) => { // 15 bones and rubble
+  cave(t, 15);
+  t.rect(3, 5, 5, 1, '#cfc4b0');
+  t.rect(2, 4, 1, 3, '#cfc4b0');
+  t.rect(8, 4, 1, 3, '#cfc4b0');
+  t.rect(9, 11, 4, 2, '#635653');
+  t.rect(5, 12, 2, 2, '#635653');
+});
+tiles.save('tilesets/ash.png');
+
+// --- Townsfolk (16x16; rows south, west, east, north; idle, step, step) ---
+
+const bodies = {
+  south: ['.....hhhhhh.....', '....hhhhhhhh....', '....hssssssh....', '....hsksskshh...', '....hssssss.....', '.....ssssss.....', '....cccttccc....', '...ccccttcccc...', '...ccccttcccc...', '...sccbbbbccs...', '....cccttccc....', '....cccccccc....'],
+  north: ['.....hhhhhh.....', '....hhhhhhhh....', '....hhhhhhhh....', '....hhhhhhhh....', '....hhhhhhhh....', '.....hhhhhh.....', '....cccccccc....', '...cccccccccc...', '...cccccccccc...', '...sccbbbbccs...', '....cccccccc....', '....cccccccc....'],
+  west: ['.....hhhhhh.....', '....hhhhhhhh....', '....sssshhhh....', '....sksshhhh....', '....sssshhh.....', '.....sssss......', '.....tcccc......', '....tccccccc....', '....tcccsccc....', '....tbbbsbbb....', '.....ccccccc....', '.....ccccccc....'],
+};
+bodies.east = bodies.west.map((row) => [...row].reverse().join(''));
+const legs = {
+  front: [['.....ll..ll.....', '.....ll..ll.....', '.....ee..ee.....'], ['.....ll..ll.....', '.....ll..ee.....', '.....ee.........'], ['.....ll..ll.....', '.....ee..ll.....', '.........ee.....']],
+  side: [['......llll......', '......llll......', '......eeee......'], ['.....ll..ll.....', '....ll....ll....', '....ee....ee....'], ['......llll......', '.......ll.......', '......eeee......']],
+};
+const folk = (file, colours) => {
+  const palette = { s: '#d9a47c', k: '#1d1719', l: '#3a3238', e: '#241c1c', b: '#2b2120', ...colours };
+  const sheet = new Canvas(48, 64);
+  ['south', 'west', 'east', 'north'].forEach((direction, row) => {
+    const gait = direction === 'south' || direction === 'north' ? legs.front : legs.side;
+    gait.forEach((pair, column) => {
+      sheet.art(column * 16, row * 16 + 1, [...bodies[direction], ...pair], palette);
+    });
+  });
+  sheet.save(`sprites/${file}.png`);
+};
+folk('delver', { h: '#5b3b26', c: '#8c4a2f', t: '#d8b070' });
+folk('warden', { h: '#b9b4ae', c: '#34455c', t: '#d9722e' });
+folk('quartermaster', { h: '#2b2327', c: '#5f6b3c', t: '#c9b487', s: '#a86f4c' });
+
+// --- Vermin (idle, step, step) -------------------------------------------
+
+const ratBody = ['................', '................', '................', '................', '................', '...d.d..........', '..dbdbdddd......', '..bbbbbbbbbd....', '.bebbbbgbbbbd...', 'nbbbbbbbbgbbbt..', '.bbbbbgbbbbbb.t.', '...bbbbbbbbb...t'];
+const ratLegs = [['...dd...dd....t.', '...n....n....t..'], ['..dd.....dd...t.', '..n.......n..t..'], ['....dd.dd.....tt', '....n..n........']];
+const rat = (file, palette, scale = 2) => {
+  const sheet = new Canvas(48, 16);
+  ratLegs.forEach((pair, column) => {
+    sheet.art(column * 16, 1, [...ratBody, ...pair], palette);
+  });
+  sheet.save(`sprites/${file}.png`, scale);
+};
+rat('ash_rat', { b: '#8f8986', d: '#5e5856', g: '#a8a29e', e: '#1a1415', n: '#c48a86', t: '#b07c78' });
+rat('cinder_rat', { b: '#453537', d: '#2a1f21', g: '#f07a28', e: '#ffd35c', n: '#b8401c', t: '#8c3b22' });
+// The Broodmother is the same animal at twice the size.
+rat('broodmother', { b: '#5a2f2c', d: '#2d1618', g: '#ffb040', e: '#ffe98a', n: '#d9531e', t: '#a33a22' }, 4);
+
+// --- Items (16x16 each, one row) -----------------------------------------
+
+const K = { k: '#1d1719', y: '#f2c14e', Y: '#fff0a8', o: '#b8862b', p: '#c98a86', P: '#8f5c5a', r: '#d9531e', R: '#8c2f1c', f: '#ffb040', w: '#fff3c0', g: '#c9ccd4', G: '#8a8e99', b: '#7a4e2b', c: '#c9452f', C: '#e8776a', l: '#9a6b42', L: '#6b4729' };
+const icons = {
+  coin: ['', '', '', '.....kkkkkk', '....kyyyyyyk', '...kyYYyyyyok', '...kyYyooyyok', '...kyyyoyyyok', '...kyyyoyyyok', '...kyyyooyyok', '...kyyyyyyook', '....kyyyyook', '.....kkkkkk'],
+  tail: ['', '', '...........kk', '..........kppk', '..........kpPk', '.........kppk', '........kppk', '.......kppk', '......kppk', '.....kppk', '....kppk', '...kppPk', '...kPPk', '....kk'],
+  ember: ['', '', '.......kk', '......kffk', '.....kfwfrk', '.....kfwfrk', '....kffwfrRk', '....kffffrRk', '....krfffrRk', '.....krffrRk', '.....krrrRk', '......kRRk', '.......kk'],
+  potion: ['', '......kkkk', '......kbbk', '......kGGk', '......kgGk', '.....kggggk', '....kgccccGk', '...kgcCccccGk', '...kgcCccccGk', '...kgccccccGk', '...kgccccccGk', '....kgccccGk', '.....kkkkkk'],
+  sword: ['', '............kkk', '...........kggk', '..........kggGk', '.........kggGk', '........kggGk', '.......kggGk', '......kggGk', '..kk.kggGk', '..kokggGk', '...kooGk', '...kbook', '..kbbkkok', '.kbbk..kk', '.kkk'],
+  coat: ['', '', '...kkk....kkk', '..klllkkkklllk', '.kllllGGGGllllk', '.klllGggggGlllk', '.kLklGgGGgGlkLk', '..kklGggggGlkk', '...klGgGGgGlk', '...klGggggGlk', '...kLllLLllLk', '...kLLLLLLLLk', '....kkkkkkkk'],
+  heart: ['', '', '...kkk..kkk', '..krrrkkrrrk', '.krfffrrfffrk', '.krfwwffwwfrRk', '.krfwwwwwwfrRk', '.krrfwwwwfrrRk', '..krrfwwfrrRk', '...krrffrrRk', '....krrrrRk', '.....krrRk', '......kRk', '.......k'],
+  bolt: ['', '', '', '.....rrrr', '...rrffffrr', '..rrffwwffrr', '.rrffwwwwffr', 'rrfffwwwwffr', '.rrffwwwwffr', '..rrffwwffrr', '...rrffffrr', '.....rrrr'],
+};
+const items = new Canvas(Object.keys(icons).length * 16, 16);
+Object.values(icons).forEach((rows, i) => {
+  items.art(i * 16, 0, rows, K);
+});
+items.save('sprites/salvage.png');

@@ -6,23 +6,65 @@ commit. Plans and bugs are issues in this repository, not notes here.
 
 ## Pitch
 
-A small village with an elder, and a forest east of it with rats.
+A co-op frontier town and delve RPG for 10 to 50 players. The players are
+an expedition company holding Cinderwatch, a fortified outpost on the edge
+of an ash waste. They go down into the ruins and tunnels under it, haul
+back salvage, and keep the town's beacon fed.
 
-## Rules
+## The loop
 
-- The elder asks for 3 rat tails and pays 25 gold and a healing potion.
-- Rats drop rat tails (`content/loot_tables`).
+1. Warden Maren sends new players into the Ash-Warren for three tails.
+2. Quartermaster Tobin buys what they bring back and sells supplies.
+3. Maren then asks for beacon fuel, which means killing the Broodmother.
+   That fight is meant for a group.
 
 ## Maps
 
 | Map | What it is |
 |-----|------------|
-| `town` | The village, the elder, the start |
-| `forest` | East of town: rats |
+| `outpost` | Cinderwatch Outpost: the start, the beacon square, the warden's hall (north), the stores (south-east), an empty bunkhouse (south-west), and a strip of waste past the east gate |
+| `ash_warren` | The Ash-Warren, through the tunnel mouth east of the gate. Going in: the crossways, ash-rat nests north and south, the ember gallery east, and the brood den north of that |
+
+The tunnel from the ember gallery to the brood den is one tile wide, so one
+player can hold it.
+
+## People
+
+- Warden Maren gives both quests.
+- Quartermaster Tobin runs the shop. He buys items tagged `salvage` at half
+  their value, and sells potions, short swords and a few scrap coats.
+
+## Enemies
+
+| NPC | Level | Behaviour | Always drops |
+|-----|-------|-----------|--------------|
+| Ash Rat | 1 | Fights back only | A tail |
+| Cinder Rat | 2 | Attacks within 3 tiles | An ember shard |
+| Broodmother | 4 | Attacks within 4 tiles, back after 2 minutes | A cinder heart, 2 to 4 ember shards |
+
+A lone new player loses to the Broodmother; two or more with no gear can
+beat her. `tests/game.test.ts` holds one losing and three winning.
+
+Ash rats may also drop a potion or a short sword.
+
+## Quests
+
+| Quest | Needs | Pays |
+|-------|-------|------|
+| Thin the Warren (`warren_tails`) | 3 ash-rat tails | 60 XP, 25 gold, a potion |
+| Feed the Beacon (`feed_the_beacon`), after the first | 3 ember shards, 1 cinder heart | 150 XP, 60 gold, a scrap coat |
+
+She drops one heart per kill, so a group takes turns finishing the quest.
 
 ## Modules
 
-The RPG kit (`kitRpg()` in `flagstone.config.ts`).
+The RPG kit (`kitRpg()` in `flagstone.config.ts`). Every player starts with
+Firebolt. Both maps are shared by everyone.
+
+## Art
+
+Original pixel art, drawn by `art-scripts/ash.mjs`: edit the script and run
+`node art-scripts/ash.mjs` again.
 
 ## Open questions
 

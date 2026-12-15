@@ -1,0 +1,141 @@
+{
+  "npc": "cinderwatch:warden",
+  "start": [
+    {
+      "if": [
+        {
+          "quest": "cinderwatch:feed_the_beacon",
+          "is": "ready"
+        }
+      ],
+      "to": "beacon_turn_in"
+    },
+    {
+      "if": [
+        {
+          "quest": "cinderwatch:feed_the_beacon",
+          "is": "active"
+        }
+      ],
+      "to": "beacon_waiting"
+    },
+    {
+      "if": [
+        {
+          "quest": "cinderwatch:feed_the_beacon",
+          "is": "done"
+        }
+      ],
+      "to": "beacon_lit"
+    },
+    {
+      "if": [
+        {
+          "quest": "cinderwatch:warren_tails",
+          "is": "ready"
+        }
+      ],
+      "to": "tails_turn_in"
+    },
+    {
+      "if": [
+        {
+          "quest": "cinderwatch:warren_tails",
+          "is": "active"
+        }
+      ],
+      "to": "tails_waiting"
+    },
+    {
+      "if": [
+        {
+          "quest": "cinderwatch:warren_tails",
+          "is": "done"
+        }
+      ],
+      "to": "beacon_offer"
+    },
+    {
+      "to": "hello"
+    }
+  ],
+  "nodes": {
+    "hello": {
+      "text": "New to the company, {player}? Then start below. Ash rats are digging toward our walls. Bring me three tails from the Ash-Warren and I will pay you.",
+      "choices": [
+        {
+          "text": "I will.",
+          "do": [
+            {
+              "startQuest": "cinderwatch:warren_tails"
+            }
+          ],
+          "to": "tails_accepted"
+        },
+        {
+          "text": "Maybe later."
+        }
+      ]
+    },
+    "tails_accepted": {
+      "text": "Follow the road out of the east gate. The Warren opens at the end of it."
+    },
+    "tails_waiting": {
+      "text": "Three tails, {player}. The Warren is past the east gate."
+    },
+    "tails_turn_in": {
+      "text": "Three tails. Good work.",
+      "choices": [
+        {
+          "text": "Here you are.",
+          "do": [
+            {
+              "completeQuest": "cinderwatch:warren_tails"
+            }
+          ],
+          "to": "beacon_offer"
+        }
+      ]
+    },
+    "beacon_offer": {
+      "text": "One more thing. The beacon is burning low. I need three ember shards and the heart of the Broodmother that nests past the ember gallery. Do not go alone.",
+      "choices": [
+        {
+          "text": "The beacon will burn.",
+          "do": [
+            {
+              "startQuest": "cinderwatch:feed_the_beacon"
+            }
+          ],
+          "to": "beacon_accepted"
+        },
+        {
+          "text": "Not yet."
+        }
+      ]
+    },
+    "beacon_accepted": {
+      "text": "Cinder rats carry the shards, and they bite first. Hold the narrow tunnel if the den gets loud."
+    },
+    "beacon_waiting": {
+      "text": "Three ember shards and the Broodmother's heart, {player}. The beacon will not wait forever."
+    },
+    "beacon_turn_in": {
+      "text": "Is that the heart? Quickly, before it cools.",
+      "choices": [
+        {
+          "text": "Feed the beacon.",
+          "do": [
+            {
+              "completeQuest": "cinderwatch:feed_the_beacon"
+            }
+          ],
+          "to": "beacon_lit"
+        }
+      ]
+    },
+    "beacon_lit": {
+      "text": "Look at it burn. Cinderwatch stands another season because of you, {player}."
+    }
+  }
+}

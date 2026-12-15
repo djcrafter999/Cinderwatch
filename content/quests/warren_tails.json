@@ -1,0 +1,25 @@
+{
+  "name": "Thin the Warren",
+  "description": "Ash rats are tunnelling toward the outpost walls. Warden Maren wants proof that somebody is dealing with them.",
+  "stages": [
+    {
+      "text": "Bring Warden Maren three ash-rat tails from the Ash-Warren, east of the gate.",
+      "objectives": [
+        {
+          "collect": "cinderwatch:rat_tail",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "rewards": {
+    "xp": 60,
+    "currency": 25,
+    "items": [
+      {
+        "item": "cinderwatch:potion",
+        "count": 1
+      }
+    ]
+  }
+}

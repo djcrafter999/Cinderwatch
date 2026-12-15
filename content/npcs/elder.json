@@ -1,7 +1,0 @@
-{
-  "name": "Elder",
-  "sprite": "cinderwatch:character",
-  "faction": "town",
-  "attackable": false,
-  "behaviour": { "fightsBack": false }
-}

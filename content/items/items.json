@@ -1,18 +1,45 @@
 [
   {
     "id": "rat_tail",
-    "name": "Rat Tail",
-    "description": "The elder pays for these.",
-    "sprite": "cinderwatch:items",
+    "name": "Ash-Rat Tail",
+    "description": "Proof of a kill. The warden and the quartermaster both want them.",
+    "sprite": "cinderwatch:salvage",
     "animation": "tail",
     "stackable": true,
-    "value": 1
+    "tags": [
+      "salvage"
+    ],
+    "value": 2
+  },
+  {
+    "id": "ember_shard",
+    "name": "Ember Shard",
+    "description": "Warm to the touch. The beacon burns these.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "ember",
+    "stackable": true,
+    "tags": [
+      "salvage"
+    ],
+    "value": 8
+  },
+  {
+    "id": "cinder_heart",
+    "name": "Cinder Heart",
+    "description": "It still beats, and it is far too hot to hold for long.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "heart",
+    "stackable": true,
+    "tags": [
+      "salvage"
+    ],
+    "value": 40
   },
   {
     "id": "potion",
     "name": "Healing Potion",
     "description": "Restores 30 health.",
-    "sprite": "cinderwatch:items",
+    "sprite": "cinderwatch:salvage",
     "animation": "potion",
     "stackable": true,
     "maxStack": 10,
@@ -23,10 +50,30 @@
     "id": "short_sword",
     "name": "Short Sword",
     "description": "Better than bare hands.",
-    "sprite": "cinderwatch:items",
+    "sprite": "cinderwatch:salvage",
     "animation": "sword",
     "slot": "main_hand",
-    "modifiers": [{ "target": "attack", "add": 3 }],
+    "modifiers": [
+      {
+        "target": "attack",
+        "add": 3
+      }
+    ],
     "value": 12
+  },
+  {
+    "id": "scrap_coat",
+    "name": "Scrap Coat",
+    "description": "Boiled leather with salvaged plate sewn in.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "coat",
+    "slot": "chest",
+    "modifiers": [
+      {
+        "target": "defense",
+        "add": 2
+      }
+    ],
+    "value": 30
   }
 ]
