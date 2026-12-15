@@ -36,6 +36,18 @@
     "value": 40
   },
   {
+    "id": "shade_ash",
+    "name": "Shade Ash",
+    "description": "What is left when a shade comes apart. It is colder than it should be.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "shade_ash",
+    "stackable": true,
+    "tags": [
+      "salvage"
+    ],
+    "value": 14
+  },
+  {
     "id": "potion",
     "name": "Healing Potion",
     "description": "Restores 30 health.",

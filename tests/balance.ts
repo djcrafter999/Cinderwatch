@@ -3,6 +3,7 @@ import type {} from '@flagstone-engine/combat/shared';
 import type {} from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import type { EntityId } from '@flagstone-engine/schema';
+import type {} from '@flagstone-engine/weather/shared';
 import type { scenario } from '@flagstone-engine/testkit';
 
 /**
@@ -52,6 +53,8 @@ export interface FightPlan {
   /** Shown name of the NPC to kill; it must be in sight of the first tile. */
   readonly enemy: string;
   readonly map: string;
+  /** Spawns the enemy here first, for one that is not always on the map: content name, x, y. */
+  readonly spawn?: readonly [npc: string, x: number, y: number];
   /** Where the players start, one tile each. */
   readonly at: readonly (readonly [x: number, y: number])[];
   /** Item names (`short_sword`) every player wears. */
@@ -66,6 +69,11 @@ export async function playFight(
   seed: number,
 ): Promise<{ won: boolean; world: World; bots: Bot[] }> {
   const world = await t.startGame(game, { seed });
+  // A clear day, so no shadow creature joins a fight that is not about it.
+  world.server.modules.use('weather').set(null, 'cinderwatch:outpost');
+  // The odd wait starts every fight at another point of the enemy's rhythm: with
+  // one fixed start, a tick's difference can swing the win rate by 20 points.
+  await world.advance({ ms: 1100 + ((seed * 137) % 1500) });
   const inventory = world.server.modules.use('inventory');
   const bots: Bot[] = [];
   for (let i = 0; i < players; i++) {
@@ -85,6 +93,11 @@ export async function playFight(
     const [x, y] = plan.at[i % plan.at.length] ?? [0, 0];
     await world.command(`teleport delver${i} ${x} ${y} 0 ${plan.map}`);
     await bot.waitFor(() => bot.mapId() === plan.map, { what: plan.map });
+  }
+  if (plan.spawn !== undefined) {
+    const [npc, x, y] = plan.spawn;
+    await world.command(`npc:spawn cinderwatch:${npc} ${x} ${y} 0 ${plan.map}`);
+    await world.advance({ ticks: 2 });
   }
   const enemy = bots[0]?.find(plan.enemy);
   if (enemy === undefined) throw new Error(`${plan.enemy} is not in sight`);

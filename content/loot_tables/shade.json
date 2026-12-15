@@ -1,0 +1,17 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "cinderwatch:shade_ash",
+      "chance": 1
+    },
+    {
+      "item": "cinderwatch:ember_shard",
+      "chance": 0.35
+    }
+  ],
+  "currency": {
+    "min": 5,
+    "max": 10
+  }
+}

@@ -43,6 +43,17 @@ The outpost and the waste strip have weather; the Ash-Warren has none. Every
 5 real minutes it is picked again: clear (7 in 10), ash rain (2 in 10) or
 dense ash fog (1 in 10). Ash rain and fog both count as a storm.
 
+## Shadow creatures
+
+At night, or in a storm by day, four Shades come out on the waste strip. In
+a storm at night two Ash Stalkers join them: the moment the whole company is
+needed at the gate. Everyone gets a chat line when the dark comes, when the
+stalkers come and when it is over. All of them vanish when the light is back.
+
+Shades keep away from the road on their own, so a new player can still reach
+the Warren on a clear night. Stalkers roam across it. Nothing comes inside
+the walls yet.
+
 ## People
 
 - Warden Maren gives both quests.
@@ -55,6 +66,8 @@ dense ash fog (1 in 10). Ash rain and fog both count as a storm.
 |-----|-------|-----------|--------------|
 | Ash Rat | 1 | Fights back only | A tail |
 | Cinder Rat | 2 | Attacks within 3 tiles | An ember shard |
+| Shade | 3 | Night or storm; attacks within 4 tiles; back after 45 s | Shade ash, sometimes an ember shard |
+| Ash Stalker | 5 | Storm at night; attacks within 6 tiles; back after 3 minutes | 2 to 3 shade ash, 2 to 3 ember shards |
 | Broodmother | 4 | Attacks within 4 tiles, back after 2 minutes | A cinder heart, 2 to 4 ember shards |
 
 The Broodmother is the first fight for two players, and the gate to the
@@ -68,9 +81,14 @@ for every new enemy and boss and add a row here.
 
 | Fight | Target | Now |
 |-------|--------|-----|
-| Cinder Rat, one player | Safe | 97% |
+| Cinder Rat, one player | Safe | 96% |
+| Shade, one player | A gamble | 70% |
+| Shade, two players | Safe | 100% |
+| Ash Stalker, two players | Hopeless | 0% |
+| Ash Stalker, three players | About 60% | 58% |
+| Ash Stalker, four players | Safe | 100% |
 | Broodmother, one player | About 0% | 0% |
-| Broodmother, two players | About 60% | 64% |
+| Broodmother, two players | About 60% | 62% |
 | Broodmother, three players | About 90% | 100% |
 
 Ash rats may also drop a potion or a short sword.
@@ -88,7 +106,7 @@ She drops one heart per kill, so a group takes turns finishing the quest.
 
 The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`,
 `weather`, and the game's own `nightwatch` (`modules/nightwatch`): night,
-storms and lanterns. Every player starts with
+storms, lanterns and the shadow creatures. Every player starts with
 Firebolt. Both maps are shared by everyone.
 
 ## Art

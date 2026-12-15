@@ -267,9 +267,24 @@ rat('cinder_rat', { b: '#453537', d: '#2a1f21', g: '#f07a28', e: '#ffd35c', n: '
 // The Broodmother is the same animal at twice the size.
 rat('broodmother', { b: '#5a2f2c', d: '#2d1618', g: '#ffb040', e: '#ffe98a', n: '#d9531e', t: '#a33a22' }, 4);
 
+// --- Shadows (idle, drift, drift) ----------------------------------------
+
+const shadowArms = ['..v..........v..', '.vv..........vv.', '..vv........vv..'];
+const shadow = (file, palette, scale) => {
+  const sheet = new Canvas(48, 16);
+  shadowArms.forEach((arms, column) => {
+    const tail = [['....vv.vv.vv....', '.....v..v..v....'], ['...vv.vv.vv.....', '...v..v..v......'], ['.....vv.vv.vv...', '......v..v..v...']][column];
+    sheet.art(column * 16, 0, ['......v..v......', '.....vvvvvv.....', '....vvvvvvvv....', '....vvevvevv....', '....vvevvevv....', '....vvvvvvvv....', '...vvvdddvvvv...', arms, '..vvvvddvvvvvv..', '...vvvvvvvvvv...', '...vvvdvvdvvv...', '....vvvvvvvv....', '....vvvvvvvv....', '....vvvvvvv.....', ...tail], palette);
+    sheet.art(column * 16 + 4, 7, ['vvddddvv'], palette);
+  });
+  sheet.save(`sprites/${file}.png`, scale);
+};
+shadow('shade', { v: '#2a2440', d: '#171226', e: '#9fd8ff' }, 2);
+shadow('ash_stalker', { v: '#3c3236', d: '#1c1518', e: '#ff7a3c' }, 3);
+
 // --- Items (16x16 each, one row) -----------------------------------------
 
-const K = { k: '#1d1719', y: '#f2c14e', Y: '#fff0a8', o: '#b8862b', p: '#c98a86', P: '#8f5c5a', r: '#d9531e', R: '#8c2f1c', f: '#ffb040', w: '#fff3c0', g: '#c9ccd4', G: '#8a8e99', b: '#7a4e2b', c: '#c9452f', C: '#e8776a', l: '#9a6b42', L: '#6b4729' };
+const K = { k: '#1d1719', y: '#f2c14e', Y: '#fff0a8', o: '#b8862b', p: '#c98a86', P: '#8f5c5a', r: '#d9531e', R: '#8c2f1c', f: '#ffb040', w: '#fff3c0', g: '#c9ccd4', G: '#8a8e99', b: '#7a4e2b', c: '#c9452f', C: '#e8776a', l: '#9a6b42', L: '#6b4729', v: '#1c172c', u: '#4a4268', U: '#9fd8ff' };
 const icons = {
   coin: ['', '', '', '.....kkkkkk', '....kyyyyyyk', '...kyYYyyyyok', '...kyYyooyyok', '...kyyyoyyyok', '...kyyyoyyyok', '...kyyyooyyok', '...kyyyyyyook', '....kyyyyook', '.....kkkkkk'],
   tail: ['', '', '...........kk', '..........kppk', '..........kpPk', '.........kppk', '........kppk', '.......kppk', '......kppk', '.....kppk', '....kppk', '...kppPk', '...kPPk', '....kk'],
@@ -279,6 +294,7 @@ const icons = {
   coat: ['', '', '...kkk....kkk', '..klllkkkklllk', '.kllllGGGGllllk', '.klllGggggGlllk', '.kLklGgGGgGlkLk', '..kklGggggGlkk', '...klGgGGgGlk', '...klGggggGlk', '...kLllLLllLk', '...kLLLLLLLLk', '....kkkkkkkk'],
   heart: ['', '', '...kkk..kkk', '..krrrkkrrrk', '.krfffrrfffrk', '.krfwwffwwfrRk', '.krfwwwwwwfrRk', '.krrfwwwwfrrRk', '..krrfwwfrrRk', '...krrffrrRk', '....krrrrRk', '.....krrRk', '......kRk', '.......k'],
   bolt: ['', '', '', '.....rrrr', '...rrffffrr', '..rrffwwffrr', '.rrffwwwwffr', 'rrfffwwwwffr', '.rrffwwwwffr', '..rrffwwffrr', '...rrffffrr', '.....rrrr'],
+  shade_ash: ['', '', '', '.......vv', '......vuuv', '.....vuuuuv', '.....vuUUuv', '....vuuUUuuv', '...vuuuuuuuuv', '..vuuUuuuuUuuv', '..vuuuuuuuuuuv', '...vvvvvvvvvv'],
 };
 const items = new Canvas(Object.keys(icons).length * 16, 16);
 Object.values(icons).forEach((rows, i) => {

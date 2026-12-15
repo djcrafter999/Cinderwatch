@@ -1,0 +1,17 @@
+{
+  "name": "Shade",
+  "sprite": "cinderwatch:shade",
+  "speedMs": 320,
+  "level": 3,
+  "bonus": {
+    "health": -6
+  },
+  "xp": 80,
+  "loot": "cinderwatch:shade",
+  "behaviour": {
+    "aggroRadius": 4,
+    "wander": 2,
+    "wanderChance": 0.3,
+    "leash": 10
+  }
+}
