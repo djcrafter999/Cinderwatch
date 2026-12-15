@@ -3,6 +3,7 @@ import { lighting } from '@flagstone-engine/lighting';
 import { defineGame } from '@flagstone-engine/schema';
 import { weather } from '@flagstone-engine/weather';
 import { nightwatch } from '#nightwatch';
+import { salvage } from '#salvage';
 
 export default defineGame({
   id: 'cinderwatch',
@@ -37,5 +38,6 @@ export default defineGame({
     ],
     [weather, { fadeMs: 6000 }],
     [nightwatch, {}],
+    [salvage, {}],
   ],
 });

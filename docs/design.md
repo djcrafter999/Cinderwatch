@@ -68,6 +68,14 @@ the walls. Feeding it drives them out again.
   40%. Finishing Feed the Beacon burns what the warden was given (55%).
 - Chat warns everyone when it falls below 34%.
 
+## Dying
+
+A dead player wakes at the outpost after 3 seconds with full health. Half of
+each kind of salvage they carried, rounded down, stays where they fell. Gear,
+potions, gold and quest relics are never lost, and neither is a single piece
+of anything. The drop is theirs alone for 30 seconds, then anyone's, and is
+gone after 2 minutes: long enough for a companion to bring it home.
+
 ## People
 
 - Warden Maren gives both quests.
@@ -120,7 +128,8 @@ She drops one heart per kill, so a group takes turns finishing the quest.
 
 The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`,
 `weather`, and the game's own `nightwatch` (`modules/nightwatch`): night,
-storms, lanterns, the beacon and the shadow creatures. Every player starts with
+storms, lanterns, the beacon and the shadow creatures; and `salvage`
+(`modules/salvage`): what dying costs. Every player starts with
 Firebolt. Both maps are shared by everyone.
 
 ## Art
