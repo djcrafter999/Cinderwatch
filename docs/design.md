@@ -25,6 +25,13 @@ back salvage, and keep the town's beacon fed.
 | `outpost` | Cinderwatch Outpost: the start, the beacon square, the warden's hall (north), the stores (south-east), an empty bunkhouse (south-west), and a strip of waste past the east gate |
 | `ash_warren` | The Ash-Warren, through the tunnel mouth east of the gate. Going in: the crossways, ash-rat nests north and south, the ember gallery east, and the brood den north of that |
 
+| `sunken_works` | Floor 2, the Sunken Works: halls somebody built long before the outpost, behind the brood den. The pillar hall, then two ways round to the shaft hall: east through the furnace room or south over the cistern walk. The bunks to the west are a dead end |
+| `ember_deep` | Floor 3, the Ember Deep: caverns over the fire. A river of slag with a narrow crossing (north) and a wide one (south); each leads over a ledge to the last hearth |
+
+Each floor is a map of its own, joined by portals that go both ways, so a
+later one can belong to one party. The only way down is past the
+Broodmother. Going up again is always on foot.
+
 The tunnel from the ember gallery to the brood den is one tile wide, so one
 player can hold it.
 
@@ -34,12 +41,15 @@ A day lasts 40 real minutes: 28 of day, then 12 of night, from 21:30 to
 04:42 on the game's clock. A new world starts at 08:00.
 
 At night the outpost is lit by the beacon and the lanterns on its walls and
-doors. The Ash-Warren is always dark, apart from its ember veins. Every
+doors. Below ground it is always dark, and darker the deeper you
+go: ember veins light the Ash-Warren, a few old lamps the Sunken Works, and
+only the slag the Ember Deep. Ways up and down glow faintly. Every
 player carries a lantern that lights 5 tiles and that others can see.
 
 ## Weather
 
-The outpost and the waste strip have weather; the Ash-Warren has none. Every
+The outpost and the waste strip have weather; the Ash-Warren and the Sunken Works have
+none. The Ember Deep is always in ember haze, which is only for looks. Every
 5 real minutes it is picked again: clear (7 in 10), ash rain (2 in 10) or
 dense ash fog (1 in 10). Ash rain and fog both count as a storm.
 
@@ -130,7 +140,7 @@ The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`,
 `weather`, and the game's own `nightwatch` (`modules/nightwatch`): night,
 storms, lanterns, the beacon and the shadow creatures; and `salvage`
 (`modules/salvage`): what dying costs. Every player starts with
-Firebolt. Both maps are shared by everyone.
+Firebolt. All maps are shared by everyone.
 
 ## Art
 

@@ -1,0 +1,13 @@
+{
+  "name": "Ember Haze",
+  "precipitation": {
+    "kind": "snow",
+    "density": 1.5,
+    "speed": 0.8,
+    "angle": -40,
+    "color": "#ffb040",
+    "alpha": 0.8,
+    "size": 0.07
+  },
+  "fog": { "color": "#5a2a1a", "alpha": 0.22, "drift": 0.4 }
+}

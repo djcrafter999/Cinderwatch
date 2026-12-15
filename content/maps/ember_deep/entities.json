@@ -1,0 +1,4 @@
+[
+  {"id":"way_up","type":"light","x":2,"y":18,"props":{"radius":3,"color":"#ffcf8a","intensity":0.6,"flicker":0.1}},
+  {"id":"to_works","type":"portal","x":2,"y":18,"props":{"to":{"map":"cinderwatch:sunken_works","x":39,"y":26}}}
+]

@@ -1,5 +1,7 @@
 [
   {"id":"to_outpost","type":"portal","x":2,"y":16,"props":{"to":{"map":"cinderwatch:outpost","x":34,"y":13}}},
+  {"id":"way_down","type":"light","x":40,"y":10,"props":{"radius":3,"color":"#ffcf8a","intensity":0.6,"flicker":0.1}},
+  {"id":"to_works","type":"portal","x":40,"y":10,"props":{"to":{"map":"cinderwatch:sunken_works","x":3,"y":6}}},
   {"id":"rats_crossways","type":"npc_spawner","x":19,"y":14,"props":{"npc":"cinderwatch:ash_rat","count":2,"radius":3,"respawnMs":20000}},
   {"id":"rats_north","type":"npc_spawner","x":18,"y":4,"props":{"npc":"cinderwatch:ash_rat","count":4,"radius":3,"respawnMs":20000}},
   {"id":"rats_south","type":"npc_spawner","x":18,"y":27,"props":{"npc":"cinderwatch:ash_rat","count":4,"radius":3,"respawnMs":20000}},

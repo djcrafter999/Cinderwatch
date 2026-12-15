@@ -81,7 +81,7 @@ const noise = (x, y, seed) => {
 
 // --- Tiles (16x16 each, 8 per row) ---------------------------------------
 
-const tiles = new Canvas(128, 48);
+const tiles = new Canvas(128, 64);
 let tile = 0;
 const draw = (paint) => {
   const ox = (tile % 8) * 16;
@@ -104,6 +104,13 @@ const draw = (paint) => {
 
 const ash = (t, seed) => t.speckle('#6f6a68', '#7d7875', '#615c5b', seed);
 const cave = (t, seed) => t.speckle('#4a3f3d', '#564a47', '#3e3433', seed);
+const bones = (t, rubble) => {
+  t.rect(3, 5, 5, 1, '#cfc4b0');
+  t.rect(2, 4, 1, 3, '#cfc4b0');
+  t.rect(8, 4, 1, 3, '#cfc4b0');
+  t.rect(9, 11, 4, 2, rubble);
+  t.rect(5, 12, 2, 2, rubble);
+};
 const rock = (t) => {
   t.rect(0, 0, 16, 16, '#231c1f');
   for (const [x, y, w, h] of [[0, 1, 7, 5], [8, 0, 7, 6], [2, 7, 8, 4], [11, 7, 5, 5], [0, 12, 6, 4], [7, 12, 8, 4]]) {
@@ -219,11 +226,7 @@ draw((t) => { // 14 ember vein
 });
 draw((t) => { // 15 bones and rubble
   cave(t, 15);
-  t.rect(3, 5, 5, 1, '#cfc4b0');
-  t.rect(2, 4, 1, 3, '#cfc4b0');
-  t.rect(8, 4, 1, 3, '#cfc4b0');
-  t.rect(9, 11, 4, 2, '#635653');
-  t.rect(5, 12, 2, 2, '#635653');
+  bones(t, '#635653');
 });
 draw((t) => { // 16 keep wall with a lantern
   keepWall(t);
@@ -231,6 +234,61 @@ draw((t) => { // 16 keep wall with a lantern
   t.rect(5, 4, 6, 8, '#2b2120');
   t.rect(6, 5, 4, 6, '#ffb040');
   t.rect(7, 6, 2, 4, '#fff3c0');
+});
+// The Sunken Works: an older people's flagstones and masonry, and their lamps.
+const worksWall = (t) => {
+  t.rect(0, 0, 16, 16, '#1f2629');
+  for (let row = 0; row < 2; row++)
+    for (let x = row === 0 ? 0 : -6; x < 16; x += 12)
+      for (let i = Math.max(0, x); i < Math.min(16, x + 11); i++) {
+        t.rect(i, row * 8, 1, 7, '#3c484b');
+        t.set(i, row * 8, '#53625f');
+        t.set(i, row * 8 + 6, '#2f3a3d');
+      }
+  for (const [x, y] of [[4, 3], [5, 4], [5, 5], [11, 10], [10, 11], [10, 12]]) t.set(x, y, '#1f2629');
+};
+const worksFloor = (t) => {
+  t.speckle('#39403f', '#434b49', '#2f3635', 17);
+  t.rect(0, 0, 16, 1, '#2a302f');
+  t.rect(0, 0, 1, 16, '#2a302f');
+  for (const [x, y] of [[6, 4], [7, 5], [8, 5], [9, 6], [9, 7], [10, 8]]) t.set(x, y, '#262c2b');
+};
+draw((t) => worksFloor(t)); // 17 works floor
+draw((t) => worksWall(t)); // 18 works wall
+draw((t) => { // 19 works wall with a lamp that never went out
+  worksWall(t);
+  t.rect(5, 3, 6, 9, '#171c1e');
+  t.rect(6, 4, 4, 7, '#4fb3a5');
+  t.rect(7, 5, 2, 5, '#d4fff2');
+});
+const slag = (t, shift) => {
+  t.rect(0, 0, 16, 16, '#b8401c');
+  for (let y = 0; y < 16; y++)
+    for (let x = 0; x < 16; x++) {
+      const n = Math.sin((x + shift) * 0.8 + Math.sin(y * 0.7) * 2) + noise(x, y, 20 + shift) * 0.8;
+      if (n > 1.1) t.set(x, y, '#ffb040');
+      else if (n > 0.5) t.set(x, y, '#e8641f');
+      else if (n < -0.7) t.set(x, y, '#6b2417');
+    }
+};
+draw((t) => slag(t, 0)); // 20 slag, flowing 1
+draw((t) => slag(t, 3)); // 21 slag, flowing 2
+const deepFloor = (t, seed) => t.speckle('#2c2529', '#3a3036', '#221c20', seed);
+draw((t) => deepFloor(t, 22)); // 22 deep floor
+draw((t) => { // 23 deep rock
+  t.rect(0, 0, 16, 16, '#0f0b0e');
+  t.art(
+    ['...aaaa.....aaa.', '..abbbba...abba.', '.abbbbcc..abbcc.', '.bbbbcc..abbbcc.', '.bbbcc...bbbcc..', '..ccc..a..ccc...', '......aba.......', '.aaa.abbbaa..aa.', 'abbbaabbbbba.ba.', 'bbbccbbbbbcc.bb.', 'bbcc.bbbbcc..bcc', '.cc...cccc....c.', '...aaa....aaaa..', '..abbba..abbbba.', '..bbbcc..bbbbcc.', '...ccc....cccc..'],
+    { a: '#453a44', b: '#272027', c: '#1a151a' },
+  );
+});
+draw((t) => { // 24 bones on the works floor
+  worksFloor(t);
+  bones(t, '#56615e');
+});
+draw((t) => { // 25 bones on the deep floor
+  deepFloor(t, 25);
+  bones(t, '#453a40');
 });
 tiles.save('tilesets/ash.png');
 

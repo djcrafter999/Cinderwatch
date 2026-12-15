@@ -7,7 +7,9 @@ import type { EntityId } from '@flagstone-engine/schema';
 import type {} from '@flagstone-engine/shops/shared';
 import type {} from '@flagstone-engine/stats/shared';
 import { scenario } from '@flagstone-engine/testkit';
+import type {} from '@flagstone-engine/weather/shared';
 import { expect } from 'vitest';
+import type {} from '#nightwatch';
 import { BROODMOTHER, type Bot, fight, game, idOf, near, playFight, type World } from './balance.ts';
 
 const TAILS = 'cinderwatch:warren_tails';
@@ -141,6 +143,33 @@ scenario(
     for (const bot of bots) await pickUpAll(world, bot);
     const hearts = bots.reduce((sum, bot) => sum + inventory.count(idOf(bot), 'cinderwatch:cinder_heart'), 0);
     expect(hearts).toBe(1);
+  },
+  60_000,
+);
+
+scenario(
+  'the way down goes past the brood den, through the Sunken Works, to the Ember Deep, and back up',
+  async (t) => {
+    const world = await t.startGame(game);
+    const stats = world.server.modules.use('stats');
+    const alice = await world.bot('alice');
+    // Tough enough to walk past everything that lives there.
+    stats.addModifier(idOf(alice), { source: 'test', target: 'health', add: 100_000 });
+    stats.restore(idOf(alice));
+    await world.command('teleport alice 34 9 0 cinderwatch:ash_warren');
+    await alice.waitFor(() => alice.mapId() === 'cinderwatch:ash_warren', { what: 'the Ash-Warren' });
+    const take = async (x: number, y: number, map: string): Promise<void> => {
+      await alice.intent('core:moveTo', { x, y, floor: 0 });
+      await alice.waitFor(() => alice.mapId() === `cinderwatch:${map}`, { what: map, timeoutTicks: 2000 });
+    };
+    await take(40, 10, 'sunken_works');
+    await take(39, 28, 'ember_deep');
+    expect(world.server.modules.use('weather').current('cinderwatch:ember_deep')).toBe('cinderwatch:ember_haze');
+    // The haze below is not a storm above: no Shades come out for it.
+    world.server.modules.use('weather').set(null, 'cinderwatch:outpost');
+    expect(world.server.modules.use('nightwatch').isStorm()).toBe(false);
+    await take(2, 18, 'sunken_works');
+    await take(2, 6, 'ash_warren');
   },
   60_000,
 );

@@ -1,0 +1,6 @@
+[
+  {"id":"way_up","type":"light","x":2,"y":6,"props":{"radius":3,"color":"#ffcf8a","intensity":0.6,"flicker":0.1}},
+  {"id":"to_warren","type":"portal","x":2,"y":6,"props":{"to":{"map":"cinderwatch:ash_warren","x":40,"y":9}}},
+  {"id":"way_down","type":"light","x":39,"y":28,"props":{"radius":3,"color":"#ffcf8a","intensity":0.6,"flicker":0.1}},
+  {"id":"to_deep","type":"portal","x":39,"y":28,"props":{"to":{"map":"cinderwatch:ember_deep","x":3,"y":18}}}
+]
