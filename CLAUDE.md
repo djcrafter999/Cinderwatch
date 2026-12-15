@@ -26,6 +26,12 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
   (`maps: add the mill`). Work on a branch and open a pull request;
   CI (`.github/workflows/ci.yml`) runs validate, test and build.
 - Commit `package-lock.json`: CI installs from it with `npm ci`.
+- Every pull request description shows screenshots taken after the PR's
+  work is done (`npx flagstone screenshot --out shot.png`, with `--at`,
+  `--time` or `--weather` to show what changed). Commit them to the
+  `pr-screenshots` branch (an orphan branch, never merged) under
+  `pr-<number>/`, and embed them in the description with
+  `https://github.com/djcrafter999/Cinderwatch/blob/pr-screenshots/pr-<number>/<file>.png?raw=true`.
 
 ## Rules
 
