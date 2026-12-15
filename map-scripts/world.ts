@@ -19,7 +19,6 @@ const CISTERN = 6;
 const BURNT_TREE = 7;
 const DOOR = 8;
 const PAVING = 9;
-const BEACON = 10;
 const TUNNEL_MOUTH = 12;
 const CAVE = 13;
 const ROCK = 14;
@@ -50,7 +49,8 @@ function buildOutpost(b: MapBuilder): void {
   map.rect(1, 13, 35, 1, ROAD).set(29, 13, DOOR);
 
   // The beacon stands in the middle of the square; the road goes round it.
-  map.rect(12, 10, 7, 7, PAVING).set(15, 13, BEACON);
+  // It is an NPC, so players can talk to it to feed it; nightwatch lights it.
+  map.rect(12, 10, 7, 7, PAVING);
 
   // The warden's hall (north), the quartermaster's store and the bunkhouse (south).
   map.rect(15, 7, 1, 3, ROAD);
@@ -66,7 +66,7 @@ function buildOutpost(b: MapBuilder): void {
   // Lanterns by the gate and the doors, and along the outer wall.
   for (const [x, y] of [[29, 12], [29, 14], [14, 6], [16, 6], [23, 17], [25, 17], [5, 17], [7, 17], [0, 6], [0, 20], [9, 0], [21, 0], [10, 25], [20, 25], [29, 5], [29, 21]] as const)
     map.set(x, y, LANTERN);
-  map.place({ id: 'beacon_light', type: 'light', x: 15, y: 13, props: { radius: 12, color: '#ffb060', intensity: 1.2, flicker: 0.15 } });
+  map.place({ id: 'beacon', type: 'npc_spawner', x: 15, y: 13, props: { npc: 'cinderwatch:beacon' } });
 
   map.place({ id: 'start', type: 'spawn_point', x: 9, y: 13 });
   map.place({ id: 'warden', type: 'npc_spawner', x: 15, y: 5, props: { npc: 'cinderwatch:warden' } });
@@ -80,6 +80,9 @@ function buildOutpost(b: MapBuilder): void {
   night('shade_north_wall', 'shade', 31, 5, 'either', 45_000);
   night('shade_south', 'shade', 34, 23, 'either', 45_000);
   night('shade_south_wall', 'shade', 31, 21, 'either', 45_000);
+  // Inside the walls: only once the beacon's light no longer reaches them.
+  night('shade_inside_north', 'shade', 22, 9, 'either', 60_000);
+  night('shade_inside_south', 'shade', 18, 20, 'either', 60_000);
   night('stalker_north', 'ash_stalker', 33, 1, 'both', 180_000);
   night('stalker_south', 'ash_stalker', 33, 24, 'both', 180_000);
   map.set(35, 13, TUNNEL_MOUTH);

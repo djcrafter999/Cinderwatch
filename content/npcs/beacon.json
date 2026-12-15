@@ -1,0 +1,9 @@
+{
+  "name": "The Beacon",
+  "sprite": "cinderwatch:beacon",
+  "faction": "outpost",
+  "attackable": false,
+  "behaviour": {
+    "fightsBack": false
+  }
+}

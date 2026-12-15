@@ -11,6 +11,24 @@ export const NightwatchConfigSchema = z.strictObject({
   lantern: LightSchema.prefault({ radius: 5, color: '#ffcf8a', intensity: 0.75, flicker: 0.08 }).describe(
     'The light every player carries.',
   ),
+  beacon: z
+    .strictObject({
+      npc: z.string().default('cinderwatch:beacon').describe('The NPC that is the beacon.'),
+      burnMs: z.number().int().min(1000).default(80 * 60_000).describe('How long a full beacon burns.'),
+      start: z.number().min(0).max(1).default(0.6).describe('Fuel in a new world, 0..1.'),
+      low: z.number().min(0).max(1).default(0.34).describe('Below this, everyone is warned.'),
+      radius: z
+        .tuple([z.number().positive(), z.number().positive().max(32)])
+        .default([5, 14])
+        .describe('Light radius when empty and when full.'),
+      color: z.string().default('#ffb060').describe('Colour of its light.'),
+      fuel: z
+        .record(z.string(), z.number().positive())
+        .default({ 'cinderwatch:ember_shard': 0.05, 'cinderwatch:cinder_heart': 0.4 })
+        .describe('Items it burns, and how much of a full beacon each gives.'),
+    })
+    .prefault({})
+    .describe('The beacon: its fuel sets how far its light reaches.'),
 });
 export type NightwatchConfig = z.output<typeof NightwatchConfigSchema>;
 
@@ -28,7 +46,7 @@ export const NightSpawnerSchema = z.strictObject({
 export const nightwatchModule = defineModule({
   id: 'nightwatch',
   version: '0.1.0',
-  dependsOn: ['lighting', 'weather', 'npc'],
+  dependsOn: ['lighting', 'weather', 'npc', 'inventory', 'dialogue'],
   optionalDependsOn: ['chat'],
   configSchema: NightwatchConfigSchema,
   entityTypes: { night_spawner: NightSpawnerSchema },
@@ -41,6 +59,16 @@ export interface NightwatchApi {
   isNight(): boolean;
   /** Whether ash rain or fog is over the surface. */
   isStorm(): boolean;
+  /** How full the beacon is, 0..1. */
+  fuel(): number;
+  /** Sets the fuel, 0..1. */
+  setFuel(amount: number): void;
+  /** Adds fuel, up to full. */
+  addFuel(amount: number): void;
+  /** How much fuel one of an item gives; 0 for what does not burn. */
+  fuelOf(item: string): number;
+  /** Tiles the beacon's light reaches now. Night spawners inside it stay empty. */
+  beaconRadius(): number;
   /** The living creatures the night spawners brought. */
   shadows(): readonly EntityId[];
 }
