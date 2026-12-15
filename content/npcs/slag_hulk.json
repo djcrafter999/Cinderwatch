@@ -1,0 +1,22 @@
+{
+  "name": "Slag Hulk",
+  "sprite": "cinderwatch:slag_hulk",
+  "speedMs": 600,
+  "level": 6,
+  "attributes": {
+    "strength": 30
+  },
+  "bonus": {
+    "health": 264
+  },
+  "xp": 500,
+  "attack": {
+    "swingMs": 1600
+  },
+  "onDeath": "cinderwatch:share_first_ember",
+  "loot": "cinderwatch:slag_hulk",
+  "behaviour": {
+    "aggroRadius": 4,
+    "leash": 7
+  }
+}

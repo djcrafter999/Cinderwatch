@@ -42,6 +42,11 @@ const glow = (map: ReturnType<MapBuilder['newMap']>, id: string, x: number, y: n
   map.place({ id, type: 'light', x, y, props: { radius: 3, color: '#ffcf8a', intensity: 0.6, flicker: 0.1 } });
 };
 
+/** `count` enemies within `radius` tiles of a spot; each comes back `respawnS` seconds after it dies. */
+const enemies = (map: ReturnType<MapBuilder['newMap']>, id: string, npc: string, x: number, y: number, count: number, radius: number, respawnS: number): void => {
+  map.place({ id, type: 'npc_spawner', x, y, props: { npc: `cinderwatch:${npc}`, count, radius, respawnMs: respawnS * 1000 } });
+};
+
 function buildOutpost(b: MapBuilder): void {
   const map = b.newMap('outpost', { width: 38, height: 26, tilesets: ['cinderwatch:ash'], layers });
   map.props({
@@ -133,15 +138,12 @@ function buildWarren(b: MapBuilder): void {
   map.set(40, 10, TUNNEL_MOUTH);
   glow(map, 'way_down', 40, 10);
   map.place({ id: 'to_works', type: 'portal', x: 40, y: 10, props: { to: { map: 'cinderwatch:sunken_works', x: 3, y: 6 } } });
-  const spawner = (id: string, npc: string, x: number, y: number, count: number, radius: number, respawnMs: number): void => {
-    map.place({ id, type: 'npc_spawner', x, y, props: { npc: `cinderwatch:${npc}`, count, radius, respawnMs } });
-  };
-  spawner('rats_crossways', 'ash_rat', 19, 14, 2, 3, 20000);
-  spawner('rats_north', 'ash_rat', 18, 4, 4, 3, 20000);
-  spawner('rats_south', 'ash_rat', 18, 27, 4, 3, 20000);
-  spawner('cinder_rats_low', 'cinder_rat', 33, 18, 1, 1, 30000);
-  spawner('cinder_rats_high', 'cinder_rat', 37, 14, 1, 1, 30000);
-  spawner('broodmother', 'broodmother', 34, 4, 1, 0, 120000);
+  enemies(map, 'rats_crossways', 'ash_rat', 19, 14, 2, 3, 20);
+  enemies(map, 'rats_north', 'ash_rat', 18, 4, 4, 3, 20);
+  enemies(map, 'rats_south', 'ash_rat', 18, 27, 4, 3, 20);
+  enemies(map, 'cinder_rats_low', 'cinder_rat', 33, 18, 1, 1, 30);
+  enemies(map, 'cinder_rats_high', 'cinder_rat', 37, 14, 1, 1, 30);
+  enemies(map, 'broodmother', 'broodmother', 34, 4, 1, 0, 120);
 }
 
 /** Floor 2: halls somebody built here long before the outpost. Two ways round to the shaft. */
@@ -182,6 +184,13 @@ function buildWorks(b: MapBuilder): void {
   map.set(39, 28, TUNNEL_MOUTH);
   glow(map, 'way_down', 39, 28);
   map.place({ id: 'to_deep', type: 'portal', x: 39, y: 28, props: { to: { map: 'cinderwatch:ember_deep', x: 3, y: 18 } } });
+
+  enemies(map, 'crawlers_pillars', 'soot_crawler', 21, 8, 3, 4, 40);
+  enemies(map, 'crawlers_bunks', 'soot_crawler', 6, 24, 3, 2, 40);
+  enemies(map, 'crawler_cistern', 'soot_crawler', 15, 28, 1, 1, 40);
+  enemies(map, 'husk_cistern', 'works_husk', 26, 24, 1, 1, 50);
+  enemies(map, 'husks_furnace', 'works_husk', 39, 7, 2, 3, 50);
+  enemies(map, 'husks_shaft', 'works_husk', 39, 21, 2, 3, 50);
 }
 
 /** Floor 3: caverns over the fire. A river of slag splits the first; two crossings, and two roads to the last. */
@@ -211,6 +220,14 @@ function buildDeep(b: MapBuilder): void {
   map.set(2, 18, TUNNEL_MOUTH);
   glow(map, 'way_up', 2, 18);
   map.place({ id: 'to_works', type: 'portal', x: 2, y: 18, props: { to: { map: 'cinderwatch:sunken_works', x: 39, y: 26 } } });
+
+  enemies(map, 'husk_near_bank', 'works_husk', 16, 10, 1, 2, 50);
+  enemies(map, 'spitter_near_bank', 'ember_spitter', 16, 25, 1, 1, 60);
+  enemies(map, 'spitter_far_bank', 'ember_spitter', 25, 13, 1, 2, 60);
+  enemies(map, 'husk_far_bank', 'works_husk', 24, 24, 1, 1, 50);
+  enemies(map, 'spitters_north', 'ember_spitter', 39, 7, 2, 2, 60);
+  enemies(map, 'spitters_south', 'ember_spitter', 36, 29, 2, 2, 60);
+  enemies(map, 'hulk', 'slag_hulk', 39, 18, 1, 0, 180);
 }
 
 export default (b: MapBuilder): string => {

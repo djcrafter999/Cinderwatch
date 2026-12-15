@@ -1,0 +1,17 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "cinderwatch:soot_silk",
+      "chance": 1
+    },
+    {
+      "item": "cinderwatch:potion",
+      "chance": 0.25
+    }
+  ],
+  "currency": {
+    "min": 5,
+    "max": 10
+  }
+}

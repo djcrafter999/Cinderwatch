@@ -152,6 +152,8 @@ scenario(
   async (t) => {
     const world = await t.startGame(game);
     const stats = world.server.modules.use('stats');
+    const npc = world.server.modules.use('npc');
+    const combat = world.server.modules.use('combat');
     const alice = await world.bot('alice');
     // Tough enough to walk past everything that lives there.
     stats.addModifier(idOf(alice), { source: 'test', target: 'health', add: 100_000 });
@@ -159,8 +161,14 @@ scenario(
     await world.command('teleport alice 34 9 0 cinderwatch:ash_warren');
     await alice.waitFor(() => alice.mapId() === 'cinderwatch:ash_warren', { what: 'the Ash-Warren' });
     const take = async (x: number, y: number, map: string): Promise<void> => {
-      await alice.intent('core:moveTo', { x, y, floor: 0 });
-      await alice.waitFor(() => alice.mapId() === `cinderwatch:${map}`, { what: map, timeoutTicks: 2000 });
+      for (let i = 0; i < 200 && alice.mapId() !== `cinderwatch:${map}`; i++) {
+        // Enemies block a narrow passage, so whatever stands next to her dies.
+        for (const e of alice.entities())
+          if (near(alice.self(), e) && npc.state(e.id as EntityId) !== undefined) combat.damage(idOf(alice), e.id as EntityId, 99_999);
+        await alice.intent('core:moveTo', { x, y, floor: 0 });
+        await world.advance({ ms: 500 });
+      }
+      expect(alice.mapId()).toBe(`cinderwatch:${map}`);
     };
     await take(40, 10, 'sunken_works');
     await take(39, 28, 'ember_deep');
@@ -173,3 +181,85 @@ scenario(
   },
   60_000,
 );
+
+scenario(
+  'the First Ember: down through both floors, one Hulk for the whole group, and the beacon burns full',
+  async (t) => {
+    const QUEST = 'cinderwatch:first_ember';
+    const world = await t.startGame(game, { seed: 2 });
+    const quests = world.server.modules.use('quests');
+    const inventory = world.server.modules.use('inventory');
+    const combat = world.server.modules.use('combat');
+    const watch = world.server.modules.use('nightwatch');
+    const bots = [await world.bot('alice'), await world.bot('bob'), await world.bot('carol')];
+    const [alice, bob, carol] = bots as [Bot, Bot, Bot];
+    // Closed until the beacon has been fed.
+    expect(quests.canStart(idOf(alice), QUEST)).not.toMatchObject({ ok: true });
+    for (const bot of [alice, bob]) {
+      for (const before of [TAILS, BEACON]) {
+        quests.start(idOf(bot), before);
+        inventory.give(idOf(bot), 'cinderwatch:rat_tail', 3);
+        inventory.give(idOf(bot), 'cinderwatch:ember_shard', 3);
+        inventory.give(idOf(bot), 'cinderwatch:cinder_heart', 1);
+        quests.complete(idOf(bot), before);
+      }
+      expect(quests.state(idOf(bot), BEACON)).toBe('done');
+    }
+    expect(await alice.moveTo(15, 7)).toEqual({ ok: true });
+    expect(await talk(world, alice, 'Warden Maren')).toContain('Look at it burn');
+    await alice.intent('dialogue:choose', { choice: 0 }); // "What else is down there?"
+    await world.advance({ ticks: 1 });
+    expect(alice.self().get(OpenDialogue)?.text).toContain('the First Ember');
+    await alice.intent('dialogue:choose', { choice: 0 }); // "I will bring it up."
+    expect(quests.state(idOf(alice), QUEST)).toBe('active');
+    await alice.intent('dialogue:close', {});
+    quests.start(idOf(bob), QUEST);
+
+    // Carol helps, but is not on the quest.
+    for (const [x, y, map] of [[4, 6, 'sunken_works'], [4, 18, 'ember_deep'], [39, 16, 'ember_deep']] as const) {
+      for (const name of ['alice', 'bob', 'carol']) await world.command(`teleport ${name} ${x} ${y} 0 cinderwatch:${map}`);
+      for (const bot of bots) await bot.waitFor(() => bot.mapId() === `cinderwatch:${map}`, { what: map });
+      await world.advance({ ms: 1000 });
+    }
+    const hulk = alice.find('Slag Hulk')?.id as EntityId;
+    for (const bot of bots) combat.damage(idOf(bot), hulk, 5);
+    combat.damage(idOf(carol), hulk, 9999);
+    await world.advance({ ticks: 2 });
+    expect(bots.map((bot) => inventory.count(idOf(bot), 'cinderwatch:first_ember'))).toEqual([1, 1, 0]);
+    expect(quests.state(idOf(alice), QUEST)).toBe('ready');
+
+    watch.setFuel(0.2);
+    await world.command('teleport alice 15 7 0 cinderwatch:outpost');
+    await alice.waitFor(() => alice.mapId() === 'cinderwatch:outpost', { what: 'the outpost' });
+    expect(await talk(world, alice, 'Warden Maren')).toContain('That light');
+    await alice.intent('dialogue:choose', { choice: 0 }); // "Put it on the beacon."
+    expect(quests.state(idOf(alice), QUEST)).toBe('done');
+    expect(inventory.count(idOf(alice), 'cinderwatch:first_ember')).toBe(0);
+    expect(inventory.count(idOf(alice), 'cinderwatch:emberbrand')).toBe(1);
+    expect(watch.fuel()).toBeGreaterThan(0.99);
+  },
+  60_000,
+);
+
+scenario('a full bag does not lose the First Ember: it waits on the ground for its owner', async (t) => {
+  const world = await t.startGame(game);
+  const inventory = world.server.modules.use('inventory');
+  const quests = world.server.modules.use('quests');
+  const alice = await world.bot('alice');
+  const id = idOf(alice);
+  for (const before of [TAILS, BEACON]) {
+    quests.start(id, before);
+    inventory.give(id, 'cinderwatch:rat_tail', 3);
+    inventory.give(id, 'cinderwatch:ember_shard', 3);
+    inventory.give(id, 'cinderwatch:cinder_heart', 1);
+    quests.complete(id, before);
+  }
+  quests.start(id, 'cinderwatch:first_ember');
+  inventory.give(id, 'cinderwatch:short_sword', 40);
+  await world.command('teleport alice 39 16 0 cinderwatch:ember_deep');
+  await alice.waitFor(() => alice.find('Slag Hulk') !== undefined, { what: 'the Slag Hulk' });
+  world.server.modules.use('combat').damage(id, alice.find('Slag Hulk')?.id as EntityId, 9999);
+  await world.advance({ ticks: 2 });
+  expect(inventory.count(id, 'cinderwatch:first_ember')).toBe(0);
+  expect(alice.entities().some((e) => e.name === 'The First Ember')).toBe(true);
+});

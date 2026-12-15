@@ -1,0 +1,27 @@
+{
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "cinderwatch:potion",
+      "weight": 1,
+      "min": 2,
+      "max": 3
+    }
+  ],
+  "always": [
+    {
+      "item": "cinderwatch:slag_core",
+      "chance": 1
+    },
+    {
+      "item": "cinderwatch:ember_shard",
+      "chance": 1,
+      "min": 3,
+      "max": 5
+    }
+  ],
+  "currency": {
+    "min": 50,
+    "max": 80
+  }
+}

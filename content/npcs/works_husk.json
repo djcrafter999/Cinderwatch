@@ -1,0 +1,20 @@
+{
+  "name": "Works Husk",
+  "sprite": "cinderwatch:works_husk",
+  "speedMs": 520,
+  "level": 4,
+  "attributes": {
+    "strength": 13
+  },
+  "bonus": {
+    "health": 33
+  },
+  "xp": 170,
+  "loot": "cinderwatch:works_husk",
+  "behaviour": {
+    "aggroRadius": 4,
+    "wander": 2,
+    "wanderChance": 0.1,
+    "leash": 8
+  }
+}

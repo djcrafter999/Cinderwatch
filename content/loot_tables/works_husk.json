@@ -1,0 +1,23 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "cinderwatch:old_brass",
+      "chance": 1,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "cinderwatch:potion",
+      "chance": 0.35
+    },
+    {
+      "item": "cinderwatch:ember_shard",
+      "chance": 0.25
+    }
+  ],
+  "currency": {
+    "min": 8,
+    "max": 16
+  }
+}

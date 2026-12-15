@@ -1,0 +1,59 @@
+{
+  "name": "The First Ember",
+  "description": "The beacon was first lit from a flame carried up out of the deep. Warden Maren wants it back, so that Cinderwatch never has to fear the dark again.",
+  "stages": [
+    {
+      "text": "Get past the brood den at the top of the Ash-Warren and find what lies behind it.",
+      "objectives": [
+        {
+          "reach": {
+            "map": "cinderwatch:sunken_works",
+            "x": 3,
+            "y": 6,
+            "radius": 4
+          },
+          "text": "Find the Sunken Works"
+        }
+      ]
+    },
+    {
+      "text": "Cross the Sunken Works and take the shaft at the far end down.",
+      "objectives": [
+        {
+          "reach": {
+            "map": "cinderwatch:ember_deep",
+            "x": 3,
+            "y": 18,
+            "radius": 4
+          },
+          "text": "Find the Ember Deep"
+        }
+      ]
+    },
+    {
+      "text": "The First Ember is in the last hearth, and the Slag Hulk keeps it. Bring it up to Warden Maren.",
+      "objectives": [
+        {
+          "collect": "cinderwatch:first_ember",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "requires": {
+    "quests": [
+      "cinderwatch:feed_the_beacon"
+    ]
+  },
+  "rewards": {
+    "xp": 500,
+    "currency": 150,
+    "items": [
+      {
+        "item": "cinderwatch:emberbrand",
+        "count": 1
+      }
+    ]
+  },
+  "onComplete": "cinderwatch:first_ember_home"
+}

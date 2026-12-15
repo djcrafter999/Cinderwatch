@@ -1,0 +1,20 @@
+{
+  "name": "Soot Crawler",
+  "sprite": "cinderwatch:soot_crawler",
+  "speedMs": 300,
+  "level": 3,
+  "attributes": {
+    "strength": 15
+  },
+  "bonus": {
+    "health": 5
+  },
+  "xp": 110,
+  "loot": "cinderwatch:soot_crawler",
+  "behaviour": {
+    "aggroRadius": 4,
+    "wander": 3,
+    "wanderChance": 0.2,
+    "leash": 9
+  }
+}

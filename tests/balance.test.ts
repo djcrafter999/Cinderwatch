@@ -55,3 +55,38 @@ scenario(
   },
   240_000,
 );
+
+/** The deep Warren, for players who come with a short sword and a scrap coat. Fought on the open square. */
+const inTheDeep = (npc: string, enemy: string, level: number): FightPlan => ({
+  enemy,
+  map: 'cinderwatch:outpost',
+  spawn: [npc, 9, 14],
+  at: [[9, 10], [8, 10], [10, 10], [9, 11], [10, 11]],
+  level,
+  gear: ['short_sword', 'scrap_coat'],
+});
+
+scenario(
+  'the deep Warren: crawlers are safe one at a time, husks and spitters are a gamble alone and safe for two',
+  async (t) => {
+    between(await winRate(t, inTheDeep('soot_crawler', 'Soot Crawler', 3), 1, RUNS), 0.9, 1);
+    const husk = inTheDeep('works_husk', 'Works Husk', 3);
+    between(await winRate(t, husk, 1, RUNS), 0.3, 0.8);
+    between(await winRate(t, husk, 2, RUNS), 0.95, 1);
+    const spitter = inTheDeep('ember_spitter', 'Ember Spitter', 4);
+    between(await winRate(t, spitter, 1, RUNS), 0.3, 0.8);
+    between(await winRate(t, spitter, 2, RUNS), 0.95, 1);
+  },
+  240_000,
+);
+
+scenario(
+  'the Slag Hulk is a fight for three: hopeless for two, safe for four',
+  async (t) => {
+    const hulk = inTheDeep('slag_hulk', 'Slag Hulk', 4);
+    between(await winRate(t, hulk, 2, RUNS), 0, 0.05);
+    between(await winRate(t, hulk, 3, RUNS), 0.4, 0.85);
+    between(await winRate(t, hulk, 4, RUNS), 0.95, 1);
+  },
+  240_000,
+);
