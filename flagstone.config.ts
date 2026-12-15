@@ -1,6 +1,7 @@
 import { kitRpg } from '@flagstone-engine/kit-rpg';
 import { lighting } from '@flagstone-engine/lighting';
 import { defineGame } from '@flagstone-engine/schema';
+import { weather } from '@flagstone-engine/weather';
 import { nightwatch } from '#nightwatch';
 
 export default defineGame({
@@ -34,6 +35,7 @@ export default defineGame({
         ],
       },
     ],
+    [weather, { fadeMs: 6000 }],
     [nightwatch, {}],
   ],
 });

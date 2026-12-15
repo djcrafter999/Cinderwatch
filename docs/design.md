@@ -37,6 +37,12 @@ At night the outpost is lit by the beacon and the lanterns on its walls and
 doors. The Ash-Warren is always dark, apart from its ember veins. Every
 player carries a lantern that lights 5 tiles and that others can see.
 
+## Weather
+
+The outpost and the waste strip have weather; the Ash-Warren has none. Every
+5 real minutes it is picked again: clear (7 in 10), ash rain (2 in 10) or
+dense ash fog (1 in 10). Ash rain and fog both count as a storm.
+
 ## People
 
 - Warden Maren gives both quests.
@@ -67,8 +73,9 @@ She drops one heart per kill, so a group takes turns finishing the quest.
 
 ## Modules
 
-The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`, and the
-game's own `nightwatch` (`modules/nightwatch`): night and lanterns. Every player starts with
+The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`,
+`weather`, and the game's own `nightwatch` (`modules/nightwatch`): night,
+storms and lanterns. Every player starts with
 Firebolt. Both maps are shared by everyone.
 
 ## Art
