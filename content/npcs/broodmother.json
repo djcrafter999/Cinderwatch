@@ -4,11 +4,11 @@
   "speedMs": 500,
   "level": 4,
   "bonus": {
-    "health": 30
+    "health": 68
   },
   "xp": 200,
   "attack": {
-    "swingMs": 2000
+    "swingMs": 1500
   },
   "loot": "cinderwatch:broodmother",
   "behaviour": {
