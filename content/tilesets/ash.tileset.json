@@ -1,7 +1,7 @@
 {
   "image": "ash.png",
   "columns": 8,
-  "count": 16,
+  "count": 17,
   "tiles": {
     "4": {
       "blocksMove": true,
@@ -36,7 +36,27 @@
     },
     "14": {
       "blocksMove": true,
-      "blocksSight": true
+      "blocksSight": true,
+      "properties": {
+        "light": {
+          "radius": 2.5,
+          "color": "#ff8a3c",
+          "intensity": 0.7,
+          "flicker": 0.1
+        }
+      }
+    },
+    "16": {
+      "blocksMove": true,
+      "blocksSight": true,
+      "properties": {
+        "light": {
+          "radius": 4.5,
+          "color": "#ffcf8a",
+          "flicker": 0.08,
+          "intensity": 0.55
+        }
+      }
     }
   }
 }

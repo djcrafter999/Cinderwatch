@@ -1,5 +1,7 @@
 import { kitRpg } from '@flagstone-engine/kit-rpg';
+import { lighting } from '@flagstone-engine/lighting';
 import { defineGame } from '@flagstone-engine/schema';
+import { nightwatch } from '#nightwatch';
 
 export default defineGame({
   id: 'cinderwatch',
@@ -15,5 +17,23 @@ export default defineGame({
       inventory: { currency: { name: 'gold', sprite: 'cinderwatch:salvage' }, groundSprite: 'cinderwatch:salvage' },
       skills: { startingSkills: ['cinderwatch:firebolt'] },
     }),
+    [
+      lighting,
+      {
+        // 40 real minutes: 28 of day and 12 of night (nightwatch: 21:30 to 04:42).
+        dayLengthMs: 40 * 60_000,
+        startTime: '08:00',
+        palette: [
+          { at: '00:00', ambient: '#1c2140' },
+          { at: '04:42', ambient: '#2a2f52' },
+          { at: '05:45', ambient: '#b8a3a0' },
+          { at: '07:00', ambient: '#ffffff' },
+          { at: '19:00', ambient: '#ffffff' },
+          { at: '20:30', ambient: '#c0a49a' },
+          { at: '21:30', ambient: '#242949' },
+        ],
+      },
+    ],
+    [nightwatch, {}],
   ],
 });

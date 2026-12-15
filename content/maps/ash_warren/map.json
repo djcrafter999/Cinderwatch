@@ -8,5 +8,10 @@
       "id": "ground",
       "pass": "ground"
     }
-  ]
+  ],
+  "properties": {
+    "lighting": {
+      "ambient": "#1d1720"
+    }
+  }
 }

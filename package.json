@@ -43,5 +43,11 @@
     "@types/node": "^26.6.11",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
+  },
+  "imports": {
+    "#nightwatch": {
+      "browser": "./modules/nightwatch/client.ts",
+      "default": "./modules/nightwatch/server.ts"
+    }
   }
 }
