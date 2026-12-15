@@ -1,0 +1,21 @@
+{
+  "image": "ash_stalker.png",
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "animations": {
+    "idle": {
+      "frames": [
+        0,
+        1
+      ],
+      "ms": 500
+    },
+    "walk": {
+      "frames": [
+        1,
+        2
+      ],
+      "ms": 160
+    }
+  }
+}

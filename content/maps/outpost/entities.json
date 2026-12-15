@@ -3,5 +3,11 @@
   {"id":"start","type":"spawn_point","x":9,"y":13},
   {"id":"warden","type":"npc_spawner","x":15,"y":5,"props":{"npc":"cinderwatch:warden"}},
   {"id":"quartermaster","type":"npc_spawner","x":24,"y":18,"props":{"npc":"cinderwatch:quartermaster"}},
+  {"id":"shade_north","type":"night_spawner","x":34,"y":3,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":45000}},
+  {"id":"shade_north_wall","type":"night_spawner","x":31,"y":5,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":45000}},
+  {"id":"shade_south","type":"night_spawner","x":34,"y":23,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":45000}},
+  {"id":"shade_south_wall","type":"night_spawner","x":31,"y":21,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":45000}},
+  {"id":"stalker_north","type":"night_spawner","x":33,"y":1,"props":{"npc":"cinderwatch:ash_stalker","when":"both","respawnMs":180000}},
+  {"id":"stalker_south","type":"night_spawner","x":33,"y":24,"props":{"npc":"cinderwatch:ash_stalker","when":"both","respawnMs":180000}},
   {"id":"to_warren","type":"portal","x":35,"y":13,"props":{"to":{"map":"cinderwatch:ash_warren","x":3,"y":16}}}
 ]

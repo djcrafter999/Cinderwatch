@@ -71,6 +71,17 @@ function buildOutpost(b: MapBuilder): void {
   map.place({ id: 'start', type: 'spawn_point', x: 9, y: 13 });
   map.place({ id: 'warden', type: 'npc_spawner', x: 15, y: 5, props: { npc: 'cinderwatch:warden' } });
   map.place({ id: 'quartermaster', type: 'npc_spawner', x: 24, y: 18, props: { npc: 'cinderwatch:quartermaster' } });
+  // Shadow creatures come out of the waste north and south of the road. Shades
+  // stay just out of reach of it; the stalkers of a storm at night do not.
+  const night = (id: string, npc: string, x: number, y: number, when: 'either' | 'both', respawnMs: number): void => {
+    map.place({ id, type: 'night_spawner', x, y, props: { npc: `cinderwatch:${npc}`, when, respawnMs } });
+  };
+  night('shade_north', 'shade', 34, 3, 'either', 45_000);
+  night('shade_north_wall', 'shade', 31, 5, 'either', 45_000);
+  night('shade_south', 'shade', 34, 23, 'either', 45_000);
+  night('shade_south_wall', 'shade', 31, 21, 'either', 45_000);
+  night('stalker_north', 'ash_stalker', 33, 1, 'both', 180_000);
+  night('stalker_south', 'ash_stalker', 33, 24, 'both', 180_000);
   map.set(35, 13, TUNNEL_MOUTH);
   map.place({ id: 'to_warren', type: 'portal', x: 35, y: 13, props: { to: { map: 'cinderwatch:ash_warren', x: 3, y: 16 } } });
 }

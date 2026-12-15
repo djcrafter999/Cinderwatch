@@ -33,3 +33,25 @@ scenario(
   },
   120_000,
 );
+
+/** A fight on the waste strip with a creature that only comes in the dark. */
+const onTheWaste = (npc: string, enemy: string): FightPlan => ({
+  enemy,
+  map: 'cinderwatch:outpost',
+  spawn: [npc, 33, 16],
+  at: [[33, 18], [34, 18], [32, 18], [33, 19], [34, 19]],
+});
+
+scenario(
+  'a shade is a gamble alone and safe for two; an ash stalker takes three or more',
+  async (t) => {
+    const shade = onTheWaste('shade', 'Shade');
+    between(await winRate(t, shade, 1, RUNS), 0.3, 0.8);
+    between(await winRate(t, shade, 2, RUNS), 0.95, 1);
+    const stalker = onTheWaste('ash_stalker', 'Ash Stalker');
+    between(await winRate(t, stalker, 2, RUNS), 0, 0.05);
+    between(await winRate(t, stalker, 3, RUNS), 0.45, 0.8);
+    between(await winRate(t, stalker, 4, RUNS), 0.95, 1);
+  },
+  240_000,
+);
