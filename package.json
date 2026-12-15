@@ -48,6 +48,10 @@
     "#nightwatch": {
       "browser": "./modules/nightwatch/client.ts",
       "default": "./modules/nightwatch/server.ts"
+    },
+    "#salvage": {
+      "browser": "./modules/salvage/client.ts",
+      "default": "./modules/salvage/server.ts"
     }
   }
 }
