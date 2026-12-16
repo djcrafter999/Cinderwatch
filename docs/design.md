@@ -330,6 +330,37 @@ dies, so a group needs one kill. Bringing one home fills the beacon.
 
 The Broodmother drops one heart per kill, so a group takes turns finishing the quest.
 
+## The full sim
+
+`node sim/run.ts` (or `npm run sim`) plays a whole game day and night, 40
+real minutes, with 26 bots and a fixed seed, as fast as the machine allows
+(about a minute). Bots speak the real protocol and act only through
+intents, as players do; the same seed plays the same day. It writes the
+economy log to `data/sim/economy.json` and `economy.md`. `--seed`,
+`--bots`, `--minutes` and `--only <role,...>` change the run, and
+`SIM_TRACE=<bot name>` prints what happens to one bot. With `--db data/sim/world.db` it keeps the world, so `npx flagstone dev --db data/sim/world.db` shows what the day left behind.
+
+| Role | Bots | Starts as | Plays |
+|------|------|-----------|-------|
+| Gatherer | 4 | New | Timber and stone by day, stone in the Warren by night; sells to builders who asked, the rest to Tobin |
+| Risky gatherer | 2 | Level 2, short sword | The same in the outer waste, by day |
+| New delvers | 2 parties of 3 | New | The warden's quests: tails, then shards and the Broodmother, then the Sunken Works |
+| Veterans | 1 party of 4 | Level 5, Emberbrand, scrap coat, 8 potions, first two quests done | The First Ember, then the Old Stoker again and again |
+| Trader | 4 | Level 3, short sword, scrap coat | Salvage in the Warren and the Sunken Works for Tobin; potions, a primer; feeds the beacon below a third; sells blueprints to builders |
+| Builder | 3 | Level 2, short sword, 150 gold | A plot on the frontier built from a plan; buys materials from other players (3 gold for timber or stone, 8 for scrap), gathers the rest |
+| Raider | 3 | Level 4, short sword, scrap coat, Venom Strike | Scrap in the outer waste; attacks weaker players there |
+
+Players who have played before start with what they would have saved; the
+log counts only what happens during the day. Parties keep together: the
+leader waits for the others, they fight what the leader fights, and nobody
+leaves until nearly dead. Players who meet in a narrow place step aside.
+
+The log, per game hour (100 real seconds): gold created (loot, sales,
+quests) and destroyed (the shop), gold moved between players, items picked
+up, sold, bought, used and built, kills per enemy, deaths to enemies and to
+players, player-time per map, and the beacon. For the day: boss fights won
+and fought by the number of players in them, and where each role ended.
+
 ## Modules
 
 The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`,
