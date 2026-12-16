@@ -134,6 +134,27 @@ party cannot keep an enemy frozen without gaps by casting over each other.
 Poison is shared by the whole party and stops at three, so one poisoner does
 most of the good, and more of them mostly spend their mana.
 
+## Gathering
+
+Building needs timber, stone and scrap. They come from things that stand in
+the world: a player attacks one until it gives way, about 10 to 20 seconds for
+a new player and less with a good weapon, and picks up what falls. Nothing
+gathered fights back, gives XP or needs a tool, but whatever lives nearby
+still bites.
+
+| Stands | Where | Gives | Back after |
+|--------|-------|-------|------------|
+| Dead Tree | The waste, 6 of them: quiet by day, among the Shades at night | 2 or 3 timber | 90 s |
+| Rubble | The Ash-Warren, 6 | 2 or 3 stone | 90 s |
+| Scrap Heap | The Sunken Works, 6, two of them in the bunks | 1 or 2 scrap | 150 s |
+
+Everyone shares the same spots. Materials count as salvage, so half of them
+stay behind when their carrier dies. Tobin takes them, but pays only 1 gold for
+timber or stone and 3 for scrap: they are for building, not for selling.
+
+They are ordinary NPCs with loot tables. If that feels wrong in play, the next
+step is to propose a gathering module for the engine.
+
 ## People
 
 - Warden Maren gives every quest.
@@ -162,18 +183,19 @@ deeper Warren. The challenge for three to five is the Old Stoker.
 
 How often level 1 players with no gear and no potions win, as bots play it.
 `tests/balance.ts` measures it for any enemy, party size and gear; run it
-for every new enemy and boss and add a row here.
+for every new enemy and boss and add a row here. With 60 fights a rate is only
+good to about 10 points either way, and any change to a map moves it a little.
 
 | Fight | Target | Now |
 |-------|--------|-----|
 | Cinder Rat, one player | Safe | 95% |
-| Shade, one player | A gamble | 60% |
+| Shade, one player | A gamble | 53% |
 | Shade, two players | Safe | 100% |
 | Ash Stalker, two players | Hopeless | 0% |
-| Ash Stalker, three players | About 60% | 52% |
+| Ash Stalker, three players | About 60% | 57% |
 | Ash Stalker, four players | Safe | 100% |
 | Broodmother, one player | About 0% | 0% |
-| Broodmother, two players | About 60% | 57% |
+| Broodmother, two players | About 60% | 72% |
 | Broodmother, three players | About 90% | 100% |
 
 The deep Warren is measured at the level players reach it, with a short sword
@@ -182,12 +204,12 @@ and a scrap coat: level 3 for floor 2, level 4 for floor 3.
 | Fight | Target | Now |
 |-------|--------|-----|
 | Soot Crawler, one player | Safe, one at a time | 100% |
-| Works Husk, one player | A gamble | 60% |
+| Works Husk, one player | A gamble | 42% |
 | Works Husk, two players | Safe | 100% |
-| Ember Spitter, one player | A gamble | 45% |
+| Ember Spitter, one player | A gamble | 40% |
 | Ember Spitter, two players | Safe | 100% |
 | Slag Hulk, two players | Hopeless | 0% |
-| Slag Hulk, three players | About 60% | 42% |
+| Slag Hulk, three players | About 60% | 43% |
 | Slag Hulk, four players | Safe | 100% |
 
 The Old Stoker is measured at level 5 with the Emberbrand and a scrap coat.
@@ -197,7 +219,7 @@ The bots need 0.6 seconds to notice marked tiles, then walk off them.
 |-------|--------|-----|
 | Old Stoker, one or two players | Hopeless | 0% |
 | Old Stoker, three players | About half | 45% |
-| Old Stoker, four players | About 90% | 92% |
+| Old Stoker, four players | About 90% | 90% |
 | Old Stoker, five players | Safe | 100% |
 | Old Stoker, four players who ignore the marked tiles | Hopeless | 0% |
 
@@ -205,12 +227,12 @@ With one player who knows Venom Strike, at the same level and gear:
 
 | Fight | Without | With |
 |-------|---------|------|
-| Works Husk, one player | 60% | 100% |
-| Broodmother, two players | 57% | 95% |
+| Works Husk, one player | 42% | 98% |
+| Broodmother, two players | 72% | 95% |
 | Slag Hulk, two players | 0% | 0% |
-| Slag Hulk, three players | 42% | 62% |
+| Slag Hulk, three players | 43% | 65% |
 | Old Stoker, two players | 0% | 0% |
-| Old Stoker, three players | 45% | 55% |
+| Old Stoker, three players | 45% | 57% |
 
 When all three know it and use it whenever they can, they beat the Old Stoker
 only 33% of the time.

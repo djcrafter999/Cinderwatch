@@ -391,6 +391,29 @@ beast(
   4,
 );
 
+// --- Gathering (16x16, one frame): things to chop, break and pick apart ---
+
+const gather = (file, rows, palette) => {
+  const sheet = new Canvas(16, 16);
+  sheet.art(0, 0, rows, palette);
+  sheet.save(`sprites/${file}.png`);
+};
+gather(
+  'dead_tree',
+  ['..k......k...k', '..kk..k..kk.kk', '...kb.kk.kb.k', '.k..kbkb.kbkk', '.kk..kbbkbbk', '..kbbkbblbk', '....kbbllbk', '.....kblbk', '.....kblbk', '.....kbkbk', '.....kblwk', '.....kbwwk', '.....kblwk', '....kbblbbk', '...kbbkbbkbk', '...kk.kkk.kk'],
+  { k: '#2b2120', b: '#6b5a4c', l: '#94806c', w: '#e2c79a' },
+);
+gather(
+  'rubble',
+  ['', '', '', '......kkkk', '.....kllggk', '....kllgggdk', '....klgggddk', '..kkkkgggdkkk', '.kllgkkkkkllgk', '.klgggdkkllgggk', 'kllgggddklggggdk', 'klggggddklgggddk', 'kkkkkkkkkkkkkkkk', 'kllgkllgggkllgdk', 'klgdklgggdklggdk', '.kkk.kkkkk.kkkk'],
+  { k: '#2a2a2e', l: '#b3afb0', g: '#8b878b', d: '#66626a' },
+);
+gather(
+  'scrap_heap',
+  ['', '', '.........kk', '........krrk', '...kkk..krRk', '..kgggk.kRk', '..kgkgkkrrk', '..kgggkgGkk', '...kkkggGGkk', '..krrkgGGkggk', '.krRRrkkkgkkgk', '.kRRrrkbbkgggGk', 'kgGkkkkbBbkkkGGk', 'kgGGGkrrbBbkrrGk', 'kGGGGkRrrkkRRrkk', '.kkkkkkkkkkkkkk'],
+  { k: '#1d1a1c', g: '#a3a7b0', G: '#6d717b', r: '#a3522e', R: '#70331f', b: '#c99a4a', B: '#8a6430' },
+);
+
 // --- Items (16x16 each, one row) -----------------------------------------
 
 const K = { k: '#1d1719', y: '#f2c14e', Y: '#fff0a8', o: '#b8862b', p: '#c98a86', P: '#8f5c5a', r: '#d9531e', R: '#8c2f1c', f: '#ffb040', w: '#fff3c0', g: '#c9ccd4', G: '#8a8e99', b: '#7a4e2b', c: '#c9452f', C: '#e8776a', l: '#9a6b42', L: '#6b4729', v: '#1c172c', u: '#4a4268', U: '#9fd8ff', n: '#3f7fb0', t: '#5fae3c', T: '#2f6a2a', q: '#c6f07a' };
@@ -418,6 +441,9 @@ const icons = {
   venom: ['', '.......k', '......ktk', '......ktk', '.....kttqk', '.....ktqtk', '....ktttqtk', '....kttttqk', '...kttttttqk', '...kTttttttk', '...kTttttttk', '...kTTttttTk', '....kTTTTTk', '.....kkkkk'],
   frost_book: ['', '', '...kkkkkkkkk', '..kunnnnnnnnk', '..kunnnnnnnnk', '..kunnUwwUnnk', '..kunnwUUwnnk', '..kunnwUUwnnk', '..kunnUwwUnnk', '..kunnnnnnnnk', '..kunnnnnnnnk', '..kkwwwwwwwk', '..kugggggggk', '...kkkkkkkkk'],
   venom_book: ['', '', '...kkkkkkkkk', '..kvTTTTTTTTk', '..kvTTTTTTTTk', '..kvTTTttTTTk', '..kvTTtqqtTTk', '..kvTTtqqtTTk', '..kvTTTttTTTk', '..kvTTTTTTTTk', '..kvTTTTTTTTk', '..kkwwwwwwwk', '..kvgggggggk', '...kkkkkkkkk'],
+  timber: ['', '', '', '..........kkk', '........kklLLk', '......kklllLok', '....kklllLLkok', '..kklllLLkkLLk', '.kloolLkklllLok', '.koLokkllllLLok', '.kloolLLLLkkLk', '..kkkkLLkk.kk', '......kk'],
+  stone: ['', '', '', '.....kkkkk', '....kgggGGk', '...kgggGGGGk', '...kgGGGGGGk', '..kkkkkkkkkkkk', '.kggGGkkgggGGGk', '.kgGGGGkgGGGGGk', '.kGGGGGkGGGGGGk', '..kkkkk.kkkkkk'],
+  scrap: ['', '', '.......kkkk', '......kgggGk', '..kk.kgGkgGk', '.kggkkGGGGGk', '.kgkgGkkkkk', '..kgGgGkrRk', '...kgGgGkRRk', '..kkkgGgGkk', '.kGGGkgGgGk', '.kGrGGkgGkgk', '.kGGGk.kggk', '..kkk...kk'],
 };
 const items = new Canvas(Object.keys(icons).length * 16, 16);
 Object.values(icons).forEach((rows, i) => {

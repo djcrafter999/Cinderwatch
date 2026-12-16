@@ -8,5 +8,11 @@
   {"id":"crawler_cistern","type":"npc_spawner","x":15,"y":28,"props":{"npc":"cinderwatch:soot_crawler","count":1,"radius":1,"respawnMs":40000}},
   {"id":"husk_cistern","type":"npc_spawner","x":26,"y":24,"props":{"npc":"cinderwatch:works_husk","count":1,"radius":1,"respawnMs":50000}},
   {"id":"husks_furnace","type":"npc_spawner","x":39,"y":7,"props":{"npc":"cinderwatch:works_husk","count":2,"radius":3,"respawnMs":50000}},
-  {"id":"husks_shaft","type":"npc_spawner","x":39,"y":21,"props":{"npc":"cinderwatch:works_husk","count":2,"radius":3,"respawnMs":50000}}
+  {"id":"husks_shaft","type":"npc_spawner","x":39,"y":21,"props":{"npc":"cinderwatch:works_husk","count":2,"radius":3,"respawnMs":50000}},
+  {"id":"scrap_heap_1","type":"npc_spawner","x":26,"y":4,"props":{"npc":"cinderwatch:scrap_heap","count":1,"radius":0,"respawnMs":150000}},
+  {"id":"scrap_heap_2","type":"npc_spawner","x":44,"y":3,"props":{"npc":"cinderwatch:scrap_heap","count":1,"radius":0,"respawnMs":150000}},
+  {"id":"scrap_heap_3","type":"npc_spawner","x":35,"y":11,"props":{"npc":"cinderwatch:scrap_heap","count":1,"radius":0,"respawnMs":150000}},
+  {"id":"scrap_heap_4","type":"npc_spawner","x":3,"y":19,"props":{"npc":"cinderwatch:scrap_heap","count":1,"radius":0,"respawnMs":150000}},
+  {"id":"scrap_heap_5","type":"npc_spawner","x":8,"y":27,"props":{"npc":"cinderwatch:scrap_heap","count":1,"radius":0,"respawnMs":150000}},
+  {"id":"scrap_heap_6","type":"npc_spawner","x":44,"y":29,"props":{"npc":"cinderwatch:scrap_heap","count":1,"radius":0,"respawnMs":150000}}
 ]

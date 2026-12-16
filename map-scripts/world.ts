@@ -48,6 +48,11 @@ const enemies = (map: ReturnType<MapBuilder['newMap']>, id: string, npc: string,
   map.place({ id, type: 'npc_spawner', x, y, props: { npc: `cinderwatch:${npc}`, count, radius, respawnMs: respawnS * 1000 } });
 };
 
+/** Things to gather, one on each spot; each grows or falls in again `respawnS` seconds after it was taken. They block the way. */
+const gathering = (map: ReturnType<MapBuilder['newMap']>, npc: string, respawnS: number, spots: readonly (readonly [number, number])[]): void => {
+  for (const [i, [x, y]] of spots.entries()) enemies(map, `${npc}_${i + 1}`, npc, x, y, 1, 0, respawnS);
+};
+
 function buildOutpost(b: MapBuilder): void {
   const map = b.newMap('outpost', { width: 38, height: 26, tilesets: ['cinderwatch:ash'], layers });
   map.props({
@@ -105,6 +110,8 @@ function buildOutpost(b: MapBuilder): void {
   night('shade_inside_south', 'shade', 18, 20, 'either', 60_000);
   night('stalker_north', 'ash_stalker', 33, 1, 'both', 180_000);
   night('stalker_south', 'ash_stalker', 33, 24, 'both', 180_000);
+  // Timber, on the waste only: by day it is quiet there.
+  gathering(map, 'dead_tree', 90, [[32, 7], [36, 5], [36, 10], [36, 18], [31, 19], [36, 23]]);
   map.set(35, 13, TUNNEL_MOUTH);
   map.place({ id: 'to_warren', type: 'portal', x: 35, y: 13, props: { to: { map: 'cinderwatch:ash_warren', x: 3, y: 16 } } });
 }
@@ -145,6 +152,7 @@ function buildWarren(b: MapBuilder): void {
   enemies(map, 'cinder_rats_low', 'cinder_rat', 33, 18, 1, 1, 30);
   enemies(map, 'cinder_rats_high', 'cinder_rat', 37, 14, 1, 1, 30);
   enemies(map, 'broodmother', 'broodmother', 34, 4, 1, 0, 120);
+  gathering(map, 'rubble', 90, [[4, 14], [6, 18], [15, 19], [22, 12], [23, 5], [13, 26]]);
 }
 
 /** Floor 2: halls somebody built here long before the outpost. Two ways round to the shaft. */
@@ -192,6 +200,8 @@ function buildWorks(b: MapBuilder): void {
   enemies(map, 'husk_cistern', 'works_husk', 26, 24, 1, 1, 50);
   enemies(map, 'husks_furnace', 'works_husk', 39, 7, 2, 3, 50);
   enemies(map, 'husks_shaft', 'works_husk', 39, 21, 2, 3, 50);
+  // Two of the heaps are what the bunks, a dead end, are worth going into for.
+  gathering(map, 'scrap_heap', 150, [[26, 4], [44, 3], [35, 11], [3, 19], [8, 27], [44, 29]]);
 }
 
 /** Floor 3: caverns over the fire. A river of slag splits the first; two crossings, and two roads to the last. */

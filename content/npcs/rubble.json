@@ -1,0 +1,13 @@
+{
+  "name": "Rubble",
+  "sprite": "cinderwatch:rubble",
+  "faction": "land",
+  "level": 1,
+  "bonus": {
+    "health": -5
+  },
+  "loot": "cinderwatch:rubble",
+  "behaviour": {
+    "fightsBack": false
+  }
+}

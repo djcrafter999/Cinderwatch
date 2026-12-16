@@ -1,0 +1,13 @@
+{
+  "name": "Scrap Heap",
+  "sprite": "cinderwatch:scrap_heap",
+  "faction": "land",
+  "level": 1,
+  "bonus": {
+    "health": 10
+  },
+  "loot": "cinderwatch:scrap_heap",
+  "behaviour": {
+    "fightsBack": false
+  }
+}
