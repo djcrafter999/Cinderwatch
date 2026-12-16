@@ -1,0 +1,17 @@
+{
+  "name": "Wall",
+  "tile": {
+    "tileset": "cinderwatch:ash",
+    "index": 28
+  },
+  "icon": {
+    "sprite": "cinderwatch:builds",
+    "animation": "wall"
+  },
+  "cost": [
+    {
+      "item": "cinderwatch:stone",
+      "count": 3
+    }
+  ]
+}

@@ -18,6 +18,9 @@ modules: [[lighting, { dayLengthMs: 40 * 60_000 }], [weather, {}], [nightwatch, 
 |-------|---------|---------|
 | `nightStart`, `nightEnd` | `21:30`, `04:42` | Night, as times of day: 7 h 12 min, which is 12 of a 40 minute day. |
 | `surface` | `cinderwatch:outpost` | The map whose weather counts as a storm: anything but clear. |
+| `sameSky` | `[cinderwatch:frontier]` | Other maps under the same sky: their weather follows the surface. |
+| `camp.tileset`, `camp.index` | `cinderwatch:ash`, 29 | The tile players build as a camp. |
+| `camp.radius` | 8 | Night spawners this close to a camp stay empty. Only looked for on maps that keep built tiles. |
 | `lantern` | radius 5, warm, a slight flicker | The light every player carries. |
 | `beacon.npc` | `cinderwatch:beacon` | The NPC that is the beacon. |
 | `beacon.burnMs` | 80 minutes | How long a full beacon burns. It only burns while a player is online. |

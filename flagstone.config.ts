@@ -19,6 +19,7 @@ export default defineGame({
     ...kitRpg({
       inventory: { currency: { name: 'gold', sprite: 'cinderwatch:salvage' }, groundSprite: 'cinderwatch:salvage' },
       skills: { startingSkills: ['cinderwatch:firebolt'] },
+      building: { requirePlot: true },
     }),
     [
       lighting,

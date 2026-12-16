@@ -88,18 +88,20 @@ scenario('shades come inside the walls only when the beacon is low, and feeding 
   const world = await t.startGame(game);
   const modules = world.server.modules;
   const watch = modules.use('nightwatch');
+  // Only the outpost's: the frontier has its own, and the beacon does not reach it.
+  const outside = () => watch.shadows().filter((id) => world.server.world.instanceOf(id)?.mapId === 'cinderwatch:outpost');
   modules.use('lighting').setTime('22:00');
   modules.use('weather').set(null, 'cinderwatch:outpost');
   for (const [fuel, shades] of [[0.5, 4], [0.32, 5], [0.2, 6], [1, 4]] as const) {
     watch.setFuel(fuel);
     await world.advance({ ms: 2000 });
-    expect(watch.shadows().length).toBe(shades);
+    expect(outside().length).toBe(shades);
   }
   // By day a low beacon is only dark.
   watch.setFuel(0);
   modules.use('lighting').setTime('12:00');
   await world.advance({ ms: 2000 });
-  expect(watch.shadows().length).toBe(0);
+  expect(outside().length).toBe(0);
 });
 
 scenario('finishing Feed the Beacon puts its fuel on the fire', async (t) => {

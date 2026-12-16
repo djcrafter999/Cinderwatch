@@ -19,12 +19,14 @@ back salvage, and keep the town's beacon fed.
    That fight is meant for a group.
 4. With the beacon fed, she sends them deeper, for the First Ember.
 5. Parties of three to five go below the last hearth, for the Old Stoker.
+6. What they gather on the way builds up the frontier, plot by plot.
 
 ## Maps
 
 | Map | What it is |
 |-----|------------|
 | `outpost` | Cinderwatch Outpost: the start, the beacon square, the warden's hall (north), the stores (south-east), an empty bunkhouse (south-west), and a strip of waste past the east gate |
+| `frontier` | The frontier, down the trail south from the waste strip: twelve plots to claim along the trails, wild ash south of them |
 | `ash_warren` | The Ash-Warren, through the tunnel mouth east of the gate. Going in: the crossways, ash-rat nests north and south, the ember gallery east, and the brood den north of that |
 
 | `sunken_works` | Floor 2, the Sunken Works: halls somebody built long before the outpost, behind the brood den. The pillar hall, then two ways round to the shaft hall: east through the furnace room or south over the cistern walk. The bunks to the west are a dead end |
@@ -63,9 +65,14 @@ At night, or in a storm by day, four Shades come out on the waste strip. In
 a storm at night two Ash Stalkers join them: the moment the whole company is
 needed at the gate. Everyone gets a chat line when the dark comes, when the
 stalkers come and when it is over. All of them vanish when the light is back.
+Five more Shades come out on the frontier, which lies under the same sky:
+the outpost's weather and night are its own too. An Ash
+Stalker roams so far that it can stray through the portal at the end of the
+trail (flagstone-engine issue 4).
 
 Shades keep away from the road on their own, so a new player can still reach
-the Warren on a clear night. Stalkers roam across it. They come inside
+the Warren on a clear night. The trail south to the frontier runs right past
+one, so that trip is for the daylight or for two. Stalkers roam across it. They come inside
 the walls only when the beacon is low.
 
 ## The beacon
@@ -144,9 +151,9 @@ still bites.
 
 | Stands | Where | Gives | Back after |
 |--------|-------|-------|------------|
-| Dead Tree | The waste, 6 of them: quiet by day, among the Shades at night | 2 or 3 timber | 90 s |
-| Rubble | The Ash-Warren, 6 | 2 or 3 stone | 90 s |
-| Scrap Heap | The Sunken Works, 6, two of them in the bunks | 1 or 2 scrap | 150 s |
+| Dead Tree | The waste, 6 of them, and the frontier, 8: quiet by day, among the Shades at night | 2 or 3 timber | 90 s |
+| Rubble | The Ash-Warren, 6, and the frontier, 5 | 2 or 3 stone | 90 s |
+| Scrap Heap | The Sunken Works, 6, two of them in the bunks, and the frontier, 2 | 1 or 2 scrap | 150 s |
 
 Everyone shares the same spots. Materials count as salvage, so half of them
 stay behind when their carrier dies. Tobin takes them, but pays only 1 gold for
@@ -154,6 +161,24 @@ timber or stone and 3 for scrap: they are for building, not for selling.
 
 They are ordinary NPCs with loot tables. If that feels wrong in play, the next
 step is to propose a gathering module for the engine.
+
+## The frontier
+
+Twelve plots of 8 by 6 tiles are staked out along the trails. A player stands
+in a free one and claims it in the build window (`U`); everyone may own one.
+Only the owner and the players they let in build there, and nobody builds
+anywhere else. What is built stays, over restarts too, and whoever takes a
+piece down gets all its materials back.
+
+| Build | Cost | What it is for |
+|-------|------|----------------|
+| Wall | 3 stone | Blocks the way and the view |
+| Wooden Walkway | 1 timber | Full speed: the deep ash off the trails takes half as long again to cross |
+| Storage Shed | 8 timber, 2 scrap | Blocks the way. It does not store anything yet |
+| Forward Camp | 6 timber, 4 stone, 2 scrap | A fire that lights 7 tiles. No Shade comes out of the dark within 8 tiles of it |
+
+Plots are saved by their place on the map, so a plot never moves once players
+have built on it. New ones go next to them.
 
 ## People
 

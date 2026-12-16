@@ -1,0 +1,16 @@
+{
+  "width": 60,
+  "height": 42,
+  "floors": [0],
+  "tilesets": ["cinderwatch:ash"],
+  "layers": [
+    {
+      "id": "ground",
+      "pass": "ground"
+    }
+  ],
+  "persistence": {
+    "entities": true,
+    "tiles": true
+  }
+}

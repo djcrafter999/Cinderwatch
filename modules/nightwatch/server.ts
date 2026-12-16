@@ -3,7 +3,7 @@ import type {} from '@flagstone-engine/chat/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import type {} from '@flagstone-engine/dialogue/shared';
 import type {} from '@flagstone-engine/inventory/shared';
-import { type EntityId, z } from '@flagstone-engine/schema';
+import { type EntityId, firstGids, z } from '@flagstone-engine/schema';
 import { defineServer } from '@flagstone-engine/server';
 import { type MapInstance, Position } from '@flagstone-engine/sim';
 import type {} from '@flagstone-engine/weather/shared';
@@ -113,11 +113,24 @@ export const nightwatch = defineServer(nightwatchModule, (ctx): NightwatchApi =>
 
   const active = (when: 'either' | 'both'): boolean =>
     when === 'both' ? isNight() && isStorm() : isNight() || isStorm();
-  /** Nothing comes out of the dark where the beacon shines. */
-  const inLight = (instance: MapInstance, at: { x: number; y: number }): boolean =>
-    instance.mapId === config.surface &&
-    beaconAt !== null &&
-    Math.hypot(at.x - beaconAt.x, at.y - beaconAt.y) <= beaconRadius();
+  /** Whether a camp burns within its radius of a spot. */
+  const nearCamp = (instance: MapInstance, at: { x: number; y: number; floor: number }): boolean => {
+    const { tileset, index, radius } = config.camp;
+    const i = instance.map.meta.tilesets.findIndex((t) => t === tileset);
+    const first = i < 0 ? undefined : firstGids(world.project, instance.map.meta.tilesets)[i];
+    // Only players build camps, and only on maps that keep what they build.
+    if (first === undefined || !instance.map.meta.persistence.tiles) return false;
+    for (let y = at.y - radius; y <= at.y + radius; y++)
+      for (let x = at.x - radius; x <= at.x + radius; x++)
+        if (instance.grid.inBounds(x, y) && instance.tileAt(x, y, at.floor, 'ground') === first + index) return true;
+    return false;
+  };
+  /** Nothing comes out of the dark where the beacon shines, or near a camp. */
+  const inLight = (instance: MapInstance, at: { x: number; y: number; floor: number }): boolean =>
+    nearCamp(instance, at) ||
+    (instance.mapId === config.surface &&
+      beaconAt !== null &&
+      Math.hypot(at.x - beaconAt.x, at.y - beaconAt.y) <= beaconRadius());
   const living = (entity: EntityId): boolean => {
     const state = npc.state(entity);
     return state !== undefined && state !== 'dead';
@@ -154,6 +167,8 @@ export const nightwatch = defineServer(nightwatchModule, (ctx): NightwatchApi =>
       if (world.tick % everySecond !== 0 || instance.instanceKey !== 'shared') return;
       if (instance.mapId === config.surface) {
         tendBeacon(instance);
+        const sky = weather.current(config.surface);
+        for (const map of config.sameSky) if (weather.current(map) !== sky) weather.set(sky, map);
         const nowDark = active('either');
         const nowWorst = active('both');
         if (nowWorst && !worst) say('A storm in the dark. Ash Stalkers are coming: everyone to the gate!');

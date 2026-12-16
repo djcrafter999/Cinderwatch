@@ -18,12 +18,20 @@
           "to": "primers"
         },
         {
+          "text": "What is the timber for?",
+          "to": "frontier"
+        },
+        {
           "text": "Not now."
         }
       ]
     },
     "primers": {
       "text": "Nobody, but I have two primers. Frost roots a pack to the floor, so one of you can hold a tunnel. Venom is for things too big to cut down quickly. Read one and it is yours for good, whoever you are.",
+      "next": "hello"
+    },
+    "frontier": {
+      "text": "Building. Go out of the gate and south, and you will find plots staked out. Stand in one, claim it, and put up what you like: you get all of it back if you take it down. A camp first, I would say. Shades do not like a camp.",
       "next": "hello"
     }
   }

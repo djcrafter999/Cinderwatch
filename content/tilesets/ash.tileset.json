@@ -1,7 +1,7 @@
 {
   "image": "ash.png",
   "columns": 8,
-  "count": 26,
+  "count": 31,
   "tiles": {
     "4": {
       "blocksMove": true,
@@ -109,6 +109,45 @@
     "23": {
       "blocksMove": true,
       "blocksSight": true
+    },
+    "26": {
+      "moveCost": 1.5
+    },
+    "28": {
+      "blocksMove": true,
+      "blocksSight": true
+    },
+    "29": {
+      "blocksMove": true,
+      "properties": {
+        "light": {
+          "radius": 7,
+          "color": "#ffb060",
+          "flicker": 0.15,
+          "intensity": 1
+        }
+      },
+      "animation": [
+        {
+          "tile": 29,
+          "ms": 350
+        },
+        {
+          "tile": 30,
+          "ms": 350
+        }
+      ]
+    },
+    "30": {
+      "blocksMove": true,
+      "properties": {
+        "light": {
+          "radius": 7,
+          "color": "#ffb060",
+          "flicker": 0.15,
+          "intensity": 1
+        }
+      }
     }
   }
 }
