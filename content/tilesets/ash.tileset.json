@@ -1,7 +1,7 @@
 {
   "image": "ash.png",
   "columns": 8,
-  "count": 34,
+  "count": 35,
   "tiles": {
     "4": {
       "blocksMove": true,
@@ -191,6 +191,9 @@
           "intensity": 0.8
         }
       }
+    },
+    "34": {
+      "blocksMove": true
     }
   }
 }
