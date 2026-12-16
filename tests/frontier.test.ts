@@ -132,22 +132,22 @@ scenario('a storm over the outpost is over the frontier too', async (t) => {
   expect(weather.current(FRONTIER)).toBeNull();
 });
 
-// A Stalker roams 8 tiles and can still reach the portal in a storm:
-// https://github.com/djcrafter999/flagstone-engine/issues/4
-scenario('Shades roam clear of the portal at the end of the trail', async (t) => {
+// Fixed in engine 1.1.3: wandering creatures never step on a portal (flagstone-engine issue 4).
+scenario('in a storm at night every creature stays on its own map, stalkers too', async (t) => {
   const { world } = await onThePlot(t);
   const nightwatch = world.server.modules.use('nightwatch');
   world.server.modules.use('lighting').setTime('21:30');
   for (let s = 0; s < 600; s += 2) {
     nightwatch.setFuel(1);
-    world.server.modules.use('weather').set(null, OUTPOST); // only Shades come on a clear night
+    world.server.modules.use('weather').set('cinderwatch:ash_rain', OUTPOST);
     await world.advance({ ms: 2000 });
+    if (s < 10) continue; // the stalkers take a moment to come
     const maps = nightwatch.shadows().map((id) => world.server.world.instanceOf(id)?.mapId);
-    expect([OUTPOST, FRONTIER].map((map) => maps.filter((m) => m === map).length)).toEqual([4, 5]);
+    expect([OUTPOST, FRONTIER].map((map) => maps.filter((m) => m === map).length)).toEqual([6, 5]);
   }
-}, 60_000);
+}, 90_000);
 
-scenario('daylight clears every map under the sky, wherever a creature has strayed', async (t) => {
+scenario('daylight clears every map under the sky', async (t) => {
   const { world } = await onThePlot(t);
   const npc = world.server.modules.use('npc');
   const left = (): number =>

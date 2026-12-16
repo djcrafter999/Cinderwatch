@@ -70,9 +70,8 @@ needed at the gate. Everyone gets a chat line when the dark comes, when the
 stalkers come and when it is over. All of them vanish when the light is back.
 Five more Shades come out on the frontier and four in the outer waste, with
 two Ash Stalkers there in a storm at night. Both lie under the same sky: the
-outpost's weather and night are theirs too. An Ash
-Stalker roams so far that it can stray through the portal at the end of the
-trail (flagstone-engine issue 4).
+outpost's weather and night are theirs too. No creature ever steps on a way
+up or down, so each stays on its own map.
 
 Shades keep away from the road on their own, so a new player can still reach
 the Warren on a clear night. The trail south to the frontier runs right past

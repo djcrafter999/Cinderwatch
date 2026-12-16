@@ -11,8 +11,9 @@ import { bossfight } from '#bossfight';
 modules: [...kitRpg(), [bossfight, {}]]
 ```
 
-An NPC's `onThink` script does not run while it is fighting, so this cannot
-be a script.
+It is a module, not an NPC's `onThink` script, because it also tells every
+client in the fight which tiles are marked, and draws them. (Before engine
+1.1.3, `onThink` did not run during a fight at all.)
 
 ## Content: `content/bosses/<name>.json`
 

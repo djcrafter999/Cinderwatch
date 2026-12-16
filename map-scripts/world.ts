@@ -107,7 +107,6 @@ function buildOutpost(b: MapBuilder): void {
   };
   night('shade_north', 'shade', 34, 3, 'either', 45_000);
   night('shade_north_wall', 'shade', 31, 5, 'either', 45_000);
-  // Shades roam 2 tiles, and a portal takes whatever steps on it: keep this one clear of the trail's end.
   night('shade_south', 'shade', 35, 22, 'either', 45_000);
   night('shade_south_wall', 'shade', 31, 21, 'either', 45_000);
   // Inside the walls: only once the beacon's light no longer reaches them.
@@ -330,7 +329,7 @@ function buildWaste(b: MapBuilder): void {
   enemies(map, 'crawlers_west', 'soot_crawler', 10, 20, 3, 4, 60);
   enemies(map, 'crawlers_east', 'soot_crawler', 45, 21, 3, 4, 60);
   enemies(map, 'spitters', 'ember_spitter', 28, 31, 2, 3, 90);
-  // And at night or in a storm, the shadow creatures; stalkers far from the way back (flagstone-engine issue 4).
+  // And at night or in a storm, the shadow creatures; stalkers out in the far south.
   for (const [i, [x, y]] of ([[12, 7], [42, 6], [18, 18], [38, 18]] as const).entries())
     map.place({ id: `shade_${i + 1}`, type: 'night_spawner', x, y, props: { npc: 'cinderwatch:shade', when: 'either', respawnMs: 45_000 } });
   for (const [i, [x, y]] of ([[20, 36], [36, 36]] as const).entries())
