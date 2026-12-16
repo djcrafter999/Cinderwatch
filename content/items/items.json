@@ -9,7 +9,7 @@
     "tags": [
       "salvage"
     ],
-    "value": 2
+    "value": 4
   },
   {
     "id": "ember_shard",
@@ -98,7 +98,7 @@
   {
     "id": "potion",
     "name": "Healing Potion",
-    "description": "Restores 30 health.",
+    "description": "Restores 40 health.",
     "sprite": "cinderwatch:salvage",
     "animation": "potion",
     "stackable": true,
@@ -256,7 +256,7 @@
     "tags": [
       "salvage"
     ],
-    "value": 2
+    "value": 4
   },
   {
     "id": "stone",
@@ -268,7 +268,7 @@
     "tags": [
       "salvage"
     ],
-    "value": 2
+    "value": 4
   },
   {
     "id": "scrap",
@@ -280,7 +280,7 @@
     "tags": [
       "salvage"
     ],
-    "value": 6
+    "value": 10
   },
   {
     "id": "great_brazier_blueprint",

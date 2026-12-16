@@ -3,7 +3,7 @@
   "stock": [
     {
       "item": "cinderwatch:potion",
-      "price": 8
+      "price": 12
     },
     {
       "item": "cinderwatch:short_sword",
@@ -29,5 +29,5 @@
       "salvage"
     ]
   },
-  "sellRate": 0.5
+  "sellRate": 0.3
 }

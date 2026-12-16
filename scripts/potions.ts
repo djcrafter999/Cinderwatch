@@ -2,7 +2,7 @@ import type { EntityId } from '@flagstone-engine/schema';
 import { defineScript } from '@flagstone-engine/sim';
 import type {} from '@flagstone-engine/stats/shared';
 
-/** Healing Potion (`content/items/items.json` onUse): restores 30 health. */
+/** Healing Potion (`content/items/items.json` onUse): restores 40 health. */
 export const drinkPotion = defineScript<{ user: EntityId }>('cinderwatch:drink_potion', (ctx, { user }) => {
-  if (ctx.has('stats')) ctx.use('stats').heal(user, 30);
+  if (ctx.has('stats')) ctx.use('stats').heal(user, 40);
 });
