@@ -22,11 +22,12 @@ async function setSky(world: World, time: string, weather: string | null): Promi
   await world.advance({ ms: 2000 });
 }
 
-/** How many of each shadow creature are out. */
+/** How many of each shadow creature are out round the outpost. */
 function shadows(world: World): Record<string, number> {
   const npc = world.server.modules.use('npc');
   const counts: Record<string, number> = {};
   for (const id of world.server.modules.use('nightwatch').shadows()) {
+    if (world.server.world.instanceOf(id)?.mapId !== OUTPOST) continue; // the frontier has its own
     const name = npc.npcOf(id) ?? 'gone';
     counts[name] = (counts[name] ?? 0) + 1;
   }
@@ -118,7 +119,7 @@ scenario('a killed shade is replaced after 45 seconds, while it is dark', async 
   const world = await t.startGame(game);
   const combat = world.server.modules.use('combat');
   await setSky(world, '22:00', null);
-  const [first] = world.server.modules.use('nightwatch').shadows();
+  const first = world.server.modules.use('nightwatch').shadows().find((id) => world.server.world.instanceOf(id)?.mapId === OUTPOST);
   combat.damage(null, first as EntityId, 10_000);
   await world.advance({ ms: 40_000 });
   expect(shadows(world)).toEqual({ 'cinderwatch:shade': 3 });

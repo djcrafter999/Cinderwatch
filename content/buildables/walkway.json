@@ -1,0 +1,17 @@
+{
+  "name": "Wooden Walkway",
+  "tile": {
+    "tileset": "cinderwatch:ash",
+    "index": 3
+  },
+  "icon": {
+    "sprite": "cinderwatch:builds",
+    "animation": "walkway"
+  },
+  "cost": [
+    {
+      "item": "cinderwatch:timber",
+      "count": 1
+    }
+  ]
+}

@@ -290,7 +290,55 @@ draw((t) => { // 25 bones on the deep floor
   deepFloor(t, 25);
   bones(t, '#453a40');
 });
+const deepAsh = (t) => {
+  t.speckle('#5d5856', '#686361', '#524d4c', 26);
+  for (const [x, y, w] of [[1, 3, 5], [9, 6, 5], [3, 10, 6], [10, 13, 4]]) t.rect(x, y, w, 1, '#4c4746');
+};
+draw((t) => deepAsh(t)); // 26 deep ash, slow to walk through
+draw((t) => { // 27 a stake with a rag on it: the corner of a plot
+  deepAsh(t);
+  t.rect(7, 4, 2, 10, '#2b2120');
+  t.rect(7, 4, 1, 9, '#94806c');
+  t.rect(9, 4, 4, 3, '#b8401c');
+  t.rect(9, 4, 4, 1, '#e8641f');
+});
+const builtWall = (t) => {
+  t.rect(0, 0, 16, 16, '#3a3638');
+  for (const [x, y, w, h] of [[0, 1, 6, 4], [7, 0, 8, 5], [1, 6, 8, 4], [10, 6, 6, 4], [0, 11, 5, 4], [6, 11, 9, 4]]) {
+    t.rect(x, y, w, h, '#8b878b');
+    t.rect(x, y, w, 1, '#b3afb0');
+    t.rect(x, y + h - 1, w, 1, '#66626a');
+  }
+};
+draw((t) => builtWall(t)); // 28 a wall players build
+const camp = (t, flame) => {
+  deepAsh(t);
+  t.ellipse(7.5, 11, 6.5, 4, '#3a3638');
+  for (const [x, y] of [[1, 10], [3, 13], [7, 14], [11, 13], [13, 10]]) t.rect(x, y, 2, 2, '#8b878b');
+  t.rect(4, 10, 8, 2, '#6b4729');
+  t.rect(5, 12, 6, 1, '#4a2f1c');
+  t.art(['', '', '', ...flame], { r: '#d9531e', o: '#f58a2a', y: '#ffd35c', w: '#fff3c0' });
+};
+draw((t) => camp(t, flameA)); // 29 a forward camp's fire 1
+draw((t) => camp(t, flameB)); // 30 a forward camp's fire 2
 tiles.save('tilesets/ash.png');
+
+// What players build: the shed stands in the world, the rest are pictures for the build window.
+const builds = new Canvas(64, 16);
+builds.art(
+  0,
+  0,
+  ['.......kk', '.....kkRRkk', '...kkRRrrRRkk', '.kkRRrrrrrrRRkk', 'kRRrrrrrrrrrrRRk', 'kkkkkkkkkkkkkkkk', '.kbbbkbbbbkbbbk', '.kblbkbllbkblbk', '.kbbbkkkkkkbbbk', '.kbbbkddddkbbbk', '.kllbkdddgkbllk', '.kbbbkddddkbbbk', '.kbbbkddddkbbbk', '.kbblkddddkblbk', '.kbbbkddddkbbbk', '.kkkkkkkkkkkkkk'],
+  { k: '#1d1719', r: '#6d717b', R: '#8f8a86', b: '#7a4e2b', l: '#9a6b42', d: '#4b2f1b', g: '#f2c14e' },
+);
+[28, 3, 29].forEach((from, i) => {
+  for (let y = 0; y < 16; y++)
+    for (let x = 0; x < 16; x++) {
+      const at = ((Math.floor(from / 8) * 16 + y) * tiles.width + (from % 8) * 16 + x) * 4;
+      builds.data.set(tiles.data.subarray(at, at + 4), (y * builds.width + (i + 1) * 16 + x) * 4);
+    }
+});
+builds.save('sprites/builds.png');
 
 // --- Townsfolk (16x16; rows south, west, east, north; idle, step, step) ---
 

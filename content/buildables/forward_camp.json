@@ -1,0 +1,25 @@
+{
+  "name": "Forward Camp",
+  "tile": {
+    "tileset": "cinderwatch:ash",
+    "index": 29
+  },
+  "icon": {
+    "sprite": "cinderwatch:builds",
+    "animation": "camp"
+  },
+  "cost": [
+    {
+      "item": "cinderwatch:timber",
+      "count": 6
+    },
+    {
+      "item": "cinderwatch:stone",
+      "count": 4
+    },
+    {
+      "item": "cinderwatch:scrap",
+      "count": 2
+    }
+  ]
+}

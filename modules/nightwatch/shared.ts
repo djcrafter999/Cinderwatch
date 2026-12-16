@@ -8,6 +8,18 @@ export const NightwatchConfigSchema = z.strictObject({
   nightStart: TimeText.default('21:30').describe('When night falls (HH:MM).'),
   nightEnd: TimeText.default('04:42').describe('When night ends (HH:MM).'),
   surface: z.string().default('cinderwatch:outpost').describe('The map whose weather counts.'),
+  sameSky: z
+    .array(z.string())
+    .default(['cinderwatch:frontier'])
+    .describe('Other maps under the same sky: their weather follows the surface.'),
+  camp: z
+    .strictObject({
+      tileset: z.string().default('cinderwatch:ash'),
+      index: z.number().int().min(0).default(29).describe('The tile players build as a camp.'),
+      radius: z.number().int().min(1).max(16).default(8).describe('Night spawners this close to a camp stay empty.'),
+    })
+    .prefault({})
+    .describe('A camp players build: nothing comes out of the dark near one.'),
   lantern: LightSchema.prefault({ radius: 5, color: '#ffcf8a', intensity: 0.75, flicker: 0.08 }).describe(
     'The light every player carries.',
   ),

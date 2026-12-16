@@ -1,7 +1,8 @@
 import type { MapBuilder } from '@flagstone-engine/schema';
 
 /**
- * Builds the maps from nothing: Cinderwatch Outpost (`outpost`) and, under
+ * Builds the maps from nothing: Cinderwatch Outpost (`outpost`), the
+ * frontier south of it (`frontier`) and, under
  * the waste east of it, the Ash-Warren (`ash_warren`), the Sunken Works
  * (`sunken_works`), the Ember Deep (`ember_deep`) and the Kiln Vault
  * (`kiln_vault`), joined by portals.
@@ -35,6 +36,8 @@ const DEEP_FLOOR = 23;
 const DEEP_ROCK = 24;
 const WORKS_BONES = 25;
 const DEEP_BONES = 26;
+const DEEP_ASH = 27;
+const STAKE = 28;
 
 const layers = [{ id: 'ground', pass: 'ground' as const }];
 
@@ -103,7 +106,8 @@ function buildOutpost(b: MapBuilder): void {
   };
   night('shade_north', 'shade', 34, 3, 'either', 45_000);
   night('shade_north_wall', 'shade', 31, 5, 'either', 45_000);
-  night('shade_south', 'shade', 34, 23, 'either', 45_000);
+  // Shades roam 2 tiles, and a portal takes whatever steps on it: keep this one clear of the trail's end.
+  night('shade_south', 'shade', 35, 22, 'either', 45_000);
   night('shade_south_wall', 'shade', 31, 21, 'either', 45_000);
   // Inside the walls: only once the beacon's light no longer reaches them.
   night('shade_inside_north', 'shade', 22, 9, 'either', 60_000);
@@ -112,8 +116,46 @@ function buildOutpost(b: MapBuilder): void {
   night('stalker_south', 'ash_stalker', 33, 24, 'both', 180_000);
   // Timber, on the waste only: by day it is quiet there.
   gathering(map, 'dead_tree', 90, [[32, 7], [36, 5], [36, 10], [36, 18], [31, 19], [36, 23]]);
+  // The trail south, past where the Shades gather, to the frontier.
+  map.rect(33, 14, 1, 12, ROAD);
+  map.place({ id: 'to_frontier', type: 'portal', x: 33, y: 25, props: { to: { map: 'cinderwatch:frontier', x: 30, y: 2 } } });
   map.set(35, 13, TUNNEL_MOUTH);
   map.place({ id: 'to_warren', type: 'portal', x: 35, y: 13, props: { to: { map: 'cinderwatch:ash_warren', x: 3, y: 16 } } });
+}
+
+/**
+ * The frontier: open waste south of the outpost, where players claim plots
+ * and build. What they build is saved, so a plot must never move: add new
+ * ones instead. Off the trails the ash is deep and slow to walk through.
+ */
+function buildFrontier(b: MapBuilder): void {
+  const map = b.newMap('frontier', { width: 60, height: 42, tilesets: ['cinderwatch:ash'], layers });
+  map.props({ persistence: { tiles: true, entities: true } });
+  map.fill(DEEP_ASH);
+  // Where the wind has scoured the ash thin: easier going, and where the trees stood.
+  for (const [x, y, w, h] of [[2, 32, 13, 8], [17, 33, 11, 7], [33, 32, 12, 8], [47, 33, 11, 7], [13, 1, 10, 3], [40, 1, 12, 3], [24, 15, 5, 4], [32, 25, 3, 5]] as const)
+    map.rect(x + 1, y, w - 2, h, ASH).rect(x, y + 1, w, h - 2, ASH);
+  map.rect(30, 0, 1, 42, ROAD).rect(3, 12, 54, 1, ROAD).rect(3, 22, 54, 1, ROAD);
+
+  // Twelve plots of 8 by 6, each next to a trail, with a stake off every corner.
+  const names = ['Northwest', 'North', 'North Trail', 'Northeast', 'West', 'Crossways', 'East Crossways', 'East', 'Southwest', 'South', 'South Trail', 'Southeast'];
+  const plots = [5, 14, 24].flatMap((y) => [5, 17, 36, 48].map((x) => [x, y] as const));
+  for (const [i, [x, y]] of plots.entries()) {
+    map.place({ id: `plot_${i + 1}`, type: 'building_plot', x, y, props: { width: 8, height: 6, name: names[i] } });
+    for (const sx of [x - 1, x + 8]) for (const sy of [y - 1, y + 6]) map.set(sx, sy, STAKE);
+  }
+  map.scatter(BURNT_TREE, { count: 16, seed: 51, onTile: ASH }).scatter(CINDERS, { count: 26, seed: 52, onTile: ASH });
+  // What is left of two outlying works, and the scrap in them.
+  for (const [x, y] of [[3, 38], [4, 38], [5, 38], [3, 39], [3, 40], [7, 40], [55, 38], [56, 38], [57, 38], [57, 39], [53, 40]] as const) map.set(x, y, WORKS_WALL);
+
+  map.place({ id: 'to_outpost', type: 'portal', x: 30, y: 0, props: { to: { map: 'cinderwatch:outpost', x: 33, y: 23 } } });
+  // Materials grow wild south of the plots and between them; scrap is scarce up here.
+  gathering(map, 'dead_tree', 90, [[14, 9], [45, 8], [15, 26], [45, 27], [8, 35], [20, 37], [40, 35], [53, 37]]);
+  gathering(map, 'rubble', 90, [[27, 16], [34, 25], [13, 34], [26, 36], [47, 34]]);
+  gathering(map, 'scrap_heap', 150, [[5, 39], [56, 39]]);
+  // Shades at night and in storms, unless a camp burns near where they gather.
+  for (const [i, [x, y]] of ([[25, 8], [35, 18], [25, 28], [11, 32], [49, 32]] as const).entries())
+    map.place({ id: `shade_${i + 1}`, type: 'night_spawner', x, y, props: { npc: 'cinderwatch:shade', when: 'either', respawnMs: 45_000 } });
 }
 
 function buildWarren(b: MapBuilder): void {
@@ -277,9 +319,10 @@ function buildVault(b: MapBuilder): void {
 
 export default (b: MapBuilder): string => {
   buildOutpost(b);
+  buildFrontier(b);
   buildWarren(b);
   buildWorks(b);
   buildDeep(b);
   buildVault(b);
-  return 'Built Cinderwatch Outpost, the Ash-Warren, the Sunken Works, the Ember Deep and the Kiln Vault.';
+  return 'Built Cinderwatch Outpost, the frontier, the Ash-Warren, the Sunken Works, the Ember Deep and the Kiln Vault.';
 };

@@ -5,7 +5,7 @@
   {"id":"quartermaster","type":"npc_spawner","x":24,"y":18,"props":{"npc":"cinderwatch:quartermaster"}},
   {"id":"shade_north","type":"night_spawner","x":34,"y":3,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":45000}},
   {"id":"shade_north_wall","type":"night_spawner","x":31,"y":5,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":45000}},
-  {"id":"shade_south","type":"night_spawner","x":34,"y":23,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":45000}},
+  {"id":"shade_south","type":"night_spawner","x":35,"y":22,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":45000}},
   {"id":"shade_south_wall","type":"night_spawner","x":31,"y":21,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":45000}},
   {"id":"shade_inside_north","type":"night_spawner","x":22,"y":9,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":60000}},
   {"id":"shade_inside_south","type":"night_spawner","x":18,"y":20,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":60000}},
@@ -17,5 +17,6 @@
   {"id":"dead_tree_4","type":"npc_spawner","x":36,"y":18,"props":{"npc":"cinderwatch:dead_tree","count":1,"radius":0,"respawnMs":90000}},
   {"id":"dead_tree_5","type":"npc_spawner","x":31,"y":19,"props":{"npc":"cinderwatch:dead_tree","count":1,"radius":0,"respawnMs":90000}},
   {"id":"dead_tree_6","type":"npc_spawner","x":36,"y":23,"props":{"npc":"cinderwatch:dead_tree","count":1,"radius":0,"respawnMs":90000}},
+  {"id":"to_frontier","type":"portal","x":33,"y":25,"props":{"to":{"map":"cinderwatch:frontier","x":30,"y":2}}},
   {"id":"to_warren","type":"portal","x":35,"y":13,"props":{"to":{"map":"cinderwatch:ash_warren","x":3,"y":16}}}
 ]

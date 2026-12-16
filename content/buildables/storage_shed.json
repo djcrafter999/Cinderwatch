@@ -1,0 +1,19 @@
+{
+  "name": "Storage Shed",
+  "object": {
+    "sprite": "cinderwatch:builds",
+    "animation": "shed",
+    "blocks": true,
+    "blocksSight": true
+  },
+  "cost": [
+    {
+      "item": "cinderwatch:timber",
+      "count": 8
+    },
+    {
+      "item": "cinderwatch:scrap",
+      "count": 2
+    }
+  ]
+}
