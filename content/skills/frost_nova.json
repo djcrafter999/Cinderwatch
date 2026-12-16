@@ -1,0 +1,26 @@
+{
+  "name": "Frost Nova",
+  "description": "Cold bursts out around you. Every enemy within two tiles is hurt a little and frozen to the spot.",
+  "icon": {
+    "sprite": "cinderwatch:salvage",
+    "animation": "nova"
+  },
+  "cost": {
+    "mana": 14
+  },
+  "cooldownMs": 12000,
+  "targeting": "self",
+  "shape": {
+    "type": "circle",
+    "radius": 2
+  },
+  "effects": [
+    {
+      "damage": 4,
+      "scale": 0.25
+    },
+    {
+      "status": "cinderwatch:chilled"
+    }
+  ]
+}

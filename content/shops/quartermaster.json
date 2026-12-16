@@ -14,6 +14,14 @@
       "price": 45,
       "count": 2,
       "restockMs": 300000
+    },
+    {
+      "item": "cinderwatch:frost_primer",
+      "price": 120
+    },
+    {
+      "item": "cinderwatch:venom_primer",
+      "price": 120
     }
   ],
   "buys": {

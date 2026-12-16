@@ -115,11 +115,30 @@ of three pieces that each push a player towards a role: the Stoker's Apron (ches
 health +25), the Coal Rake (main hand, attack +9) or the Kiln Lens (off hand,
 mana +30, attack +2).
 
+## Skills
+
+There are no classes. Every player starts with Firebolt, anyone can learn
+every other skill, and what they wear decides how well they do a job. A
+skill comes from a primer, a book that is used up by the first reader who
+does not know the skill yet. Tobin sells both for 120 gold each.
+
+| Skill | Mana | Cooldown | What it does |
+|-------|------|----------|--------------|
+| Firebolt | 8 | 2 s | A bolt at one enemy up to 6 tiles away; may set it burning |
+| Frost Nova | 14 | 12 s | Chills every enemy within 2 tiles of you: they cannot walk for 3 s, but still hit what is next to them. Little damage |
+| Venom Strike | 6 | 4 s | A cut at an enemy next to you, and Poisoned: 1 damage a second for 6 s, up to three times over. Armor takes some of it off |
+
+Frost Nova is for packs and narrow tunnels: freeze them and step back, or let
+somebody get away. A second one does not make the first last longer, so a
+party cannot keep an enemy frozen without gaps by casting over each other.
+Poison is shared by the whole party and stops at three, so one poisoner does
+most of the good, and more of them mostly spend their mana.
+
 ## People
 
 - Warden Maren gives every quest.
 - Quartermaster Tobin runs the shop. He buys items tagged `salvage` at half
-  their value, and sells potions, short swords and a few scrap coats.
+  their value, and sells potions, short swords, a few scrap coats and the two primers.
 
 ## Enemies
 
@@ -182,6 +201,20 @@ The bots need 0.6 seconds to notice marked tiles, then walk off them.
 | Old Stoker, five players | Safe | 100% |
 | Old Stoker, four players who ignore the marked tiles | Hopeless | 0% |
 
+With one player who knows Venom Strike, at the same level and gear:
+
+| Fight | Without | With |
+|-------|---------|------|
+| Works Husk, one player | 60% | 100% |
+| Broodmother, two players | 57% | 95% |
+| Slag Hulk, two players | 0% | 0% |
+| Slag Hulk, three players | 42% | 62% |
+| Old Stoker, two players | 0% | 0% |
+| Old Stoker, three players | 45% | 55% |
+
+When all three know it and use it whenever they can, they beat the Old Stoker
+only 33% of the time.
+
 Ash rats may also drop a potion or a short sword.
 
 ## Quests
@@ -204,7 +237,7 @@ The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`,
 storms, lanterns, the beacon and the shadow creatures; `salvage`
 (`modules/salvage`): what dying costs; and `bossfight` (`modules/bossfight`):
 boss moves that mark their tiles first. Every player starts with
-Firebolt.
+Firebolt (see Skills).
 
 ## Art
 

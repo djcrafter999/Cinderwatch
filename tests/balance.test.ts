@@ -87,6 +87,10 @@ scenario(
     between(await winRate(t, hulk, 2, RUNS), 0, 0.05);
     between(await winRate(t, hulk, 3, RUNS), 0.3, 0.8);
     between(await winRate(t, hulk, 4, RUNS), 0.95, 1);
+    // One player with Venom Strike helps, but does not replace the third player.
+    const venom = { ...hulk, skills: ['venom_strike'] };
+    between(await winRate(t, venom, 2, RUNS), 0, 0.05);
+    between(await winRate(t, venom, 3, RUNS), 0.4, 0.85);
   },
   240_000,
 );

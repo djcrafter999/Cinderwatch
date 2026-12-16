@@ -1,0 +1,22 @@
+{
+  "name": "Venom Strike",
+  "description": "A poisoned cut at an enemy next to you. The poison builds up to three times.",
+  "icon": {
+    "sprite": "cinderwatch:salvage",
+    "animation": "venom"
+  },
+  "cost": {
+    "mana": 6
+  },
+  "cooldownMs": 4000,
+  "range": 1,
+  "effects": [
+    {
+      "damage": 2,
+      "scale": 0.5
+    },
+    {
+      "status": "cinderwatch:poisoned"
+    }
+  ]
+}

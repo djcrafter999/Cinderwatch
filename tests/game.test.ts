@@ -103,7 +103,7 @@ scenario(
     expect(await alice.moveTo(14, 15)).toEqual({ ok: true });
     const rat = alice.find('Ash Rat');
     if (rat === undefined) throw new Error('no rat in sight');
-    expect(await fight(world, [alice], rat.id, false)).toBe(true);
+    expect(await fight(world, [alice], rat.id, [])).toBe(true);
     await pickUpAll(world, alice);
     expect(inventory.count(idOf(alice), 'cinderwatch:rat_tail')).toBe(1);
     // And back up again.

@@ -1,0 +1,14 @@
+{
+  "name": "Poisoned",
+  "icon": {
+    "sprite": "cinderwatch:salvage",
+    "animation": "venom"
+  },
+  "durationMs": 6000,
+  "stacking": "stack",
+  "maxStacks": 3,
+  "periodic": {
+    "everyMs": 1000,
+    "damage": 1
+  }
+}

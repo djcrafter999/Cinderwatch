@@ -14,9 +14,17 @@
           ]
         },
         {
+          "text": "Can anyone here teach me something?",
+          "to": "primers"
+        },
+        {
           "text": "Not now."
         }
       ]
+    },
+    "primers": {
+      "text": "Nobody, but I have two primers. Frost roots a pack to the floor, so one of you can hold a tunnel. Venom is for things too big to cut down quickly. Read one and it is yours for good, whoever you are.",
+      "next": "hello"
     }
   }
 }
