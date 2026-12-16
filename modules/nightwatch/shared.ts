@@ -15,11 +15,13 @@ export const NightwatchConfigSchema = z.strictObject({
   camp: z
     .strictObject({
       tileset: z.string().default('cinderwatch:ash'),
-      index: z.number().int().min(0).default(29).describe('The tile players build as a camp.'),
-      radius: z.number().int().min(1).max(16).default(8).describe('Night spawners this close to a camp stay empty.'),
+      wards: z
+        .array(z.strictObject({ index: z.number().int().min(0), radius: z.number().int().min(1).max(16) }))
+        .default([{ index: 29, radius: 8 }, { index: 31, radius: 14 }])
+        .describe('Fires players build (tile index), and how close to each night spawners stay empty.'),
     })
     .prefault({})
-    .describe('A camp players build: nothing comes out of the dark near one.'),
+    .describe('Fires players build: nothing comes out of the dark near one.'),
   lantern: LightSchema.prefault({ radius: 5, color: '#ffcf8a', intensity: 0.75, flicker: 0.08 }).describe(
     'The light every player carries.',
   ),

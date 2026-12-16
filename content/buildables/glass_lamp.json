@@ -1,0 +1,25 @@
+{
+  "name": "Glass Lamp",
+  "tile": {
+    "tileset": "cinderwatch:ash",
+    "index": 33
+  },
+  "icon": {
+    "sprite": "cinderwatch:builds",
+    "animation": "glass_lamp"
+  },
+  "cost": [
+    {
+      "item": "cinderwatch:glass_lamp_blueprint",
+      "count": 1
+    },
+    {
+      "item": "cinderwatch:stone",
+      "count": 2
+    },
+    {
+      "item": "cinderwatch:scrap",
+      "count": 3
+    }
+  ]
+}

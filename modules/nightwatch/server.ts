@@ -113,17 +113,19 @@ export const nightwatch = defineServer(nightwatchModule, (ctx): NightwatchApi =>
 
   const active = (when: 'either' | 'both'): boolean =>
     when === 'both' ? isNight() && isStorm() : isNight() || isStorm();
-  /** Whether a camp burns within its radius of a spot. */
+  /** Whether a camp or a great brazier burns within its radius of a spot. */
   const nearCamp = (instance: MapInstance, at: { x: number; y: number; floor: number }): boolean => {
-    const { tileset, index, radius } = config.camp;
+    const { tileset, wards } = config.camp;
     const i = instance.map.meta.tilesets.findIndex((t) => t === tileset);
     const first = i < 0 ? undefined : firstGids(world.project, instance.map.meta.tilesets)[i];
     // Only players build camps, and only on maps that keep what they build.
     if (first === undefined || !instance.map.meta.persistence.tiles) return false;
-    for (let y = at.y - radius; y <= at.y + radius; y++)
-      for (let x = at.x - radius; x <= at.x + radius; x++)
-        if (instance.grid.inBounds(x, y) && instance.tileAt(x, y, at.floor, 'ground') === first + index) return true;
-    return false;
+    return wards.some(({ index, radius }) => {
+      for (let y = at.y - radius; y <= at.y + radius; y++)
+        for (let x = at.x - radius; x <= at.x + radius; x++)
+          if (instance.grid.inBounds(x, y) && instance.tileAt(x, y, at.floor, 'ground') === first + index) return true;
+      return false;
+    });
   };
   /** Nothing comes out of the dark where the beacon shines, or near a camp. */
   const inLight = (instance: MapInstance, at: { x: number; y: number; floor: number }): boolean =>

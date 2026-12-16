@@ -32,6 +32,18 @@
         3
       ],
       "ms": 1000
+    },
+    "great_brazier": {
+      "frames": [
+        4
+      ],
+      "ms": 1000
+    },
+    "glass_lamp": {
+      "frames": [
+        5
+      ],
+      "ms": 1000
     }
   }
 }

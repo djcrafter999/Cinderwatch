@@ -30,6 +30,10 @@
       "chance": 1,
       "min": 2,
       "max": 4
+    },
+    {
+      "item": "cinderwatch:great_brazier_blueprint",
+      "chance": 0.25
     }
   ],
   "currency": {
