@@ -338,7 +338,7 @@ real minutes, with 26 bots and a fixed seed, as fast as the machine allows
 intents, as players do; the same seed plays the same day. It writes the
 economy log to `data/sim/economy.json` and `economy.md`. `--seed`,
 `--bots`, `--minutes` and `--only <role,...>` change the run, and
-`SIM_TRACE=<bot name>` prints what happens to one bot.
+`SIM_TRACE=<bot name>` prints what happens to one bot. With `--db data/sim/world.db` it keeps the world, so `npx flagstone dev --db data/sim/world.db` shows what the day left behind.
 
 | Role | Bots | Starts as | Plays |
 |------|------|-----------|-------|

@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import type { EntityId } from '@flagstone-engine/schema';
+import { SqliteStorage } from '@flagstone-engine/server';
 import { startGame } from '@flagstone-engine/testkit';
 import type {} from '#nightwatch';
 import { Agent, ID, Sim } from './agent.ts';
@@ -14,7 +15,7 @@ import { report, summary } from './report.ts';
  * (40 real minutes, run as fast as the machine allows) with a fixed seed,
  * and the economy log is written to data/sim/.
  *
- *   node sim/run.ts [--seed 1] [--bots 26] [--minutes 40] [--out data/sim]
+ *   node sim/run.ts [--seed 1] [--bots 26] [--minutes 40] [--out data/sim] [--only builder,...] [--db data/sim/world.db]
  */
 
 const game = fileURLToPath(new URL('..', import.meta.url));
@@ -49,6 +50,8 @@ export interface RunOptions {
   seed: number;
   bots: number;
   minutes: number;
+  /** Keeps the world in this database (what was built, the characters), to look at it afterwards with `flagstone dev --db`. */
+  db?: string;
   /** Only these kinds play (for looking at one role). */
   only?: readonly string[];
   /** Prints a progress line every game hour. */
@@ -56,7 +59,8 @@ export interface RunOptions {
 }
 
 export async function run(options: RunOptions) {
-  const world = await startGame(game, { seed: options.seed });
+  const storage = options.db === undefined ? undefined : new SqliteStorage({ path: options.db });
+  const world = await startGame(game, { seed: options.seed, ...(storage === undefined ? {} : { storage }) });
   const sim = new Sim(world, world.server.world.ticksFor(options.minutes * 60_000));
   const roster = new Roster();
   const mods = world.server.modules;
@@ -141,7 +145,9 @@ export async function run(options: RunOptions) {
     ),
   ]);
   const result = report(ledger, agents, options, errors);
+  if (storage !== undefined) world.command('save');
   world.close();
+  storage?.close();
   return result;
 }
 
@@ -153,6 +159,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       minutes: { type: 'string', default: '40' },
       out: { type: 'string', default: 'data/sim' },
       only: { type: 'string' },
+      db: { type: 'string' },
       quiet: { type: 'boolean', default: false },
     },
   });
@@ -162,6 +169,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     minutes: Number(values.minutes),
     verbose: !values.quiet,
     ...(values.only === undefined ? {} : { only: values.only.split(',') }),
+    ...(values.db === undefined ? {} : { db: values.db }),
   };
   const started = performance.now();
   const result = await run(options);
