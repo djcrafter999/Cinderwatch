@@ -211,7 +211,19 @@
       ]
     },
     "ember_home": {
-      "text": "The First Ember is home, {player}. Carry that sword where people can see it."
+      "text": "The First Ember is home, {player}. Carry that sword where people can see it.",
+      "choices": [
+        {
+          "text": "Is that the bottom of it?",
+          "to": "vault"
+        },
+        {
+          "text": "I will."
+        }
+      ]
+    },
+    "vault": {
+      "text": "No. Behind that hearth there is a way down to the kilns, and whoever stoked them is still at work. Go as a party, three at the least. When the floor glows, do not stand on it."
     }
   }
 }

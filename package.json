@@ -45,6 +45,10 @@
     "vitest": "5.1.2"
   },
   "imports": {
+    "#bossfight": {
+      "browser": "./modules/bossfight/client.ts",
+      "default": "./modules/bossfight/server.ts"
+    },
     "#nightwatch": {
       "browser": "./modules/nightwatch/client.ts",
       "default": "./modules/nightwatch/server.ts"

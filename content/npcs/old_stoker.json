@@ -1,0 +1,21 @@
+{
+  "name": "The Old Stoker",
+  "sprite": "cinderwatch:old_stoker",
+  "speedMs": 400,
+  "level": 8,
+  "attributes": {
+    "strength": 8
+  },
+  "bonus": {
+    "health": 850
+  },
+  "xp": 1500,
+  "attack": {
+    "swingMs": 1600
+  },
+  "loot": "cinderwatch:old_stoker",
+  "behaviour": {
+    "aggroRadius": 5,
+    "leash": 12
+  }
+}

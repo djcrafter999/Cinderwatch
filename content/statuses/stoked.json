@@ -1,0 +1,16 @@
+{
+  "name": "Stoked",
+  "icon": {
+    "sprite": "cinderwatch:salvage",
+    "animation": "bolt"
+  },
+  "durationMs": 600000,
+  "stacking": "stack",
+  "maxStacks": 10,
+  "modifiers": [
+    {
+      "target": "attack",
+      "add": 3
+    }
+  ]
+}

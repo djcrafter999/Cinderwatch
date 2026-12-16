@@ -1,0 +1,22 @@
+{
+  "name": "Backdraft",
+  "description": "The kilns breathe out. Nothing in sight of them is spared.",
+  "icon": {
+    "sprite": "cinderwatch:salvage",
+    "animation": "bolt"
+  },
+  "range": 30,
+  "targeting": "self",
+  "shape": {
+    "type": "circle",
+    "radius": 10
+  },
+  "effects": [
+    {
+      "damage": 70
+    },
+    {
+      "status": "cinderwatch:burning"
+    }
+  ]
+}

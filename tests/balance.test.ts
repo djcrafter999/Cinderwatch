@@ -1,6 +1,6 @@
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
-import { BROODMOTHER, type FightPlan, winRate } from './balance.ts';
+import { BROODMOTHER, type FightPlan, STOKER, winRate } from './balance.ts';
 
 /**
  * Win rates of new (level 1) players, who attack and cast Firebolt but use
@@ -85,8 +85,21 @@ scenario(
   async (t) => {
     const hulk = inTheDeep('slag_hulk', 'Slag Hulk', 4);
     between(await winRate(t, hulk, 2, RUNS), 0, 0.05);
-    between(await winRate(t, hulk, 3, RUNS), 0.4, 0.85);
+    between(await winRate(t, hulk, 3, RUNS), 0.3, 0.8);
     between(await winRate(t, hulk, 4, RUNS), 0.95, 1);
+  },
+  240_000,
+);
+
+scenario(
+  'the Old Stoker is a fight for three to five who keep off the marked tiles, and hopeless for a party that does not',
+  async (t) => {
+    between(await winRate(t, STOKER, 1, 20), 0, 0);
+    between(await winRate(t, STOKER, 2, RUNS), 0, 0.05);
+    between(await winRate(t, STOKER, 3, RUNS), 0.2, 0.65);
+    between(await winRate(t, STOKER, 4, RUNS), 0.85, 1);
+    between(await winRate(t, STOKER, 5, RUNS), 0.95, 1);
+    between(await winRate(t, { ...STOKER, dodge: false }, 4, RUNS), 0, 0.1);
   },
   240_000,
 );

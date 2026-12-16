@@ -1,0 +1,20 @@
+{
+  "image": "old_stoker.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "animations": {
+    "idle": {
+      "frames": [
+        0
+      ],
+      "ms": 1000
+    },
+    "walk": {
+      "frames": [
+        1,
+        2
+      ],
+      "ms": 260
+    }
+  }
+}
