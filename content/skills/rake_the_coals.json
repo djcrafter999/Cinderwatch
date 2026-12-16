@@ -1,0 +1,22 @@
+{
+  "name": "Rake the Coals",
+  "description": "A sweep of hot coals over everyone in front.",
+  "icon": {
+    "sprite": "cinderwatch:salvage",
+    "animation": "bolt"
+  },
+  "range": 30,
+  "targeting": "direction",
+  "shape": {
+    "type": "cone",
+    "length": 3
+  },
+  "effects": [
+    {
+      "damage": 30
+    },
+    {
+      "status": "cinderwatch:burning"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "npc": "cinderwatch:old_stoker",
+  "moves": [
+    {
+      "skill": "cinderwatch:backdraft",
+      "at": "self",
+      "warnMs": 3500,
+      "everyMs": 22000,
+      "below": 0.75,
+      "status": "cinderwatch:stoked",
+      "shout": "The Old Stoker throws the kilns open. Get behind a pillar!"
+    },
+    {
+      "skill": "cinderwatch:rake_the_coals",
+      "at": "target",
+      "warnMs": 1500,
+      "everyMs": 9000,
+      "firstMs": 4000
+    },
+    {
+      "skill": "cinderwatch:slag_throw",
+      "at": "farthest",
+      "warnMs": 1600,
+      "everyMs": 7000,
+      "firstMs": 7000
+    }
+  ]
+}

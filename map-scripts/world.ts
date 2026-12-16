@@ -3,7 +3,8 @@ import type { MapBuilder } from '@flagstone-engine/schema';
 /**
  * Builds the maps from nothing: Cinderwatch Outpost (`outpost`) and, under
  * the waste east of it, the Ash-Warren (`ash_warren`), the Sunken Works
- * (`sunken_works`) and the Ember Deep (`ember_deep`), joined by portals.
+ * (`sunken_works`), the Ember Deep (`ember_deep`) and the Kiln Vault
+ * (`kiln_vault`), joined by portals.
  *
  * The files in content/maps/ are this script's output. To change the maps,
  * edit this script, delete content/maps/ and run:
@@ -221,6 +222,11 @@ function buildDeep(b: MapBuilder): void {
   glow(map, 'way_up', 2, 18);
   map.place({ id: 'to_works', type: 'portal', x: 2, y: 18, props: { to: { map: 'cinderwatch:sunken_works', x: 39, y: 26 } } });
 
+  // Behind the Hulk: down to the vault.
+  map.set(44, 18, TUNNEL_MOUTH);
+  glow(map, 'way_down', 44, 18);
+  map.place({ id: 'to_vault', type: 'portal', x: 44, y: 18, props: { to: { map: 'cinderwatch:kiln_vault', x: 4, y: 12 } } });
+
   enemies(map, 'husk_near_bank', 'works_husk', 16, 10, 1, 2, 50);
   enemies(map, 'spitter_near_bank', 'ember_spitter', 16, 25, 1, 1, 60);
   enemies(map, 'spitter_far_bank', 'ember_spitter', 25, 13, 1, 2, 60);
@@ -230,10 +236,38 @@ function buildDeep(b: MapBuilder): void {
   enemies(map, 'hulk', 'slag_hulk', 39, 18, 1, 0, 180);
 }
 
+/**
+ * The Kiln Vault: every party gets a copy of its own. An anteroom to gather
+ * in, and the kiln hall. Its four pillars are cover from the Old Stoker's
+ * Backdraft, so they must hide a player from the middle of the hall.
+ */
+function buildVault(b: MapBuilder): void {
+  const map = b.newMap('kiln_vault', { width: 34, height: 25, tilesets: ['cinderwatch:ash'], layers });
+  map.props({ instancePolicy: 'perParty', properties: { lighting: { ambient: '#1c1512' } } });
+  map.fill(ROCK).scatter(EMBER_VEIN, { count: 10, seed: 41, onTile: ROCK });
+  map.room(2, 8, 9, 9, { floor: WORKS_FLOOR, wall: WORKS_WALL }); // the anteroom
+  map.room(13, 4, 19, 17, { floor: WORKS_FLOOR, wall: WORKS_WALL }); // the kiln hall
+  map.rect(10, 12, 4, 1, WORKS_FLOOR); // one tile wide between them
+
+  for (const y of [4, 20]) map.rect(19, y, 7, 1, SLAG); // the kilns, north and south
+  for (const x of [14, 29]) for (const y of [5, 18]) map.rect(x, y, 2, 2, SLAG);
+  for (const x of [17, 26]) for (const y of [8, 15]) map.rect(x, y, 2, 2, WORKS_WALL);
+  map.scatter(WORKS_BONES, { count: 12, seed: 43, onTile: WORKS_FLOOR });
+  for (const [x, y] of [[6, 8], [6, 16], [10, 11], [10, 13], [13, 11], [13, 13], [31, 9], [31, 15]] as const)
+    map.set(x, y, WORKS_LAMP);
+
+  map.set(2, 12, TUNNEL_MOUTH);
+  glow(map, 'way_up', 2, 12);
+  map.place({ id: 'to_deep', type: 'portal', x: 2, y: 12, props: { to: { map: 'cinderwatch:ember_deep', x: 43, y: 18 } } });
+  // Once dead he stays dead for this copy: a party that wants him again starts over.
+  enemies(map, 'stoker', 'old_stoker', 22, 12, 1, 0, 86_400);
+}
+
 export default (b: MapBuilder): string => {
   buildOutpost(b);
   buildWarren(b);
   buildWorks(b);
   buildDeep(b);
-  return 'Built Cinderwatch Outpost, the Ash-Warren, the Sunken Works and the Ember Deep.';
+  buildVault(b);
+  return 'Built Cinderwatch Outpost, the Ash-Warren, the Sunken Works, the Ember Deep and the Kiln Vault.';
 };

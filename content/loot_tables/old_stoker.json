@@ -1,0 +1,39 @@
+{
+  "rolls": 1,
+  "entries": [
+    {
+      "item": "cinderwatch:stokers_apron",
+      "weight": 1
+    },
+    {
+      "item": "cinderwatch:coal_rake",
+      "weight": 1
+    },
+    {
+      "item": "cinderwatch:kiln_lens",
+      "weight": 1
+    }
+  ],
+  "always": [
+    {
+      "item": "cinderwatch:kiln_glass",
+      "chance": 1,
+      "min": 2,
+      "max": 3
+    },
+    {
+      "item": "cinderwatch:slag_core",
+      "chance": 1
+    },
+    {
+      "item": "cinderwatch:potion",
+      "chance": 1,
+      "min": 2,
+      "max": 4
+    }
+  ],
+  "currency": {
+    "min": 120,
+    "max": 180
+  }
+}

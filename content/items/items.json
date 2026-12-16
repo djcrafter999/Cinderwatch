@@ -160,5 +160,70 @@
       }
     ],
     "value": 90
+  },
+  {
+    "id": "kiln_glass",
+    "name": "Kiln Glass",
+    "description": "Clear as water, and older than the outpost. Tobin goes quiet when he sees it.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "glass",
+    "stackable": true,
+    "tags": [
+      "salvage"
+    ],
+    "value": 160
+  },
+  {
+    "id": "stokers_apron",
+    "name": "Stoker's Apron",
+    "description": "Scaled hide, scorched on one side only. For whoever stands in front.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "apron",
+    "slot": "chest",
+    "modifiers": [
+      {
+        "target": "defense",
+        "add": 6
+      },
+      {
+        "target": "health",
+        "add": 25
+      }
+    ],
+    "value": 140
+  },
+  {
+    "id": "coal_rake",
+    "name": "Coal Rake",
+    "description": "Iron, as long as a man, and still warm at one end.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "rake",
+    "slot": "main_hand",
+    "modifiers": [
+      {
+        "target": "attack",
+        "add": 9
+      }
+    ],
+    "value": 140
+  },
+  {
+    "id": "kiln_lens",
+    "name": "Kiln Lens",
+    "description": "Held in the off hand, it draws a flame out thin and long.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "lens",
+    "slot": "off_hand",
+    "modifiers": [
+      {
+        "target": "mana",
+        "add": 30
+      },
+      {
+        "target": "attack",
+        "add": 2
+      }
+    ],
+    "value": 140
   }
 ]

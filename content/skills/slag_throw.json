@@ -1,0 +1,23 @@
+{
+  "name": "Slag Throw",
+  "description": "A shovelful of slag, thrown at whoever stands farthest away.",
+  "icon": {
+    "sprite": "cinderwatch:salvage",
+    "animation": "bolt"
+  },
+  "range": 30,
+  "targeting": "tile",
+  "needsSight": false,
+  "shape": {
+    "type": "circle",
+    "radius": 1
+  },
+  "effects": [
+    {
+      "damage": 34
+    },
+    {
+      "status": "cinderwatch:burning"
+    }
+  ]
+}

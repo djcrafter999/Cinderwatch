@@ -381,6 +381,16 @@ beast(
   4,
 );
 
+// The Old Stoker: a hood, a furnace for a belly and a coal rake, taller than anyone who built for him.
+const stokerRows = ['.....kkkkk', '....kmmmmmk...g', '...kmmkkkmmk.gGg', '...kmkeekemk.gGg', '...kmmkkkmmk..s', '..kkhmmmmmhkk.s', '.khhhkkkkkhhhks', '.khhkiiiiikhhks', '.khkiffwffikhLs', '.kLkifwwwfikLLs', '.kLkifffffik.ks', '..kkkiiiiikk..s'];
+beast(
+  'old_stoker',
+  stokerRows,
+  [['..khhhhhhhhhk.s', '..khhhkkkhhhk.s', '..kbbk...kbbk.s', '..kkkk...kkkk'], ['..khhhhhhhhhk.s', '..khhkk.khhhk.s', '.kbbk....kbbk.s', '.kkkk....kkkk'], ['..khhhhhhhhhk.s', '..khhhk.kkhhk.s', '..kbbk....kbbks', '..kkkk....kkkk']],
+  { k: '#120d0c', m: '#6d5a48', h: '#4a3b34', L: '#8a6a50', i: '#2f3a3d', f: '#e8641f', w: '#ffd35c', e: '#fff3c0', g: '#8a8e99', G: '#e8641f', s: '#7a4e2b', b: '#2b2120' },
+  4,
+);
+
 // --- Items (16x16 each, one row) -----------------------------------------
 
 const K = { k: '#1d1719', y: '#f2c14e', Y: '#fff0a8', o: '#b8862b', p: '#c98a86', P: '#8f5c5a', r: '#d9531e', R: '#8c2f1c', f: '#ffb040', w: '#fff3c0', g: '#c9ccd4', G: '#8a8e99', b: '#7a4e2b', c: '#c9452f', C: '#e8776a', l: '#9a6b42', L: '#6b4729', v: '#1c172c', u: '#4a4268', U: '#9fd8ff' };
@@ -400,6 +410,10 @@ const icons = {
   core: ['', '....kkkkkk', '...kLuuuuLk', '..kuukruukuk', '.kuukrfrkuuuk', '.kukrfwfrkuuk', '.kukrfwwfrkuk', '.kuukrfwfrkuk', '.kuuukrfrkuuk', '.kLuuukrkuuLk', '..kuuuukuuuk', '...kLuuuuLk', '....kkkkkk'],
   relic: ['......yyy', '.....y...y', '.....y...y', '...kkkkkkkkk', '...kyyyyyyyk', '....kf...fk', '...kf..r..fk', '...k..rfr..k', '...k.rfwfr.k', '...k.rfwfr.k', '...k.rfwfr.k', '...kf.rrr.fk', '...kyyyyyyyk', '...koooooook', '....kkkkkkk'],
   brand: ['', '............kkk', '...........kfwk', '..........kfwrk', '.........kfwrk', '........kfwrk', '.......kfwrk', '......kfwrk', '..kk.kfwrk', '..kokfwrk', '...koork', '...kbook', '..kbbkkok', '.kbbk..kk', '.kkk'],
+  glass: ['', '.......kk', '......kUUk', '.....kUwgUk', '.....kUwgUk', '....kUwggUk', '....kUwgUUk.kk', '...kUwgUUUkkUUk', '...kUwgUUkUwUk', '..kUwgUUUkUwUk', '..kUggUUUkUUUk', '..kUUUUUUUkUk', '...kkkkkkkkk'],
+  apron: ['', '.....kk..kk', '....kLk..kLk', '....kLkkkkLk', '....kllllllk', '....klLllLlk', '..kkkllllllkkk', '..kLLLLooLLLLk', '..kkllllllllkk', '...klLlllLllk', '...klllrllllk', '...kllrfrlLlk', '...klLrfrlllk', '...kllllllllk', '....kkkkkkkk'],
+  rake: ['', '.........kkkk', '........kgGkGk', '.......kgGkrk', '........kgGkGk', '.......kbkgGkrk', '......kbk.kgGk', '.....kbk...kk', '....kbk', '...kbk', '..kbk', '.kbk', 'kbk', 'kk'],
+  lens: ['', '.....kkkkk', '....koyyyok', '...koUUwUUok', '..koUwwUUUUok', '..kyUwUUUUUyk', '..kyUUUUUUUyk', '..kyUUUUUgUyk', '..koUUUUgUUok', '...koUUUUUok', '....koyyyok', '.....kkkkk', '......kbk', '......kbk', '......kbk', '......kkk'],
 };
 const items = new Canvas(Object.keys(icons).length * 16, 16);
 Object.values(icons).forEach((rows, i) => {

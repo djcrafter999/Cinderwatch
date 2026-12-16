@@ -18,6 +18,7 @@ back salvage, and keep the town's beacon fed.
 3. Maren then asks for beacon fuel, which means killing the Broodmother.
    That fight is meant for a group.
 4. With the beacon fed, she sends them deeper, for the First Ember.
+5. Parties of three to five go below the last hearth, for the Old Stoker.
 
 ## Maps
 
@@ -27,10 +28,12 @@ back salvage, and keep the town's beacon fed.
 | `ash_warren` | The Ash-Warren, through the tunnel mouth east of the gate. Going in: the crossways, ash-rat nests north and south, the ember gallery east, and the brood den north of that |
 
 | `sunken_works` | Floor 2, the Sunken Works: halls somebody built long before the outpost, behind the brood den. The pillar hall, then two ways round to the shaft hall: east through the furnace room or south over the cistern walk. The bunks to the west are a dead end |
-| `ember_deep` | Floor 3, the Ember Deep: caverns over the fire. A river of slag with a narrow crossing (north) and a wide one (south); each leads over a ledge to the last hearth |
+| `ember_deep` | Floor 3, the Ember Deep: caverns over the fire. A river of slag with a narrow crossing (north) and a wide one (south); each leads over a ledge to the last hearth. The way down is behind the Slag Hulk |
+| `kiln_vault` | The Kiln Vault, under the last hearth: an anteroom to gather in, then the kiln hall, with four pillars round the Old Stoker. Every party has a copy of its own |
 
-Each floor is a map of its own, joined by portals that go both ways, so a
-later one can belong to one party. The only way down is past the
+Each floor is a map of its own, joined by portals that go both ways. The
+vault belongs to one party at a time (see below); the other maps are shared by
+everyone. The only way down is past the
 Broodmother. Going up again is always on foot.
 
 The tunnel from the ember gallery to the brood den is one tile wide, so one
@@ -44,7 +47,7 @@ A day lasts 40 real minutes: 28 of day, then 12 of night, from 21:30 to
 At night the outpost is lit by the beacon and the lanterns on its walls and
 doors. Below ground it is always dark, and darker the deeper you
 go: ember veins light the Ash-Warren, a few old lamps the Sunken Works, and
-only the slag the Ember Deep. Ways up and down glow faintly. Every
+only the slag the Ember Deep. Old lamps and the kilns light the vault. Ways up and down glow faintly. Every
 player carries a lantern that lights 5 tiles and that others can see.
 
 ## Weather
@@ -87,6 +90,31 @@ potions, gold and quest relics are never lost, and neither is a single piece
 of anything. The drop is theirs alone for 30 seconds, then anyone's, and is
 gone after 2 minutes: long enough for a companion to bring it home.
 
+## The Kiln Vault
+
+The members of a party meet in the same copy of the vault, and a player
+without a party gets a copy alone. A copy closes when it has been empty for 5
+minutes; the next visit is a new one. In one copy the Old Stoker dies once. A
+party shares his 1500 XP and owns what he drops together, also the members who
+never hit him.
+
+He fights like any enemy, but his three moves decide it. Each marks its tiles
+before it lands, yellow and then red, and he stands still meanwhile:
+
+| Move | Warning | Where | What to do |
+|------|---------|-------|------------|
+| Rake the Coals | 1.5 s | A cone three tiles deep, at whoever he is fighting | Step aside; everyone else fights him from behind |
+| Slag Throw | 1.6 s | 3 by 3 tiles round the player farthest away | Spread out, and move |
+| Backdraft | 3.5 s | Everything he can see within 10 tiles; only below 75% health, every 22 s | Hide behind a pillar |
+
+Every Backdraft stokes him: attack +3, up to ten times, so a slow fight gets
+harder. When nobody is left to fight he is whole and calm again.
+
+He always drops 2 or 3 kiln glass (160 each), a slag core and potions, and one
+of three pieces that each push a player towards a role: the Stoker's Apron (chest, defense +6,
+health +25), the Coal Rake (main hand, attack +9) or the Kiln Lens (off hand,
+mana +30, attack +2).
+
 ## People
 
 - Warden Maren gives every quest.
@@ -105,10 +133,11 @@ gone after 2 minutes: long enough for a companion to bring it home.
 | Soot Crawler | 3 | Floor 2, in packs; attacks within 4 tiles; back after 40 s | Soot silk (worth 18) |
 | Works Husk | 4 | Floors 2 and 3, slow; attacks within 4 tiles; back after 50 s | 1 or 2 old brass (22 each) |
 | Ember Spitter | 5 | Floor 3; attacks within 5 tiles and hits from 4 tiles away; back after 60 s | A fire gland (36), 1 or 2 ember shards |
+| The Old Stoker | 8 | The Kiln Vault; attacks within 5 tiles; once per copy | See the Kiln Vault |
 | Slag Hulk | 6 | Keeps the last hearth; attacks within 4 tiles; back after 3 minutes | A slag core (110), 3 to 5 ember shards |
 
 The Broodmother is the first fight for two players, and the gate to the
-deeper Warren. The challenge for three to five comes later, in a vault boss.
+deeper Warren. The challenge for three to five is the Old Stoker.
 
 ### Win rates
 
@@ -118,14 +147,14 @@ for every new enemy and boss and add a row here.
 
 | Fight | Target | Now |
 |-------|--------|-----|
-| Cinder Rat, one player | Safe | 96% |
-| Shade, one player | A gamble | 70% |
+| Cinder Rat, one player | Safe | 95% |
+| Shade, one player | A gamble | 60% |
 | Shade, two players | Safe | 100% |
 | Ash Stalker, two players | Hopeless | 0% |
-| Ash Stalker, three players | About 60% | 58% |
+| Ash Stalker, three players | About 60% | 52% |
 | Ash Stalker, four players | Safe | 100% |
 | Broodmother, one player | About 0% | 0% |
-| Broodmother, two players | About 60% | 62% |
+| Broodmother, two players | About 60% | 57% |
 | Broodmother, three players | About 90% | 100% |
 
 The deep Warren is measured at the level players reach it, with a short sword
@@ -134,13 +163,24 @@ and a scrap coat: level 3 for floor 2, level 4 for floor 3.
 | Fight | Target | Now |
 |-------|--------|-----|
 | Soot Crawler, one player | Safe, one at a time | 100% |
-| Works Husk, one player | A gamble | 57% |
+| Works Husk, one player | A gamble | 60% |
 | Works Husk, two players | Safe | 100% |
-| Ember Spitter, one player | A gamble | 52% |
+| Ember Spitter, one player | A gamble | 45% |
 | Ember Spitter, two players | Safe | 100% |
 | Slag Hulk, two players | Hopeless | 0% |
-| Slag Hulk, three players | About 60% | 65% |
+| Slag Hulk, three players | About 60% | 42% |
 | Slag Hulk, four players | Safe | 100% |
+
+The Old Stoker is measured at level 5 with the Emberbrand and a scrap coat.
+The bots need 0.6 seconds to notice marked tiles, then walk off them.
+
+| Fight | Target | Now |
+|-------|--------|-----|
+| Old Stoker, one or two players | Hopeless | 0% |
+| Old Stoker, three players | About half | 45% |
+| Old Stoker, four players | About 90% | 92% |
+| Old Stoker, five players | Safe | 100% |
+| Old Stoker, four players who ignore the marked tiles | Hopeless | 0% |
 
 Ash rats may also drop a potion or a short sword.
 
@@ -161,9 +201,10 @@ The Broodmother drops one heart per kill, so a group takes turns finishing the q
 
 The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`,
 `weather`, and the game's own `nightwatch` (`modules/nightwatch`): night,
-storms, lanterns, the beacon and the shadow creatures; and `salvage`
-(`modules/salvage`): what dying costs. Every player starts with
-Firebolt. All maps are shared by everyone.
+storms, lanterns, the beacon and the shadow creatures; `salvage`
+(`modules/salvage`): what dying costs; and `bossfight` (`modules/bossfight`):
+boss moves that mark their tiles first. Every player starts with
+Firebolt.
 
 ## Art
 

@@ -1,0 +1,5 @@
+[
+  {"id":"way_up","type":"light","x":2,"y":12,"props":{"radius":3,"color":"#ffcf8a","intensity":0.6,"flicker":0.1}},
+  {"id":"to_deep","type":"portal","x":2,"y":12,"props":{"to":{"map":"cinderwatch:ember_deep","x":43,"y":18}}},
+  {"id":"stoker","type":"npc_spawner","x":22,"y":12,"props":{"npc":"cinderwatch:old_stoker","count":1,"radius":0,"respawnMs":86400000}}
+]
