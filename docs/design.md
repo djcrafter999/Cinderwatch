@@ -70,9 +70,8 @@ needed at the gate. Everyone gets a chat line when the dark comes, when the
 stalkers come and when it is over. All of them vanish when the light is back.
 Five more Shades come out on the frontier and four in the outer waste, with
 two Ash Stalkers there in a storm at night. Both lie under the same sky: the
-outpost's weather and night are theirs too. An Ash
-Stalker roams so far that it can stray through the portal at the end of the
-trail (flagstone-engine issue 4).
+outpost's weather and night are theirs too. No creature ever steps on a way
+up or down, so each stays on its own map.
 
 Shades keep away from the road on their own, so a new player can still reach
 the Warren on a clear night. The trail south to the frontier runs right past
@@ -175,7 +174,14 @@ step is to propose a gathering module for the engine.
 Twelve plots of 8 by 6 tiles are staked out along the trails. A player stands
 in a free one and claims it in the build window (`U`); everyone may own one.
 Only the owner and the players they let in build there, and nobody builds
-anywhere else. What is built stays, over restarts too, and whoever takes a
+anywhere else.
+
+A guild may own one plot as well, on top of its members' own. Its leader or
+an officer stands in a free plot and presses "Claim for guild". Every member
+builds there, from the moment they join until they leave or are kicked; the
+leader and officers may also let outsiders in, take down anything built there,
+or give the plot up. When the guild ends, its plot is free again and what was
+built on it stays. What is built stays, over restarts too, and whoever takes a
 piece down gets all its materials back.
 
 | Build | Cost | What it is for |
@@ -274,7 +280,7 @@ and a scrap coat: level 3 for floor 2, level 4 for floor 3.
 | Ember Spitter, one player | A gamble | 40% |
 | Ember Spitter, two players | Safe | 100% |
 | Slag Hulk, two players | Hopeless | 0% |
-| Slag Hulk, three players | About 60% | 43% |
+| Slag Hulk, three players | About 60% | 53% |
 | Slag Hulk, four players | Safe | 100% |
 
 The Old Stoker is measured at level 5 with the Emberbrand and a scrap coat.
@@ -283,8 +289,8 @@ The bots need 0.6 seconds to notice marked tiles, then walk off them.
 | Fight | Target | Now |
 |-------|--------|-----|
 | Old Stoker, one or two players | Hopeless | 0% |
-| Old Stoker, three players | About half | 45% |
-| Old Stoker, four players | About 90% | 90% |
+| Old Stoker, three players | About half | 48% |
+| Old Stoker, four players | About 90% | 100% |
 | Old Stoker, five players | Safe | 100% |
 | Old Stoker, four players who ignore the marked tiles | Hopeless | 0% |
 
@@ -295,12 +301,19 @@ With one player who knows Venom Strike, at the same level and gear:
 | Works Husk, one player | 42% | 98% |
 | Broodmother, two players | 72% | 95% |
 | Slag Hulk, two players | 0% | 0% |
-| Slag Hulk, three players | 43% | 65% |
+| Slag Hulk, three players | 53% | 95% |
 | Old Stoker, two players | 0% | 0% |
-| Old Stoker, three players | 45% | 57% |
+| Old Stoker, three players | 48% | 57% |
 
 When all three know it and use it whenever they can, they beat the Old Stoker
-only 33% of the time.
+only 30% of the time.
+
+Engine 1.1.3 changed how enemies walk: they plan their own paths, around
+portals, and the Stoker now truly stands still while a move is marked. That
+made the Stoker easier (96% for three) and the Hulk harder (16% for three),
+so the Stoker's health went from 850 to 1100 and the Hulk's bonus health from
+264 to 215. Venom now helps three players against the Hulk far more than
+before, but two players still never win.
 
 Ash rats may also drop a potion or a short sword.
 

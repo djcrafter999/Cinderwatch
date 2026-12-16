@@ -19,7 +19,8 @@ export default defineGame({
     ...kitRpg({
       inventory: { currency: { name: 'gold', sprite: 'cinderwatch:salvage' }, groundSprite: 'cinderwatch:salvage' },
       skills: { startingSkills: ['cinderwatch:firebolt'] },
-      building: { requirePlot: true },
+      // One plot of their own per player, and one more per guild (claimed by its leader or an officer).
+      building: { requirePlot: true, maxPlots: 1, maxGuildPlots: 1 },
       // Players fight players only in the outer waste (past its trail head); never in the outpost or on the frontier.
       pvp: { maps: { 'cinderwatch:outpost': 'off', 'cinderwatch:frontier': 'off', 'cinderwatch:outer_waste': 'on' } },
     }),
