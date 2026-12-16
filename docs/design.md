@@ -355,6 +355,22 @@ log counts only what happens during the day. Parties keep together: the
 leader waits for the others, they fight what the leader fights, and nobody
 leaves until nearly dead. Players who meet in a narrow place step aside.
 
+The `Sim` workflow plays a day every night (seed: the day of the year) and
+on demand from the Actions tab, with any seed and length. It fails when the
+economy misses a target, and keeps the log as an artifact and in the run's
+summary. Pull requests do not wait for it.
+
+### Targets
+
+A sim day should meet these (`sim/targets.ts`; `--check` fails a run that misses one):
+
+| Target | Wanted |
+|--------|--------|
+| Gold the shop takes back | At least 60% of the gold players make |
+| Slag Hulk | The veteran party beats it at least once a day |
+| Gatherer income | 50% to 80% of what a new delver earns |
+| PvP | 3 to 10 players killed by players a day, in the outer waste |
+
 The log, per game hour (100 real seconds): gold created (loot, sales,
 quests) and destroyed (the shop), gold moved between players, items picked
 up, sold, bought, used and built, kills per enemy, deaths to enemies and to

@@ -15,7 +15,7 @@ import { report, summary } from './report.ts';
  * (40 real minutes, run as fast as the machine allows) with a fixed seed,
  * and the economy log is written to data/sim/.
  *
- *   node sim/run.ts [--seed 1] [--bots 26] [--minutes 40] [--out data/sim] [--only builder,...] [--db data/sim/world.db]
+ *   node sim/run.ts [--seed 1] [--bots 26] [--minutes 40] [--out data/sim] [--only builder,...] [--db data/sim/world.db] [--check]
  */
 
 const game = fileURLToPath(new URL('..', import.meta.url));
@@ -161,6 +161,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       only: { type: 'string' },
       db: { type: 'string' },
       quiet: { type: 'boolean', default: false },
+      check: { type: 'boolean', default: false },
     },
   });
   const options = {
@@ -178,4 +179,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(`${values.out}/economy.md`, summary(result));
   console.log(summary(result));
   console.log(`Ran in ${((performance.now() - started) / 1000).toFixed(0)} s; wrote ${values.out}/economy.json and economy.md.`);
+  // --check: a missed target or a bot that crashed fails the run (the nightly sim uses it).
+  if (values.check && (result.errors.length > 0 || result.targets.some((t) => !t.ok))) process.exitCode = 1;
 }

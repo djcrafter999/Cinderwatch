@@ -1,5 +1,6 @@
 import type { Agent } from './agent.ts';
 import type { Hour, Ledger } from './ledger.ts';
+import { checkTargets, type TargetResult } from './targets.ts';
 
 /** The sim's result: per game hour, totals, the bosses, and where each role ended. */
 
@@ -21,7 +22,8 @@ export interface Report {
     time: Record<string, number>;
   };
   bosses: Record<string, Record<number, { won: number; fought: number }>>;
-  roles: Record<string, { players: number; gold: number; level: number; potions: number }>;
+  roles: Record<string, { players: number; gold: number; income: number; level: number; potions: number }>;
+  targets: TargetResult[];
   players: { name: string; role: string; level: number; gold: number; doing: string }[];
   errors: string[];
 }
@@ -59,7 +61,8 @@ export function report(ledger: Ledger, agents: readonly Agent[], options: Report
   totals.goldCreated = totals.goldBySource.loot + totals.goldBySource.sold + totals.goldBySource.quests;
   const roles: Report['roles'] = {};
   for (const a of agents) {
-    const r = (roles[a.role] ??= { players: 0, gold: 0, level: 0, potions: 0 });
+    const r = (roles[a.role] ??= { players: 0, gold: 0, income: 0, level: 0, potions: 0 });
+    r.income += ledger.income.get(a.id) ?? 0;
     r.players++;
     r.gold += a.gold();
     r.level += a.level();
@@ -67,10 +70,11 @@ export function report(ledger: Ledger, agents: readonly Agent[], options: Report
   }
   for (const r of Object.values(roles)) {
     r.gold = Math.round(r.gold / r.players);
+    r.income = Math.round(r.income / r.players);
     r.level = Math.round((r.level / r.players) * 10) / 10;
     r.potions = Math.round((r.potions / r.players) * 10) / 10;
   }
-  return {
+  const result = {
     options: { seed: options.seed, bots: options.bots, minutes: options.minutes },
     hours: ledger.hours,
     totals,
@@ -78,7 +82,10 @@ export function report(ledger: Ledger, agents: readonly Agent[], options: Report
     roles,
     players: agents.map((a) => ({ name: a.name, role: a.role, level: a.level(), gold: a.gold(), doing: a.doing })),
     errors,
+    targets: [] as TargetResult[],
   };
+  result.targets = checkTargets(result);
+  return result;
 }
 
 const list = (map: Record<string, number>): string =>
@@ -108,6 +115,12 @@ export function summary(r: Report): string {
       .map(([k, v]) => `${k} ${Math.round((v / time) * 100)}%`)
       .join(', ')}`,
     '',
+    '## Targets',
+    '',
+    '| Target | Wanted | Now | |',
+    '|--------|--------|-----|---|',
+    ...r.targets.map((t) => `| ${t.name} | ${t.wanted} | ${t.now} | ${t.ok ? 'met' : 'missed'} |`),
+    '',
     '## Bosses',
     '',
     '| Boss | Players | Won | Fought |',
@@ -118,9 +131,9 @@ export function summary(r: Report): string {
     '',
     '## Roles at the end',
     '',
-    '| Role | Players | Gold (avg) | Level (avg) | Potions (avg) |',
-    '|------|---------|------------|-------------|---------------|',
-    ...Object.entries(r.roles).map(([k, v]) => `| ${k} | ${v.players} | ${v.gold} | ${v.level} | ${v.potions} |`),
+    '| Role | Players | Gold earned (avg) | Gold at the end (avg) | Level (avg) | Potions (avg) |',
+    '|------|---------|-------------------|-----------------------|-------------|---------------|',
+    ...Object.entries(r.roles).map(([k, v]) => `| ${k} | ${v.players} | ${v.income} | ${v.gold} | ${v.level} | ${v.potions} |`),
     '',
     '## By game hour',
     '',

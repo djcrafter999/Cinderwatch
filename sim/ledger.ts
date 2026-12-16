@@ -54,6 +54,8 @@ export class Ledger {
   readonly hours: Hour[] = [];
   readonly bosses: BossAttempt[] = [];
   private readonly ticksPerHour: number;
+  /** Gold each player gained during the day (sales, loot, quests, trades), by entity. */
+  readonly income = new Map<number, number>();
   private readonly fights = new Map<number, { boss: string; players: Set<number> }>();
 
   readonly world: World;
@@ -87,7 +89,9 @@ export class Ledger {
     // Gold that appears and is not a sale, a trade or a quest came from loot:
     // all gold gained is counted here, and the others are taken off in `gold()`.
     sim.onEvent(CurrencyChanged, (_i, e) => {
-      if (e.delta > 0) this.hour.gold.gained += e.delta;
+      if (e.delta <= 0) return;
+      this.hour.gold.gained += e.delta;
+      this.income.set(e.entity, (this.income.get(e.entity) ?? 0) + e.delta);
     });
     sim.onEvent(PickedUp, (_i, e) => {
       if (e.item !== null) add(this.hour.picked, short(e.item), e.count);
