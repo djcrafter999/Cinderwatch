@@ -245,5 +245,41 @@
     "onUse": "cinderwatch:read_primer",
     "consume": false,
     "value": 60
+  },
+  {
+    "id": "timber",
+    "name": "Timber",
+    "description": "Dry and grey all the way through, but it holds a nail.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "timber",
+    "stackable": true,
+    "tags": [
+      "salvage"
+    ],
+    "value": 2
+  },
+  {
+    "id": "stone",
+    "name": "Stone",
+    "description": "Broken masonry. Somebody cut it square once.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "stone",
+    "stackable": true,
+    "tags": [
+      "salvage"
+    ],
+    "value": 2
+  },
+  {
+    "id": "scrap",
+    "name": "Scrap",
+    "description": "Bent plate and old rivets, worth more to a builder than to Tobin.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "scrap",
+    "stackable": true,
+    "tags": [
+      "salvage"
+    ],
+    "value": 6
   }
 ]

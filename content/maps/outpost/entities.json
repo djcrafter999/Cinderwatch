@@ -11,5 +11,11 @@
   {"id":"shade_inside_south","type":"night_spawner","x":18,"y":20,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":60000}},
   {"id":"stalker_north","type":"night_spawner","x":33,"y":1,"props":{"npc":"cinderwatch:ash_stalker","when":"both","respawnMs":180000}},
   {"id":"stalker_south","type":"night_spawner","x":33,"y":24,"props":{"npc":"cinderwatch:ash_stalker","when":"both","respawnMs":180000}},
+  {"id":"dead_tree_1","type":"npc_spawner","x":32,"y":7,"props":{"npc":"cinderwatch:dead_tree","count":1,"radius":0,"respawnMs":90000}},
+  {"id":"dead_tree_2","type":"npc_spawner","x":36,"y":5,"props":{"npc":"cinderwatch:dead_tree","count":1,"radius":0,"respawnMs":90000}},
+  {"id":"dead_tree_3","type":"npc_spawner","x":36,"y":10,"props":{"npc":"cinderwatch:dead_tree","count":1,"radius":0,"respawnMs":90000}},
+  {"id":"dead_tree_4","type":"npc_spawner","x":36,"y":18,"props":{"npc":"cinderwatch:dead_tree","count":1,"radius":0,"respawnMs":90000}},
+  {"id":"dead_tree_5","type":"npc_spawner","x":31,"y":19,"props":{"npc":"cinderwatch:dead_tree","count":1,"radius":0,"respawnMs":90000}},
+  {"id":"dead_tree_6","type":"npc_spawner","x":36,"y":23,"props":{"npc":"cinderwatch:dead_tree","count":1,"radius":0,"respawnMs":90000}},
   {"id":"to_warren","type":"portal","x":35,"y":13,"props":{"to":{"map":"cinderwatch:ash_warren","x":3,"y":16}}}
 ]

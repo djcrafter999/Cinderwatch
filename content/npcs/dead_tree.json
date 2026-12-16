@@ -1,0 +1,13 @@
+{
+  "name": "Dead Tree",
+  "sprite": "cinderwatch:dead_tree",
+  "faction": "land",
+  "level": 1,
+  "bonus": {
+    "health": -15
+  },
+  "loot": "cinderwatch:dead_tree",
+  "behaviour": {
+    "fightsBack": false
+  }
+}
