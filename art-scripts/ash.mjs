@@ -81,7 +81,7 @@ const noise = (x, y, seed) => {
 
 // --- Tiles (16x16 each, 8 per row) ---------------------------------------
 
-const tiles = new Canvas(128, 64);
+const tiles = new Canvas(128, 80);
 let tile = 0;
 const draw = (paint) => {
   const ox = (tile % 8) * 16;
@@ -321,17 +321,38 @@ const camp = (t, flame) => {
 };
 draw((t) => camp(t, flameA)); // 29 a forward camp's fire 1
 draw((t) => camp(t, flameB)); // 30 a forward camp's fire 2
+const greatBrazier = (t, flame) => {
+  deepAsh(t);
+  t.ellipse(7.5, 13, 7, 2.5, '#2b2626');
+  t.rect(3, 11, 2, 4, '#3a3638');
+  t.rect(11, 11, 2, 4, '#3a3638');
+  t.ellipse(7.5, 9.5, 7, 3.5, '#57525a');
+  t.ellipse(7.5, 8.5, 6, 2.5, '#b8401c');
+  t.rect(1, 9, 13, 1, '#c98a2b');
+  t.art(['', ...flame], { r: '#d9531e', o: '#f58a2a', y: '#ffd35c', w: '#fff3c0' });
+};
+draw((t) => greatBrazier(t, flameA)); // 31 great brazier 1
+draw((t) => greatBrazier(t, flameB)); // 32 great brazier 2
+draw((t) => { // 33 a glass lamp from the Sunken Works
+  deepAsh(t);
+  t.rect(4, 13, 8, 2, '#2f3635');
+  t.rect(7, 10, 2, 3, '#4b5654');
+  t.rect(4, 2, 8, 8, '#171c1e');
+  t.rect(5, 3, 6, 6, '#4fb3a5');
+  t.rect(6, 4, 4, 4, '#d4fff2');
+  t.rect(5, 1, 6, 1, '#4b5654');
+});
 tiles.save('tilesets/ash.png');
 
 // What players build: the shed stands in the world, the rest are pictures for the build window.
-const builds = new Canvas(64, 16);
+const builds = new Canvas(96, 16);
 builds.art(
   0,
   0,
   ['.......kk', '.....kkRRkk', '...kkRRrrRRkk', '.kkRRrrrrrrRRkk', 'kRRrrrrrrrrrrRRk', 'kkkkkkkkkkkkkkkk', '.kbbbkbbbbkbbbk', '.kblbkbllbkblbk', '.kbbbkkkkkkbbbk', '.kbbbkddddkbbbk', '.kllbkdddgkbllk', '.kbbbkddddkbbbk', '.kbbbkddddkbbbk', '.kbblkddddkblbk', '.kbbbkddddkbbbk', '.kkkkkkkkkkkkkk'],
   { k: '#1d1719', r: '#6d717b', R: '#8f8a86', b: '#7a4e2b', l: '#9a6b42', d: '#4b2f1b', g: '#f2c14e' },
 );
-[28, 3, 29].forEach((from, i) => {
+[28, 3, 29, 31, 33].forEach((from, i) => {
   for (let y = 0; y < 16; y++)
     for (let x = 0; x < 16; x++) {
       const at = ((Math.floor(from / 8) * 16 + y) * tiles.width + (from % 8) * 16 + x) * 4;
@@ -492,6 +513,8 @@ const icons = {
   timber: ['', '', '', '..........kkk', '........kklLLk', '......kklllLok', '....kklllLLkok', '..kklllLLkkLLk', '.kloolLkklllLok', '.koLokkllllLLok', '.kloolLLLLkkLk', '..kkkkLLkk.kk', '......kk'],
   stone: ['', '', '', '.....kkkkk', '....kgggGGk', '...kgggGGGGk', '...kgGGGGGGk', '..kkkkkkkkkkkk', '.kggGGkkgggGGGk', '.kgGGGGkgGGGGGk', '.kGGGGGkGGGGGGk', '..kkkkk.kkkkkk'],
   scrap: ['', '', '.......kkkk', '......kgggGk', '..kk.kgGkgGk', '.kggkkGGGGGk', '.kgkgGkkkkk', '..kgGgGkrRk', '...kgGgGkRRk', '..kkkgGgGkk', '.kGGGkgGgGk', '.kGrGGkgGkgk', '.kGGGk.kggk', '..kkk...kk'],
+  brazier_plan: ['', '..kkkkkkkkkkk', '.kuUUUUUUUUUUk', '.kuUUUUrUUUUUk', '..kUUUrfrUUUUk', '..kUUUrffrUUUk', '..kUUrfwfrUUUk', '..kUwwwwwwwUUk', '..kUUwwwwwUUUk', '..kUUUwUwUUUUk', '..kUUwwUwwUUUk', '.kuUUUUUUUUUUk', '.kuUUUUUUUUUUk', '..kkkkkkkkkkk'],
+  lamp_plan: ['', '..kkkkkkkkkkk', '.kuUUUUUUUUUUk', '.kuUUUwwwUUUUk', '..kUUwtttwUUUk', '..kUUwtwtwUUUk', '..kUUwtttwUUUk', '..kUUUwwwUUUUk', '..kUUUUwUUUUUk', '..kUUUUwUUUUUk', '..kUUUwwwUUUUk', '.kuUUUUUUUUUUk', '.kuUUUUUUUUUUk', '..kkkkkkkkkkk'],
 };
 const items = new Canvas(Object.keys(icons).length * 16, 16);
 Object.values(icons).forEach((rows, i) => {

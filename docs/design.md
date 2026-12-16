@@ -177,6 +177,18 @@ piece down gets all its materials back.
 | Storage Shed | 8 timber, 2 scrap | Blocks the way. It does not store anything yet |
 | Forward Camp | 6 timber, 4 stone, 2 scrap | A fire that lights 7 tiles. No Shade comes out of the dark within 8 tiles of it |
 
+### Blueprints
+
+The best things to build need a blueprint as well as materials. Blueprints
+only drop: no shop sells or buys them, so whoever has a spare trades it
+(`T`). One blueprint builds one piece. It goes into the piece and comes back,
+like the materials, when the piece is taken down. Dying never costs one.
+
+| Blueprint | Drops from | Also costs | What it builds |
+|-----------|------------|------------|----------------|
+| Great Brazier | The Old Stoker, 25% | 12 stone, 6 scrap | A fire that lights 12 tiles and keeps Shades from coming out within 14: a plot and its neighbours |
+| Glass Lamp | The Slag Hulk and Ash Stalkers, 10% | 2 stone, 3 scrap | A steady blue-green light over 6 tiles |
+
 Plots are saved by their place on the map, so a plot never moves once players
 have built on it. New ones go next to them.
 

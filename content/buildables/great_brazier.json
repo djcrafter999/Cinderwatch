@@ -1,0 +1,25 @@
+{
+  "name": "Great Brazier",
+  "tile": {
+    "tileset": "cinderwatch:ash",
+    "index": 31
+  },
+  "icon": {
+    "sprite": "cinderwatch:builds",
+    "animation": "great_brazier"
+  },
+  "cost": [
+    {
+      "item": "cinderwatch:great_brazier_blueprint",
+      "count": 1
+    },
+    {
+      "item": "cinderwatch:stone",
+      "count": 12
+    },
+    {
+      "item": "cinderwatch:scrap",
+      "count": 6
+    }
+  ]
+}

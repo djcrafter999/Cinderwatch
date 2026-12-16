@@ -20,6 +20,10 @@
       "chance": 1,
       "min": 2,
       "max": 3
+    },
+    {
+      "item": "cinderwatch:glass_lamp_blueprint",
+      "chance": 0.1
     }
   ],
   "currency": {

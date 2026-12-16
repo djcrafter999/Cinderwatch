@@ -281,5 +281,25 @@
       "salvage"
     ],
     "value": 6
+  },
+  {
+    "id": "great_brazier_blueprint",
+    "name": "Blueprint: Great Brazier",
+    "description": "The kiln-masters' drawing of a fire that keeps the dark off a whole camp. Needed to build one.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "brazier_plan",
+    "tags": [
+      "blueprint"
+    ]
+  },
+  {
+    "id": "glass_lamp_blueprint",
+    "name": "Blueprint: Glass Lamp",
+    "description": "How the Sunken Works kept their lamps burning. Needed to build one.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "lamp_plan",
+    "tags": [
+      "blueprint"
+    ]
   }
 ]
