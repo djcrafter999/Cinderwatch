@@ -20,6 +20,8 @@ export default defineGame({
       inventory: { currency: { name: 'gold', sprite: 'cinderwatch:salvage' }, groundSprite: 'cinderwatch:salvage' },
       skills: { startingSkills: ['cinderwatch:firebolt'] },
       building: { requirePlot: true },
+      // Players fight players only in the outer waste (past its trail head); never in the outpost or on the frontier.
+      pvp: { maps: { 'cinderwatch:outpost': 'off', 'cinderwatch:frontier': 'off', 'cinderwatch:outer_waste': 'on' } },
     }),
     [
       lighting,
@@ -40,7 +42,7 @@ export default defineGame({
     ],
     [weather, { fadeMs: 6000 }],
     [bossfight, {}],
-    [nightwatch, {}],
+    [nightwatch, { sameSky: ['cinderwatch:frontier', 'cinderwatch:outer_waste'] }],
     [salvage, {}],
   ],
 });

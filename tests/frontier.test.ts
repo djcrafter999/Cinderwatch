@@ -147,11 +147,11 @@ scenario('Shades roam clear of the portal at the end of the trail', async (t) =>
   }
 }, 60_000);
 
-scenario('daylight clears both maps, wherever a creature has strayed', async (t) => {
+scenario('daylight clears every map under the sky, wherever a creature has strayed', async (t) => {
   const { world } = await onThePlot(t);
   const npc = world.server.modules.use('npc');
   const left = (): number =>
-    [OUTPOST, FRONTIER].flatMap((map) => {
+    [OUTPOST, FRONTIER, 'cinderwatch:outer_waste'].flatMap((map) => {
       const instance = world.instance(map);
       return instance === undefined ? [] : npc.list(instance);
     }).filter((id) => ['cinderwatch:shade', 'cinderwatch:ash_stalker'].includes(npc.npcOf(id) ?? '')).length;

@@ -2,7 +2,7 @@ import type { MapBuilder } from '@flagstone-engine/schema';
 
 /**
  * Builds the maps from nothing: Cinderwatch Outpost (`outpost`), the
- * frontier south of it (`frontier`) and, under
+ * frontier south of it (`frontier`), the outer waste past that (`outer_waste`) and, under
  * the waste east of it, the Ash-Warren (`ash_warren`), the Sunken Works
  * (`sunken_works`), the Ember Deep (`ember_deep`) and the Kiln Vault
  * (`kiln_vault`), joined by portals.
@@ -38,6 +38,7 @@ const WORKS_BONES = 25;
 const DEEP_BONES = 26;
 const DEEP_ASH = 27;
 const STAKE = 28;
+const WARNING_SIGN = 35;
 
 const layers = [{ id: 'ground', pass: 'ground' as const }];
 
@@ -149,6 +150,10 @@ function buildFrontier(b: MapBuilder): void {
   for (const [x, y] of [[3, 38], [4, 38], [5, 38], [3, 39], [3, 40], [7, 40], [55, 38], [56, 38], [57, 38], [57, 39], [53, 40]] as const) map.set(x, y, WORKS_WALL);
 
   map.place({ id: 'to_outpost', type: 'portal', x: 30, y: 0, props: { to: { map: 'cinderwatch:outpost', x: 33, y: 23 } } });
+  // The trail goes on south into the outer waste, where players fight players: signs on both sides, and a word in chat.
+  map.set(29, 41, WARNING_SIGN).set(31, 41, WARNING_SIGN);
+  map.place({ id: 'waste_warning', type: 'trigger', x: 30, y: 39, props: { onEnter: 'cinderwatch:waste_warning' } });
+  map.place({ id: 'to_waste', type: 'portal', x: 30, y: 41, props: { to: { map: 'cinderwatch:outer_waste', x: 28, y: 2 } } });
   // Materials grow wild south of the plots and between them; scrap is scarce up here.
   gathering(map, 'dead_tree', 90, [[14, 9], [45, 8], [15, 26], [45, 27], [8, 35], [20, 37], [40, 35], [53, 37]]);
   gathering(map, 'rubble', 90, [[27, 16], [34, 25], [13, 34], [26, 36], [47, 34]]);
@@ -293,6 +298,45 @@ function buildDeep(b: MapBuilder): void {
  * in, and the kiln hall. Its four pillars are cover from the Old Stoker's
  * Backdraft, so they must hide a player from the middle of the hall.
  */
+/**
+ * The outer waste, south of the frontier: the richest gathering anywhere,
+ * scrap above all, and the one place where players may fight players. The
+ * trail head where the portal comes out is safe; signs mark where that ends.
+ */
+function buildWaste(b: MapBuilder): void {
+  const map = b.newMap('outer_waste', { width: 56, height: 40, tilesets: ['cinderwatch:ash'], layers });
+  map.fill(DEEP_ASH);
+  for (const [x, y, w, h] of [[22, 0, 13, 6], [4, 8, 14, 9], [36, 9, 15, 8], [18, 20, 18, 9], [3, 29, 15, 9], [40, 28, 13, 10]] as const)
+    map.rect(x + 1, y, w - 2, h, ASH).rect(x, y + 1, w, h - 2, ASH);
+  map.scatter(CINDERS, { count: 40, seed: 61, onTile: ASH }).scatter(BURNT_TREE, { count: 10, seed: 62, onTile: DEEP_ASH });
+  map.rect(28, 0, 1, 22, ROAD).rect(10, 12, 34, 1, ROAD);
+  // Pools of slag where the ground broke open: they light the dark, and nobody crosses them.
+  for (const [x, y, w, h] of [[24, 23, 3, 2], [31, 25, 4, 2], [9, 33, 2, 3], [46, 32, 3, 2]] as const) map.rect(x, y, w, h, SLAG);
+  // Two works sunk in the ash, full of scrap.
+  map.room(5, 29, 9, 7, { floor: WORKS_FLOOR, wall: WORKS_WALL, doors: [{ x: 9, y: 29, tile: WORKS_FLOOR }] });
+  map.room(42, 29, 9, 7, { floor: WORKS_FLOOR, wall: WORKS_WALL, doors: [{ x: 46, y: 29, tile: WORKS_FLOOR }] });
+
+  // The trail head is safe; beyond the signs it is not.
+  map.place({ id: 'trail_head', type: 'pvp_zone', x: 25, y: 0, props: { mode: 'off', width: 7, height: 5 } });
+  for (const [x, y] of [[24, 4], [32, 4], [27, 5], [29, 5]] as const) map.set(x, y, WARNING_SIGN);
+  map.place({ id: 'to_frontier', type: 'portal', x: 28, y: 0, props: { to: { map: 'cinderwatch:frontier', x: 30, y: 38 } } });
+  glow(map, 'way_back', 28, 0);
+
+  // More of everything than anywhere else, and it comes back sooner.
+  gathering(map, 'dead_tree', 75, [[6, 9], [14, 14], [38, 10], [48, 14], [20, 21], [34, 27], [16, 37]]);
+  gathering(map, 'rubble', 75, [[8, 15], [44, 9], [22, 27], [33, 21], [40, 37], [26, 34]]);
+  gathering(map, 'scrap_heap', 100, [[7, 31], [11, 33], [8, 34], [44, 31], [48, 33], [45, 34], [19, 24], [36, 22]]);
+  // Whatever lives out here.
+  enemies(map, 'crawlers_west', 'soot_crawler', 10, 20, 3, 4, 60);
+  enemies(map, 'crawlers_east', 'soot_crawler', 45, 21, 3, 4, 60);
+  enemies(map, 'spitters', 'ember_spitter', 28, 31, 2, 3, 90);
+  // And at night or in a storm, the shadow creatures; stalkers far from the way back (flagstone-engine issue 4).
+  for (const [i, [x, y]] of ([[12, 7], [42, 6], [18, 18], [38, 18]] as const).entries())
+    map.place({ id: `shade_${i + 1}`, type: 'night_spawner', x, y, props: { npc: 'cinderwatch:shade', when: 'either', respawnMs: 45_000 } });
+  for (const [i, [x, y]] of ([[20, 36], [36, 36]] as const).entries())
+    map.place({ id: `stalker_${i + 1}`, type: 'night_spawner', x, y, props: { npc: 'cinderwatch:ash_stalker', when: 'both', respawnMs: 180_000 } });
+}
+
 function buildVault(b: MapBuilder): void {
   const map = b.newMap('kiln_vault', { width: 34, height: 25, tilesets: ['cinderwatch:ash'], layers });
   map.props({ instancePolicy: 'perParty', properties: { lighting: { ambient: '#3a2f2a' } } });
@@ -320,9 +364,10 @@ function buildVault(b: MapBuilder): void {
 export default (b: MapBuilder): string => {
   buildOutpost(b);
   buildFrontier(b);
+  buildWaste(b);
   buildWarren(b);
   buildWorks(b);
   buildDeep(b);
   buildVault(b);
-  return 'Built Cinderwatch Outpost, the frontier, the Ash-Warren, the Sunken Works, the Ember Deep and the Kiln Vault.';
+  return 'Built Cinderwatch Outpost, the frontier, the outer waste, the Ash-Warren, the Sunken Works, the Ember Deep and the Kiln Vault.';
 };

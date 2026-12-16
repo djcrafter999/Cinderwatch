@@ -342,6 +342,17 @@ draw((t) => { // 33 a glass lamp from the Sunken Works
   t.rect(6, 4, 4, 4, '#d4fff2');
   t.rect(5, 1, 6, 1, '#4b5654');
 });
+draw((t) => { // 34 a warning sign at the edge of the outer waste: past it, players fight players
+  deepAsh(t);
+  t.rect(7, 8, 2, 7, '#2b2120');
+  t.rect(7, 8, 1, 6, '#94806c');
+  t.rect(2, 1, 12, 8, '#1d1719');
+  t.rect(3, 2, 10, 6, '#c9b48a');
+  for (let i = 0; i < 5; i++) {
+    t.rect(4 + i * 2, 3 + i, 2, 1, '#b8401c');
+    t.rect(10 - i * 2, 3 + i, 2, 1, '#b8401c');
+  }
+});
 tiles.save('tilesets/ash.png');
 
 // What players build: the shed stands in the world, the rest are pictures for the build window.
