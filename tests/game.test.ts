@@ -78,12 +78,13 @@ scenario('the quartermaster buys salvage and sells supplies', async (t) => {
   const shops = world.server.modules.use('shops');
   const alice = await world.bot('alice');
   const id = idOf(alice);
-  inventory.give(id, 'cinderwatch:ember_shard', 2);
+  inventory.give(id, 'cinderwatch:ember_shard', 6);
   expect(await alice.moveTo(24, 16)).toEqual({ ok: true });
   expect(await talk(world, alice, 'Quartermaster Tobin')).toContain('Stores are thin');
   expect(await alice.intent('dialogue:choose', { choice: 0 })).toEqual({ ok: true }); // "Let me see."
-  expect(await alice.intent('shops:sell', { slot: 0, count: 2 })).toEqual({ ok: true });
-  expect(inventory.currency(id)).toBe(8);
+  // Tobin pays 30% of value, rounded down: 2 gold a shard. A potion is 12.
+  expect(await alice.intent('shops:sell', { slot: 0, count: 6 })).toEqual({ ok: true });
+  expect(inventory.currency(id)).toBe(12);
   expect(await alice.intent('shops:buy', { index: 0, count: 1 })).toEqual({ ok: true });
   expect(inventory.currency(id)).toBe(0);
   expect(inventory.count(id, 'cinderwatch:potion')).toBe(1);

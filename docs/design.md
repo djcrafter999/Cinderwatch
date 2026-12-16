@@ -229,8 +229,14 @@ in a duel. Below ground duels are possible (`B`) and nothing else.
 ## People
 
 - Warden Maren gives every quest.
-- Quartermaster Tobin runs the shop. He buys items tagged `salvage` at half
-  their value, and sells potions, short swords, a few scrap coats and the two primers.
+- Quartermaster Tobin runs the shop. He buys items tagged `salvage` at 30% of
+  their value (rounded down), and sells potions (12 gold; each restores 40
+  health), short swords, a few scrap coats and the two primers.
+
+Most gold comes from what players sell, so the low price is the main brake
+on the economy; the potions he sells are the main way gold leaves it.
+Common enemies drop little gold (an ash rat 1, a crawler 2 to 5, a husk 4
+to 8); bosses and Ash Stalkers drop more.
 
 ## Enemies
 
