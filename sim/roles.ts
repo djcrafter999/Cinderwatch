@@ -490,6 +490,11 @@ export async function veterans(party: Party, roster: Roster): Promise<void> {
       party.hold = false;
       continue;
     }
+    // Nobody goes down hurt or short of potions they could buy.
+    if (party.members.some((m) => m.health() < 0.8 || (m.count('potion') < 3 && m.gold() >= 30))) {
+      await restock(party, roster);
+      continue;
+    }
     if (party.members.some((m) => quests.state(m.id, ID('first_ember')) === 'active')) {
       leader.doing = 'going down for the First Ember';
       await go(party, 'ember_deep', { x: 36, y: 18 });
@@ -517,7 +522,7 @@ async function restock(party: Party, roster: Roster): Promise<void> {
     await m.shop({}, [{ item: 'potion', upTo: 8 }]);
     await offerBlueprints(m, roster);
   }
-  await party.leader.rest();
+  await Promise.all(party.members.map((m) => m.rest()));
   await party.gather(60_000);
 }
 
@@ -543,7 +548,7 @@ export async function raider(agent: Agent, roster: Roster, n: number): Promise<v
           o !== agent &&
           o.map === 'outer_waste' &&
           !o.dead &&
-          near(o.at, agent.at, 6) &&
+          near(o.at, agent.at, 12) &&
           pvp.allowed(agent.id, o.id) &&
           o.health() * (o.level() + 2) < agent.health() * (agent.level() + 2),
       );
