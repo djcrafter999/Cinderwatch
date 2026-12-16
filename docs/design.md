@@ -174,7 +174,14 @@ step is to propose a gathering module for the engine.
 Twelve plots of 8 by 6 tiles are staked out along the trails. A player stands
 in a free one and claims it in the build window (`U`); everyone may own one.
 Only the owner and the players they let in build there, and nobody builds
-anywhere else. What is built stays, over restarts too, and whoever takes a
+anywhere else.
+
+A guild may own one plot as well, on top of its members' own. Its leader or
+an officer stands in a free plot and presses "Claim for guild". Every member
+builds there, from the moment they join until they leave or are kicked; the
+leader and officers may also let outsiders in, take down anything built there,
+or give the plot up. When the guild ends, its plot is free again and what was
+built on it stays. What is built stays, over restarts too, and whoever takes a
 piece down gets all its materials back.
 
 | Build | Cost | What it is for |
