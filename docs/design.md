@@ -20,6 +20,8 @@ back salvage, and keep the town's beacon fed.
 4. With the beacon fed, she sends them deeper, for the First Ember.
 5. Parties of three to five go below the last hearth, for the Old Stoker.
 6. What they gather on the way builds up the frontier, plot by plot.
+7. The richest gathering is in the outer waste, where players can fight
+   each other.
 
 ## Maps
 
@@ -27,6 +29,7 @@ back salvage, and keep the town's beacon fed.
 |-----|------------|
 | `outpost` | Cinderwatch Outpost: the start, the beacon square, the warden's hall (north), the stores (south-east), an empty bunkhouse (south-west), and a strip of waste past the east gate |
 | `frontier` | The frontier, down the trail south from the waste strip: twelve plots to claim along the trails, wild ash south of them |
+| `outer_waste` | The outer waste, at the south end of the frontier trail: a safe trail head, then open ash, slag pools and two sunken works full of scrap. Players fight players here |
 | `ash_warren` | The Ash-Warren, through the tunnel mouth east of the gate. Going in: the crossways, ash-rat nests north and south, the ember gallery east, and the brood den north of that |
 
 | `sunken_works` | Floor 2, the Sunken Works: halls somebody built long before the outpost, behind the brood den. The pillar hall, then two ways round to the shaft hall: east through the furnace room or south over the cistern walk. The bunks to the west are a dead end |
@@ -65,8 +68,9 @@ At night, or in a storm by day, four Shades come out on the waste strip. In
 a storm at night two Ash Stalkers join them: the moment the whole company is
 needed at the gate. Everyone gets a chat line when the dark comes, when the
 stalkers come and when it is over. All of them vanish when the light is back.
-Five more Shades come out on the frontier, which lies under the same sky:
-the outpost's weather and night are its own too. An Ash
+Five more Shades come out on the frontier and four in the outer waste, with
+two Ash Stalkers there in a storm at night. Both lie under the same sky: the
+outpost's weather and night are theirs too. An Ash
 Stalker roams so far that it can stray through the portal at the end of the
 trail (flagstone-engine issue 4).
 
@@ -155,6 +159,10 @@ still bites.
 | Rubble | The Ash-Warren, 6, and the frontier, 5 | 2 or 3 stone | 90 s |
 | Scrap Heap | The Sunken Works, 6, two of them in the bunks, and the frontier, 2 | 1 or 2 scrap | 150 s |
 
+The outer waste has more of all three, and they come back sooner: 7 Dead
+Trees and 6 Rubble (75 s), and 8 Scrap Heaps (100 s), most of them in its
+two sunken works.
+
 Everyone shares the same spots. Materials count as salvage, so half of them
 stay behind when their carrier dies. Tobin takes them, but pays only 1 gold for
 timber or stone and 3 for scrap: they are for building, not for selling.
@@ -191,6 +199,26 @@ like the materials, when the piece is taken down. Dying never costs one.
 
 Plots are saved by their place on the map, so a plot never moves once players
 have built on it. New ones go next to them.
+
+## The outer waste
+
+The frontier trail goes on south, past two warning signs, into the outer
+waste. Walking up to the signs gives a chat line: past them, other players
+can attack you. This is the only map where they can, and it is where
+gathering pays best (see Gathering), so a good haul carries a risk.
+
+- The trail head, 7 by 5 tiles round the way back, is safe. Signs mark
+  where it ends.
+- Everywhere else on the map, any player may attack any other, except their
+  own party and guild. The HUD (top right) says which kind of ground you
+  stand on.
+- A player killed by another drops half their salvage, as for any death
+  (see Dying), and keeps their gold.
+- Soot Crawlers roam the open ash and Ember Spitters the slag pools; Shades
+  and Ash Stalkers come in the dark, as on the frontier.
+
+In the outpost and on the frontier players can never hurt each other, not even
+in a duel. Below ground duels are possible (`B`) and nothing else.
 
 ## People
 
@@ -292,7 +320,8 @@ The Broodmother drops one heart per kill, so a group takes turns finishing the q
 ## Modules
 
 The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`,
-`weather`, and the game's own `nightwatch` (`modules/nightwatch`): night,
+`weather`, the kit's `pvp` set per map (off in the outpost and on the
+frontier, on in the outer waste, duels elsewhere), and the game's own `nightwatch` (`modules/nightwatch`): night,
 storms, lanterns, the beacon and the shadow creatures; `salvage`
 (`modules/salvage`): what dying costs; and `bossfight` (`modules/bossfight`):
 boss moves that mark their tiles first. Every player starts with

@@ -12,6 +12,8 @@
   {"id":"plot_11","type":"building_plot","x":36,"y":24,"props":{"width":8,"height":6,"name":"South Trail"}},
   {"id":"plot_12","type":"building_plot","x":48,"y":24,"props":{"width":8,"height":6,"name":"Southeast"}},
   {"id":"to_outpost","type":"portal","x":30,"y":0,"props":{"to":{"map":"cinderwatch:outpost","x":33,"y":23}}},
+  {"id":"waste_warning","type":"trigger","x":30,"y":39,"props":{"onEnter":"cinderwatch:waste_warning"}},
+  {"id":"to_waste","type":"portal","x":30,"y":41,"props":{"to":{"map":"cinderwatch:outer_waste","x":28,"y":2}}},
   {"id":"dead_tree_1","type":"npc_spawner","x":14,"y":9,"props":{"npc":"cinderwatch:dead_tree","count":1,"radius":0,"respawnMs":90000}},
   {"id":"dead_tree_2","type":"npc_spawner","x":45,"y":8,"props":{"npc":"cinderwatch:dead_tree","count":1,"radius":0,"respawnMs":90000}},
   {"id":"dead_tree_3","type":"npc_spawner","x":15,"y":26,"props":{"npc":"cinderwatch:dead_tree","count":1,"radius":0,"respawnMs":90000}},
