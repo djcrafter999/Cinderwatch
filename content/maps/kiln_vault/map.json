@@ -12,7 +12,7 @@
   "instancePolicy": "perParty",
   "properties": {
     "lighting": {
-      "ambient": "#1c1512"
+      "ambient": "#3a2f2a"
     }
   }
 }

@@ -243,7 +243,7 @@ function buildDeep(b: MapBuilder): void {
  */
 function buildVault(b: MapBuilder): void {
   const map = b.newMap('kiln_vault', { width: 34, height: 25, tilesets: ['cinderwatch:ash'], layers });
-  map.props({ instancePolicy: 'perParty', properties: { lighting: { ambient: '#1c1512' } } });
+  map.props({ instancePolicy: 'perParty', properties: { lighting: { ambient: '#3a2f2a' } } });
   map.fill(ROCK).scatter(EMBER_VEIN, { count: 10, seed: 41, onTile: ROCK });
   map.room(2, 8, 9, 9, { floor: WORKS_FLOOR, wall: WORKS_WALL }); // the anteroom
   map.room(13, 4, 19, 17, { floor: WORKS_FLOOR, wall: WORKS_WALL }); // the kiln hall
@@ -255,6 +255,8 @@ function buildVault(b: MapBuilder): void {
   map.scatter(WORKS_BONES, { count: 12, seed: 43, onTile: WORKS_FLOOR });
   for (const [x, y] of [[6, 8], [6, 16], [10, 11], [10, 13], [13, 11], [13, 13], [31, 9], [31, 15]] as const)
     map.set(x, y, WORKS_LAMP);
+  // A lamp in each pillar, towards the middle: cover has to be easy to find.
+  for (const [x, y] of [[18, 9], [26, 9], [18, 15], [26, 15]] as const) map.set(x, y, WORKS_LAMP);
 
   map.set(2, 12, TUNNEL_MOUTH);
   glow(map, 'way_up', 2, 12);
