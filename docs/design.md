@@ -274,7 +274,7 @@ and a scrap coat: level 3 for floor 2, level 4 for floor 3.
 | Ember Spitter, one player | A gamble | 40% |
 | Ember Spitter, two players | Safe | 100% |
 | Slag Hulk, two players | Hopeless | 0% |
-| Slag Hulk, three players | About 60% | 43% |
+| Slag Hulk, three players | About 60% | 53% |
 | Slag Hulk, four players | Safe | 100% |
 
 The Old Stoker is measured at level 5 with the Emberbrand and a scrap coat.
@@ -283,8 +283,8 @@ The bots need 0.6 seconds to notice marked tiles, then walk off them.
 | Fight | Target | Now |
 |-------|--------|-----|
 | Old Stoker, one or two players | Hopeless | 0% |
-| Old Stoker, three players | About half | 45% |
-| Old Stoker, four players | About 90% | 90% |
+| Old Stoker, three players | About half | 48% |
+| Old Stoker, four players | About 90% | 100% |
 | Old Stoker, five players | Safe | 100% |
 | Old Stoker, four players who ignore the marked tiles | Hopeless | 0% |
 
@@ -295,12 +295,19 @@ With one player who knows Venom Strike, at the same level and gear:
 | Works Husk, one player | 42% | 98% |
 | Broodmother, two players | 72% | 95% |
 | Slag Hulk, two players | 0% | 0% |
-| Slag Hulk, three players | 43% | 65% |
+| Slag Hulk, three players | 53% | 95% |
 | Old Stoker, two players | 0% | 0% |
-| Old Stoker, three players | 45% | 57% |
+| Old Stoker, three players | 48% | 57% |
 
 When all three know it and use it whenever they can, they beat the Old Stoker
-only 33% of the time.
+only 30% of the time.
+
+Engine 1.1.3 changed how enemies walk: they plan their own paths, around
+portals, and the Stoker now truly stands still while a move is marked. That
+made the Stoker easier (96% for three) and the Hulk harder (16% for three),
+so the Stoker's health went from 850 to 1100 and the Hulk's bonus health from
+264 to 215. Venom now helps three players against the Hulk far more than
+before, but two players still never win.
 
 Ash rats may also drop a potion or a short sword.
 
