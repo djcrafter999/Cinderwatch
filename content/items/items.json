@@ -225,5 +225,25 @@
       }
     ],
     "value": 140
+  },
+  {
+    "id": "frost_primer",
+    "name": "Frost Primer",
+    "description": "Teaches Frost Nova. The pages are cold, and the ink never quite dried.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "frost_book",
+    "onUse": "cinderwatch:read_primer",
+    "consume": false,
+    "value": 60
+  },
+  {
+    "id": "venom_primer",
+    "name": "Venom Primer",
+    "description": "Teaches Venom Strike. Somebody has crossed out the chapter on antidotes.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "venom_book",
+    "onUse": "cinderwatch:read_primer",
+    "consume": false,
+    "value": 60
   }
 ]

@@ -122,6 +122,30 @@
         18
       ],
       "ms": 1000
+    },
+    "nova": {
+      "frames": [
+        19
+      ],
+      "ms": 1000
+    },
+    "venom": {
+      "frames": [
+        20
+      ],
+      "ms": 1000
+    },
+    "frost_book": {
+      "frames": [
+        21
+      ],
+      "ms": 1000
+    },
+    "venom_book": {
+      "frames": [
+        22
+      ],
+      "ms": 1000
     }
   }
 }

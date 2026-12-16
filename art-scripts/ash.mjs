@@ -393,7 +393,7 @@ beast(
 
 // --- Items (16x16 each, one row) -----------------------------------------
 
-const K = { k: '#1d1719', y: '#f2c14e', Y: '#fff0a8', o: '#b8862b', p: '#c98a86', P: '#8f5c5a', r: '#d9531e', R: '#8c2f1c', f: '#ffb040', w: '#fff3c0', g: '#c9ccd4', G: '#8a8e99', b: '#7a4e2b', c: '#c9452f', C: '#e8776a', l: '#9a6b42', L: '#6b4729', v: '#1c172c', u: '#4a4268', U: '#9fd8ff' };
+const K = { k: '#1d1719', y: '#f2c14e', Y: '#fff0a8', o: '#b8862b', p: '#c98a86', P: '#8f5c5a', r: '#d9531e', R: '#8c2f1c', f: '#ffb040', w: '#fff3c0', g: '#c9ccd4', G: '#8a8e99', b: '#7a4e2b', c: '#c9452f', C: '#e8776a', l: '#9a6b42', L: '#6b4729', v: '#1c172c', u: '#4a4268', U: '#9fd8ff', n: '#3f7fb0', t: '#5fae3c', T: '#2f6a2a', q: '#c6f07a' };
 const icons = {
   coin: ['', '', '', '.....kkkkkk', '....kyyyyyyk', '...kyYYyyyyok', '...kyYyooyyok', '...kyyyoyyyok', '...kyyyoyyyok', '...kyyyooyyok', '...kyyyyyyook', '....kyyyyook', '.....kkkkkk'],
   tail: ['', '', '...........kk', '..........kppk', '..........kpPk', '.........kppk', '........kppk', '.......kppk', '......kppk', '.....kppk', '....kppk', '...kppPk', '...kPPk', '....kk'],
@@ -414,6 +414,10 @@ const icons = {
   apron: ['', '.....kk..kk', '....kLk..kLk', '....kLkkkkLk', '....kllllllk', '....klLllLlk', '..kkkllllllkkk', '..kLLLLooLLLLk', '..kkllllllllkk', '...klLlllLllk', '...klllrllllk', '...kllrfrlLlk', '...klLrfrlllk', '...kllllllllk', '....kkkkkkkk'],
   rake: ['', '.........kkkk', '........kgGkGk', '.......kgGkrk', '........kgGkGk', '.......kbkgGkrk', '......kbk.kgGk', '.....kbk...kk', '....kbk', '...kbk', '..kbk', '.kbk', 'kbk', 'kk'],
   lens: ['', '.....kkkkk', '....koyyyok', '...koUUwUUok', '..koUwwUUUUok', '..kyUwUUUUUyk', '..kyUUUUUUUyk', '..kyUUUUUgUyk', '..koUUUUgUUok', '...koUUUUUok', '....koyyyok', '.....kkkkk', '......kbk', '......kbk', '......kbk', '......kkk'],
+  nova: ['.......U', '...U...U...U', '....U..w..U', '.....U.w.U', '......UwU', '...U..UwU..U', '....UUwwwUU', 'UUwwwwwwwwwwwUU', '....UUwwwUU', '...U..UwU..U', '......UwU', '.....U.w.U', '....U..w..U', '...U...U...U', '.......U'],
+  venom: ['', '.......k', '......ktk', '......ktk', '.....kttqk', '.....ktqtk', '....ktttqtk', '....kttttqk', '...kttttttqk', '...kTttttttk', '...kTttttttk', '...kTTttttTk', '....kTTTTTk', '.....kkkkk'],
+  frost_book: ['', '', '...kkkkkkkkk', '..kunnnnnnnnk', '..kunnnnnnnnk', '..kunnUwwUnnk', '..kunnwUUwnnk', '..kunnwUUwnnk', '..kunnUwwUnnk', '..kunnnnnnnnk', '..kunnnnnnnnk', '..kkwwwwwwwk', '..kugggggggk', '...kkkkkkkkk'],
+  venom_book: ['', '', '...kkkkkkkkk', '..kvTTTTTTTTk', '..kvTTTTTTTTk', '..kvTTTttTTTk', '..kvTTtqqtTTk', '..kvTTtqqtTTk', '..kvTTTttTTTk', '..kvTTTTTTTTk', '..kvTTTTTTTTk', '..kkwwwwwwwk', '..kvgggggggk', '...kkkkkkkkk'],
 };
 const items = new Canvas(Object.keys(icons).length * 16, 16);
 Object.values(icons).forEach((rows, i) => {

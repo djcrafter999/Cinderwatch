@@ -6,6 +6,7 @@ import type {} from '@flagstone-engine/parties/shared';
 import type {} from '@flagstone-engine/stats/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import type {} from '@flagstone-engine/weather/shared';
+import type {} from '@flagstone-engine/skills/shared';
 import type { scenario } from '@flagstone-engine/testkit';
 import type {} from '#bossfight';
 
@@ -53,20 +54,28 @@ function wayOut(world: World, bot: Bot, marked: readonly { x: number; y: number 
  * Every bot chases and attacks one NPC until it or all of them are dead.
  * A bot that died stays out, so nobody wins by running back from the
  * outpost. With `dodge`, they walk off the tiles a boss marks, and stay off
- * until the move has landed. True if the NPC died.
+ * until the move has landed. Each uses the first of `skills` that is ready
+ * (content names, such as `firebolt`). True if the NPC died.
  */
 export async function fight(
   world: World,
   bots: readonly Bot[],
   target: number,
-  firebolt = true,
+  skills: readonly string[] = ['firebolt'],
   dodge = false,
 ): Promise<boolean> {
   const boss = world.server.modules.use('bossfight');
   const npc = world.server.modules.use('npc');
   const combat = world.server.modules.use('combat');
+  const known = world.server.modules.use('skills');
   const map = bots[0]?.mapId();
   const out = new Set<Bot>();
+  const cast = async (bot: Bot): Promise<void> => {
+    for (const name of skills) {
+      const skill = `cinderwatch:${name}`;
+      if (known.knows(idOf(bot), skill) && (await bot.intent('skills:use', { skill, entity: target })).ok) return;
+    }
+  };
   for (let i = 0; i < 480 && npc.state(target as EntityId) !== 'dead'; i++) {
     for (const bot of bots) if (combat.isDead(idOf(bot)) || bot.mapId() !== map) out.add(bot);
     const alive = bots.filter((bot) => !out.has(bot));
@@ -80,11 +89,11 @@ export async function fight(
         const self = bot.self();
         const out = wayOut(world, bot, warning.tiles);
         if (out !== undefined && (out.x !== self.x || out.y !== self.y)) await bot.intent('core:moveTo', { ...out, floor: 0 });
-        else if (near(self, seen) && firebolt) await bot.intent('skills:use', { skill: 'cinderwatch:firebolt', entity: target });
+        else if (near(self, seen)) await cast(bot);
         continue;
       }
       if (!near(bot.self(), seen)) await bot.intent('core:moveTo', { x: seen.x, y: seen.y, floor: 0 });
-      if (firebolt) await bot.intent('skills:use', { skill: 'cinderwatch:firebolt', entity: target });
+      await cast(bot);
     }
     await world.advance({ ms: 250 });
   }
@@ -115,6 +124,9 @@ export interface FightPlan {
   readonly level?: number;
   /** Item names (`short_sword`) every player wears. */
   readonly gear?: readonly string[];
+  /** Skills the first player, or with `skilled` the first few, uses before Firebolt. */
+  readonly skills?: readonly string[];
+  readonly skilled?: number;
   /** The players are one party, so a private map is the same copy for all of them. */
   readonly party?: boolean;
   /** They walk off the tiles a boss marks. */
@@ -136,6 +148,7 @@ export async function playFight(
   await world.advance({ ms: 1100 + ((seed * 137) % 1500) });
   const inventory = world.server.modules.use('inventory');
   const bots: Bot[] = [];
+  const skilled = plan.skilled ?? 1;
   for (let i = 0; i < players; i++) {
     const bot = await world.bot(`delver${i}`);
     // A new character's bag is empty, so each piece lands in slot 0 and is worn from there.
@@ -147,6 +160,7 @@ export async function playFight(
       const worn = await bot.intent('inventory:move', { from: { bag: 0 }, to: { equip: slot } });
       if (!worn.ok) throw new Error(`could not wear ${item}`);
     }
+    for (const name of i < skilled ? (plan.skills ?? []) : []) world.server.modules.use('skills').learn(idOf(bot), `cinderwatch:${name}`);
     const stats = world.server.modules.use('stats');
     while (stats.level(idOf(bot)) < (plan.level ?? 1)) stats.addXp(idOf(bot), stats.xpToNext(stats.level(idOf(bot))));
     stats.restore(idOf(bot));
@@ -172,7 +186,7 @@ export async function playFight(
   }
   const enemy = bots[0]?.find(plan.enemy);
   if (enemy === undefined) throw new Error(`${plan.enemy} is not in sight`);
-  return { won: await fight(world, bots, enemy.id, true, plan.dodge), world, bots };
+  return { won: await fight(world, bots, enemy.id, [...(plan.skills ?? []), 'firebolt'], plan.dodge), world, bots };
 }
 
 /** The share of `runs` fights (seeds 1, 2, ...) the players win, 0..1. */

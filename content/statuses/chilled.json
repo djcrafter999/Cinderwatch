@@ -1,0 +1,13 @@
+{
+  "name": "Chilled",
+  "icon": {
+    "sprite": "cinderwatch:salvage",
+    "animation": "nova"
+  },
+  "durationMs": 3000,
+  "stacking": "ignore",
+  "prevents": [
+    "move"
+  ],
+  "persist": false
+}
