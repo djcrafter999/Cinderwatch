@@ -7,100 +7,27 @@
  * Everything is drawn on a half-size grid and doubled, so one drawn pixel is
  * 2x2 on screen. The output is the PNG files in content/; the .tileset.json
  * and .sprite.json files next to them are edited by hand.
+ *
+ * The canvas, PNG writer and noise are pixelkit (lib/pixelkit.mjs), copied
+ * from the pixel-art skill of the flagstone-studio plugin.
  */
-import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { crc32, deflateSync } from 'node:zlib';
+import { Canvas as PixelCanvas, noise, tileSheet } from './lib/pixelkit.mjs';
 
 const content = fileURLToPath(new URL('../content/', import.meta.url));
 
-// --- A small canvas and PNG writer ---------------------------------------
-
-const rgba = (hex) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)).concat(255);
-
-class Canvas {
-  constructor(width, height) {
-    this.width = width;
-    this.height = height;
-    this.data = new Uint8Array(width * height * 4);
-  }
-  set(x, y, hex) {
-    if (x < 0 || y < 0 || x >= this.width || y >= this.height) return;
-    this.data.set(rgba(hex), (y * this.width + x) * 4);
-  }
-  rect(x, y, w, h, hex) {
-    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.set(i, j, hex);
-  }
-  ellipse(cx, cy, rx, ry, hex) {
-    for (let y = Math.floor(cy - ry); y <= cy + ry; y++)
-      for (let x = Math.floor(cx - rx); x <= cx + rx; x++)
-        if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) this.set(x, y, hex);
-  }
-  /** Rows of characters; each names a colour of `palette`, '.' is empty. */
-  art(x, y, rows, palette) {
-    rows.forEach((row, j) => {
-      [...row].forEach((c, i) => {
-        if (c !== '.') this.set(x + i, y + j, palette[c]);
-      });
-    });
-  }
+/** pixelkit's canvas, saving into content/ (scale 2 unless told otherwise). */
+class Canvas extends PixelCanvas {
   save(file, scale = 2) {
-    const w = this.width * scale;
-    const h = this.height * scale;
-    const raw = Buffer.alloc((w * 4 + 1) * h);
-    for (let y = 0; y < h; y++)
-      for (let x = 0; x < w; x++) {
-        const from = (Math.floor(y / scale) * this.width + Math.floor(x / scale)) * 4;
-        raw.set(this.data.subarray(from, from + 4), y * (w * 4 + 1) + 1 + x * 4);
-      }
-    const chunk = (type, data) => {
-      const body = Buffer.concat([Buffer.from(type), data]);
-      const out = Buffer.alloc(body.length + 8);
-      out.writeUInt32BE(data.length, 0);
-      body.copy(out, 4);
-      out.writeUInt32BE(crc32(body), body.length + 4);
-      return out;
-    };
-    const header = Buffer.alloc(13);
-    header.writeUInt32BE(w, 0);
-    header.writeUInt32BE(h, 4);
-    header.set([8, 6, 0, 0, 0], 8);
-    const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-    const png = [signature, chunk('IHDR', header), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))];
-    writeFileSync(content + file, Buffer.concat(png));
-    console.log(`${file}: ${w}x${h}`);
+    super.save(content + file, scale);
   }
 }
 
-/** Repeatable noise: the same pixel gets the same value in every run. */
-const noise = (x, y, seed) => {
-  let n = Math.imul(x + 1, 374761393) ^ Math.imul(y + 1, 668265263) ^ Math.imul(seed + 1, 1274126177);
-  n = Math.imul(n ^ (n >>> 13), 1103515245);
-  return ((n ^ (n >>> 16)) >>> 0) / 2 ** 32;
-};
-
 // --- Tiles (16x16 each, 8 per row) ---------------------------------------
 
-const tiles = new Canvas(128, 80);
-let tile = 0;
-const draw = (paint) => {
-  const ox = (tile % 8) * 16;
-  const oy = Math.floor(tile / 8) * 16;
-  paint({
-    speckle(base, light, dark, seed) {
-      for (let y = 0; y < 16; y++)
-        for (let x = 0; x < 16; x++) {
-          const n = noise(x, y, seed);
-          tiles.set(ox + x, oy + y, n < 0.07 ? dark : n > 0.93 ? light : base);
-        }
-    },
-    set: (x, y, c) => tiles.set(ox + x, oy + y, c),
-    rect: (x, y, w, h, c) => tiles.rect(ox + x, oy + y, w, h, c),
-    ellipse: (x, y, rx, ry, c) => tiles.ellipse(ox + x, oy + y, rx, ry, c),
-    art: (rows, palette) => tiles.art(ox, oy, rows, palette),
-  });
-  tile++;
-};
+const sheet = tileSheet({ size: 16, columns: 8, rows: 5 });
+const tiles = sheet.canvas;
+const draw = sheet.tile;
 
 const ash = (t, seed) => t.speckle('#6f6a68', '#7d7875', '#615c5b', seed);
 const cave = (t, seed) => t.speckle('#4a3f3d', '#564a47', '#3e3433', seed);
@@ -353,7 +280,7 @@ draw((t) => { // 34 a warning sign at the edge of the outer waste: past it, play
     t.rect(10 - i * 2, 3 + i, 2, 1, '#b8401c');
   }
 });
-tiles.save('tilesets/ash.png');
+tiles.save(`${content}tilesets/ash.png`, 2);
 
 // What players build: the shed stands in the world, the rest are pictures for the build window.
 const builds = new Canvas(96, 16);
