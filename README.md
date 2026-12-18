@@ -9,7 +9,9 @@ beacon burning. `docs/design.md` says what is in the game now.
 - `content/`: tilesets, sprites, items, loot tables, NPCs, dialogues,
   quests, the shop and the maps (`outpost`, `ash_warren`).
 - `map-scripts/world.ts`: the script that builds the maps.
-- `art-scripts/ash.mjs`: the script that draws the art.
+- `art-scripts/ash.mjs`: the script that draws the art, with
+  `art-scripts/lib/pixelkit.mjs` (the canvas and PNG writer from the
+  flagstone-studio pixel-art skill).
 - `scripts/`: the potion.
 - `tests/`: scenario tests that play the game headless.
 
