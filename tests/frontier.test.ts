@@ -132,7 +132,8 @@ scenario('a storm over the outpost is over the frontier too', async (t) => {
   expect(weather.current(FRONTIER)).toBeNull();
 });
 
-// Fixed in engine 1.1.3: wandering creatures never step on a portal (flagstone-engine issue 4).
+// Fixed in engine 1.1.3 (flagstone-engine issue 4) and 1.2.1 (issue 7): creatures never step on a
+// portal, not even when they re-plan around a walker in the outpost's wide east gate.
 scenario('in a storm at night every creature stays on its own map, stalkers too', async (t) => {
   const { world } = await onThePlot(t);
   const nightwatch = world.server.modules.use('nightwatch');
