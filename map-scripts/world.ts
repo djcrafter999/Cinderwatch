@@ -73,9 +73,10 @@ function buildOutpost(b: MapBuilder): void {
   });
   map.fill(ASH).scatter(CINDERS, { count: 18, seed: 7, onTile: ASH });
 
-  // The outer wall, and the gate where the road leaves for the waste.
+  // The outer wall, and the gate where the road leaves for the waste: three
+  // tiles wide, so a crowd gets through and nobody blocks it by standing in it.
   map.rect(0, 0, 30, 26, WALL, { outline: true });
-  map.rect(1, 13, 35, 1, ROAD).set(29, 13, DOOR);
+  map.rect(1, 13, 35, 1, ROAD).rect(27, 12, 4, 3, ROAD).rect(29, 12, 1, 3, DOOR);
 
   // The beacon stands in the middle of the square; the road goes round it.
   // It is an NPC, so players can talk to it to feed it; nightwatch lights it.
@@ -93,7 +94,7 @@ function buildOutpost(b: MapBuilder): void {
     map.set(x, y, BURNT_TREE);
 
   // Lanterns by the gate and the doors, and along the outer wall.
-  for (const [x, y] of [[29, 12], [29, 14], [14, 6], [16, 6], [23, 17], [25, 17], [5, 17], [7, 17], [0, 6], [0, 20], [9, 0], [21, 0], [10, 25], [20, 25], [29, 5], [29, 21]] as const)
+  for (const [x, y] of [[29, 11], [29, 15], [14, 6], [16, 6], [23, 17], [25, 17], [5, 17], [7, 17], [0, 6], [0, 20], [9, 0], [21, 0], [10, 25], [20, 25], [29, 5], [29, 21]] as const)
     map.set(x, y, LANTERN);
   map.place({ id: 'beacon', type: 'npc_spawner', x: 15, y: 13, props: { npc: 'cinderwatch:beacon' } });
 

@@ -27,7 +27,7 @@ back salvage, and keep the town's beacon fed.
 
 | Map | What it is |
 |-----|------------|
-| `outpost` | Cinderwatch Outpost: the start, the beacon square, the warden's hall (north), the stores (south-east), an empty bunkhouse (south-west), and a strip of waste past the east gate |
+| `outpost` | Cinderwatch Outpost: the start, the beacon square, a gate three tiles wide in the east wall, the warden's hall (north), the stores (south-east), an empty bunkhouse (south-west), and a strip of waste past the east gate |
 | `frontier` | The frontier, down the trail south from the waste strip: twelve plots to claim along the trails, wild ash south of them |
 | `outer_waste` | The outer waste, at the south end of the frontier trail: a safe trail head, then open ash, slag pools and two sunken works full of scrap. Players fight players here |
 | `ash_warren` | The Ash-Warren, through the tunnel mouth east of the gate. Going in: the crossways, ash-rat nests north and south, the ember gallery east, and the brood den north of that |

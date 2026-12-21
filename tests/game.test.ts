@@ -92,6 +92,17 @@ scenario('the quartermaster buys salvage and sells supplies', async (t) => {
   expect(shops.offer('cinderwatch:quartermaster', 'cinderwatch:short_sword')).toBeUndefined();
 });
 
+scenario('a player standing in the east gate does not block the way out', async (t) => {
+  const world = await t.startGame(game);
+  const alice = await world.bot('alice');
+  const bob = await world.bot('bob');
+  // The gate is three tiles wide (29,12 to 29,14); Bob stands in the middle.
+  expect(await bob.moveTo(29, 13)).toEqual({ ok: true });
+  expect(await alice.moveTo(33, 13)).toEqual({ ok: true });
+  expect([bob.self().x, bob.self().y]).toEqual([29, 13]);
+  expect([alice.self().x, alice.self().y]).toEqual([33, 13]);
+}, 30_000);
+
 scenario(
   'a new player walks into the Ash-Warren, kills an ash rat and loots its tail',
   async (t) => {
