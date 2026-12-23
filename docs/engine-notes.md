@@ -27,7 +27,7 @@ check each entry against the new version. Last checked on engine 1.2.1 (what
   | 1.2.2 | 8 + 78 = 86 | 269 + 215 = 484 |
 
 - **Remove it when** the count without it is about as low as with it.
-- **Issue here:** none yet.
+- **Issue here:** #62.
 
 ### Capture scripts can't press a button in a panel
 

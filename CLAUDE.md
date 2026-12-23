@@ -23,8 +23,8 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
 - When a rule, map or system changes, update `docs/design.md` in the same
   commit. Ideas and bugs for later become issues, not notes.
 - Commits are small, one change each, with an imperative subject
-  (`maps: add the mill`). Work on a branch and open a pull request;
-  CI (`.github/workflows/ci.yml`) runs validate, test and build.
+  (`maps: add the mill`). CI (`.github/workflows/ci.yml`) runs validate,
+  test and build on every pull request.
 - Commit `package-lock.json`: CI installs from it with `npm ci`.
 - Every pull request description shows screenshots taken after the PR's
   work is done (`npx flagstone screenshot --out shot.png`, with `--at`,
@@ -35,10 +35,8 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
 
 ## Team rules
 
-- Merging and approvals follow the project instructions.
 - Every pull request that changes what players see or hear shows it in the description: screenshots taken after the work is done, or a capture where motion matters.
-- End each milestone with a visual HTML report: what was built, screenshots and captures, test results, and what is next. Don't wait for it to be viewed.
-- Keep every @flagstone-engine package at the same exact version, with no ^ range.
+- The report that ends each milestone is an HTML page: what was built, screenshots and captures, test results, and what is next.
 - Write each known engine problem and any stand-in for it in docs/engine-notes.md, and open an issue here labelled "engine" to remove the stand-in later.
 
 ## Rules
@@ -55,18 +53,19 @@ A Flagstone game (top-down, tile-based, multiplayer, in the browser).
 
 ## The engine
 
-- Do not edit `node_modules/` or the engine, and do not work around an
-  engine bug in the game. Stop and report it instead.
-- Report engine problems as an issue on
-  [djcrafter999/flagstone-engine](https://github.com/djcrafter999/flagstone-engine/issues).
-  Search the open issues first. Include the engine version (from
-  `package-lock.json`), the command and its full output with the problem
-  code, and a failing scenario test that shows the problem as the
-  smallest repro. Never push to that repository.
+- Do not edit `node_modules/`.
+- Send an engine bug or a missing feature to the flagstone-engine project as
+  a message, not as an issue on its repository. Search the
+  [open issues](https://github.com/djcrafter999/flagstone-engine/issues)
+  first. Include the engine version (from `package-lock.json`), the command
+  and its full output with the problem code, and a failing scenario test that
+  shows the problem as the smallest repro.
 - A module only this game needs lives here (`npx flagstone module new
-  <id>`). One that any game could use is proposed as an engine issue.
-- To upgrade the engine: read the
+  <id>`). One that any game could use is proposed to flagstone-engine as a
+  missing feature, in the same way.
+- Upgrade the engine only in a round the director starts, to that round's
+  exact version: read the
   [CHANGELOG](https://github.com/djcrafter999/flagstone-engine/blob/main/CHANGELOG.md),
-  run `npm install @flagstone-engine/cli@latest` and the same for each
-  `@flagstone-engine/*` package in `package.json` (all at one version),
-  then validate and test.
+  run `npm install --save-exact @flagstone-engine/cli@<version>` and the same
+  for each `@flagstone-engine/*` package in `package.json`, then validate and
+  test.
