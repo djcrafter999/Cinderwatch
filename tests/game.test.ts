@@ -275,3 +275,17 @@ scenario('a full bag does not lose the First Ember: it waits on the ground for i
   expect(inventory.count(id, 'cinderwatch:first_ember')).toBe(0);
   expect(alice.entities().some((e) => e.name === 'The First Ember')).toBe(true);
 });
+
+scenario('a player who stands in one tunnel to the brood den does not shut everyone else out', async (t) => {
+  const world = await t.startGame(game, { seed: 1 });
+  const [alice, bob] = await world.bots('alice', 'bob');
+  if (alice === undefined || bob === undefined) throw new Error('no bots');
+  const warren = 'cinderwatch:ash_warren';
+  await world.command(`teleport alice 34 10 0 ${warren}`);
+  await world.command(`teleport bob 34 13 0 ${warren}`);
+  await bob.waitFor(() => bob.mapId() === warren, { what: 'the Warren' });
+  await world.advance({ ms: 300 });
+  await bob.intent('core:moveTo', { x: 36, y: 8, floor: 0 });
+  await bob.waitFor(() => bob.self().y === 8, { what: 'the den', timeoutTicks: 200 });
+  expect(alice.self()).toMatchObject({ x: 34, y: 10 });
+});

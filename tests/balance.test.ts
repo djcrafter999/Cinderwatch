@@ -91,6 +91,10 @@ scenario(
     const venom = { ...hulk, skills: ['venom_strike'] };
     between(await winRate(t, venom, 2, RUNS), 0, 0.05);
     between(await winRate(t, venom, 3, RUNS), 0.6, 1);
+    // A supper helps three players a lot too, and two still cannot do it.
+    const fed = { ...hulk, fed: true };
+    between(await winRate(t, fed, 2, RUNS), 0, 0.1);
+    between(await winRate(t, fed, 3, RUNS), 0.75, 1);
   },
   240_000,
 );

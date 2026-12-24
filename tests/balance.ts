@@ -127,6 +127,8 @@ export interface FightPlan {
   /** Skills the first player, or with `skilled` the first few, uses before Firebolt. */
   readonly skills?: readonly string[];
   readonly skilled?: number;
+  /** Everyone has eaten a delver's supper. */
+  readonly fed?: boolean;
   /** The players are one party, so a private map is the same copy for all of them. */
   readonly party?: boolean;
   /** They walk off the tiles a boss marks. */
@@ -163,6 +165,7 @@ export async function playFight(
     for (const name of i < skilled ? (plan.skills ?? []) : []) world.server.modules.use('skills').learn(idOf(bot), `cinderwatch:${name}`);
     const stats = world.server.modules.use('stats');
     while (stats.level(idOf(bot)) < (plan.level ?? 1)) stats.addXp(idOf(bot), stats.xpToNext(stats.level(idOf(bot))));
+    if (plan.fed === true) world.server.modules.use('skills').applyStatus(idOf(bot), 'cinderwatch:well_fed');
     stats.restore(idOf(bot));
     bots.push(bot);
   }

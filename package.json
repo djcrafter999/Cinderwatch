@@ -50,6 +50,10 @@
       "browser": "./modules/bossfight/client.ts",
       "default": "./modules/bossfight/server.ts"
     },
+    "#emberfall": {
+      "browser": "./modules/emberfall/client.ts",
+      "default": "./modules/emberfall/server.ts"
+    },
     "#nightwatch": {
       "browser": "./modules/nightwatch/client.ts",
       "default": "./modules/nightwatch/server.ts"
