@@ -21,16 +21,18 @@ back salvage, and keep the town's beacon fed.
 5. Parties of three to five go below the last hearth, for the Old Stoker.
 6. What they gather on the way builds up the frontier, plot by plot.
 7. The richest gathering is in the outer waste, where players can fight
-   each other.
+   each other, above all over the embers that fall there.
+8. Between trips everyone eats at the bunkhouse, which is where much of the
+   gold goes.
 
 ## Maps
 
 | Map | What it is |
 |-----|------------|
-| `outpost` | Cinderwatch Outpost: the start, the beacon square, a gate three tiles wide in the east wall, the warden's hall (north), the stores (south-east), an empty bunkhouse (south-west), and a strip of waste past the east gate |
+| `outpost` | Cinderwatch Outpost: the start, the beacon square, a gate three tiles wide in the east wall, the warden's hall (north), the stores (south-east), the bunkhouse with its cook (south-west), and a strip of waste past the east gate |
 | `frontier` | The frontier, down the trail south from the waste strip: twelve plots to claim along the trails, wild ash south of them |
 | `outer_waste` | The outer waste, at the south end of the frontier trail: a safe trail head, then open ash, slag pools and two sunken works full of scrap. Players fight players here |
-| `ash_warren` | The Ash-Warren, through the tunnel mouth east of the gate. Going in: the crossways, ash-rat nests north and south, the ember gallery east, and the brood den north of that |
+| `ash_warren` | The Ash-Warren, through the tunnel mouth east of the gate. Going in: the crossways, ash-rat nests north and south, the ember gallery east, and the brood den north of that. The passages from the mouth to the gallery are four tiles wide, so parties going both ways get past each other |
 
 | `sunken_works` | Floor 2, the Sunken Works: halls somebody built long before the outpost, behind the brood den. The pillar hall, then two ways round to the shaft hall: east through the furnace room or south over the cistern walk. The bunks to the west are a dead end |
 | `ember_deep` | Floor 3, the Ember Deep: caverns over the fire. A river of slag with a narrow crossing (north) and a wide one (south); each leads over a ledge to the last hearth. The way down is behind the Slag Hulk |
@@ -41,8 +43,9 @@ vault belongs to one party at a time (see below); the other maps are shared by
 everyone. The only way down is past the
 Broodmother. Going up again is always on foot.
 
-The tunnel from the ember gallery to the brood den is one tile wide, so one
-player can hold it.
+Two tunnels lead from the ember gallery to the brood den, each one tile wide:
+one player can hold either, and nobody can shut the way down to everyone by
+standing in it.
 
 ## Day and night
 
@@ -98,7 +101,9 @@ A dead player wakes at the outpost after 3 seconds with full health. Half of
 each kind of salvage they carried, rounded down, stays where they fell. Gear,
 potions, gold and quest relics are never lost, and neither is a single piece
 of anything. The drop is theirs alone for 30 seconds, then anyone's, and is
-gone after 2 minutes: long enough for a companion to bring it home.
+gone after 2 minutes: long enough for a companion to bring it home. A player
+killed by another in the outer waste is the exception: there the killer may
+take the drop at once.
 
 ## The Kiln Vault
 
@@ -164,7 +169,9 @@ two sunken works.
 
 Everyone shares the same spots. Materials count as salvage, so half of them
 stay behind when their carrier dies. Tobin takes them, but pays only 1 gold for
-timber or stone and 3 for scrap: they are for building, not for selling.
+timber, 2 for stone and 3 for scrap: they are for building, not for selling,
+and builders pay more. Stone brings 2 because it is all a gatherer can safely
+fetch at night or in a storm, about half the day.
 
 They are ordinary NPCs with loot tables. If that feels wrong in play, the next
 step is to propose a gathering module for the engine.
@@ -219,9 +226,23 @@ gathering pays best (see Gathering), so a good haul carries a risk.
   own party and guild. The HUD (top right) says which kind of ground you
   stand on.
 - A player killed by another drops half their salvage, as for any death
-  (see Dying), and keeps their gold.
-- Soot Crawlers roam the open ash and Ember Spitters the slag pools; Shades
-  and Ash Stalkers come in the dark, as on the frontier.
+  (see Dying), and keeps their gold. The drop is the killer's at once.
+- A few Soot Crawlers roam the open ash and one Ember Spitter the slag pools;
+  Shades and Ash Stalkers come in the dark, as on the frontier. They are few on
+  purpose: here the danger is other players.
+
+### Ember falls
+
+Every few minutes an ember falls on one of five places in the waste, all of
+them past the signs. Everyone in the game reads where in chat. It glows over 9
+tiles and stays for 4 minutes, then goes cold. One player needs about half a
+minute to break it open, a group less, and whoever helped may pick up what is
+in it: 2 or 3 star iron, worth 80 each (24 gold at Tobin's). Chat says when it
+is broken, so everyone knows that somebody is carrying star iron home. It is
+salvage: whoever kills the carrier gets half.
+
+One ember lies there at a time, the next falls 4 minutes after it is gone, and
+the wait only counts while somebody is online.
 
 In the outpost and on the frontier players can never hurt each other, not even
 in a duel. Below ground duels are possible (`B`) and nothing else.
@@ -229,12 +250,16 @@ in a duel. Below ground duels are possible (`B`) and nothing else.
 ## People
 
 - Warden Maren gives every quest.
+- Cook Hesta serves meals in the bunkhouse, for gold: stew (6) brings health
+  back to full, and a delver's supper (18) does that and leaves the eater Well
+  Fed for 10 minutes: health +15, attack +1. A death ends it.
 - Quartermaster Tobin runs the shop. He buys items tagged `salvage` at 30% of
   their value (rounded down), and sells potions (12 gold; each restores 40
   health), short swords, a few scrap coats and the two primers.
 
 Most gold comes from what players sell, so the low price is the main brake
-on the economy; the potions he sells are the main way gold leaves it.
+on the economy. Gold leaves it for his potions and for the cook's meals: health
+comes back for free, one point a second, so a meal buys time.
 Common enemies drop little gold (an ash rat 1, a crawler 2 to 5, a husk 4
 to 8); bosses and Ash Stalkers drop more.
 
@@ -272,7 +297,7 @@ good to about 10 points either way, and any change to a map moves it a little.
 | Ash Stalker, three players | About 60% | 55% |
 | Ash Stalker, four players | Safe | 100% |
 | Broodmother, one player | About 0% | 0% |
-| Broodmother, two players | About 60% | 55% |
+| Broodmother, two players | About 60% | 57% |
 | Broodmother, three players | About 90% | 100% |
 
 The deep Warren is measured at the level players reach it, with a short sword
@@ -311,8 +336,17 @@ With one player who knows Venom Strike, at the same level and gear:
 | Old Stoker, two players | 0% | 0% |
 | Old Stoker, three players | 38% | 57% |
 
-When all three know it and use it whenever they can, they beat the Old Stoker
-only 12% of the time.
+With everyone Well Fed from a delver's supper, at the same level and gear:
+
+| Fight | Without | With |
+|-------|---------|------|
+| Slag Hulk, two players | 0% | 0% |
+| Slag Hulk, three players | 53% | 100% |
+| Old Stoker, two players | 0% | 0% |
+| Old Stoker, three players | 48% | 75% |
+
+When all three know Venom Strike and use it whenever they can, they beat the Old Stoker
+only 30% of the time.
 
 Engine 1.1.3 changed how enemies walk: they plan their own paths, around
 portals, and the Stoker now truly stands still while a move is marked. That
@@ -353,17 +387,23 @@ economy log to `data/sim/economy.json` and `economy.md`. `--seed`,
 | Role | Bots | Starts as | Plays |
 |------|------|-----------|-------|
 | Gatherer | 4 | New | Timber and stone by day, stone in the Warren by night; sells to builders who asked, the rest to Tobin |
-| Risky gatherer | 2 | Level 2, short sword | The same in the outer waste, by day |
+| Risky gatherer | 2 | Level 2, short sword | The same in the outer waste, by day; goes for embers |
 | New delvers | 2 parties of 3 | New | The warden's quests: tails, then shards and the Broodmother, then the Sunken Works |
 | Veterans | 1 party of 4 | Level 5, Emberbrand, scrap coat, 8 potions, first two quests done | The First Ember, then the Old Stoker again and again |
-| Trader | 4 | Level 3, short sword, scrap coat | Salvage in the Warren and the Sunken Works for Tobin; potions, a primer; feeds the beacon below a third; sells blueprints to builders |
+| Trader | 4 | Level 3, short sword, scrap coat | Salvage in the Warren and the Sunken Works for Tobin; potions, a primer; feeds the beacon below a third; sells blueprints to builders; from level 4 goes for embers |
 | Builder | 3 | Level 2, short sword, 150 gold | A plot on the frontier built from a plan; buys materials from other players (3 gold for timber or stone, 8 for scrap), gathers the rest |
-| Raider | 3 | Level 4, short sword, scrap coat, Venom Strike | Scrap in the outer waste; attacks weaker players there |
+| Raider | 3 | Level 4, short sword, scrap coat, Venom Strike, Frost Nova | Scrap and embers in the outer waste; attacks weaker players it meets on the way; freezes whoever turns to run |
 
 Players who have played before start with what they would have saved; the
 log counts only what happens during the day. Parties keep together: the
 leader waits for the others, they fight what the leader fights, and nobody
 leaves until nearly dead. Players who meet in a narrow place step aside.
+Veterans also play as a group that knows the way: they drink at a third of
+their health and not at the last moment, wait for each other's breath, hand
+the leader potions (who leads takes most of the blows), gather on the ledge
+before the Slag Hulk, and turn back together when they lose somebody.
+Whoever is badly hurt in the outpost buys stew if a potion's worth of gold is
+left; traders, raiders and parties buy a supper before they go out again.
 
 The `Sim` workflow plays a day every night (seed: the day of the year) and
 on demand from the Actions tab, with any seed and length. It fails when the
@@ -376,13 +416,13 @@ A sim day should meet these (`sim/targets.ts`; `--check` fails a run that misses
 
 | Target | Wanted |
 |--------|--------|
-| Gold the shop takes back | At least 60% of the gold players make |
+| Gold the shop and the cook take back | At least 60% of the gold players make |
 | Slag Hulk | The veteran party beats it at least once a day |
 | Gatherer income | 50% to 80% of what a new delver earns |
 | PvP | 3 to 10 players killed by players a day, in the outer waste |
 
 The log, per game hour (100 real seconds): gold created (loot, sales,
-quests) and destroyed (the shop), gold moved between players, items picked
+quests) and destroyed (the shop, meals), gold moved between players, items picked
 up, sold, bought, used and built, kills per enemy, deaths to enemies and to
 players, player-time per map, and the beacon. For the day: boss fights won
 and fought by the number of players in them, and where each role ended.
@@ -393,8 +433,9 @@ The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`,
 `weather`, the kit's `pvp` set per map (off in the outpost and on the
 frontier, on in the outer waste, duels elsewhere), and the game's own `nightwatch` (`modules/nightwatch`): night,
 storms, lanterns, the beacon and the shadow creatures; `salvage`
-(`modules/salvage`): what dying costs; and `bossfight` (`modules/bossfight`):
-boss moves that mark their tiles first. Every player starts with
+(`modules/salvage`): what dying costs; `bossfight` (`modules/bossfight`):
+boss moves that mark their tiles first; and `emberfall`
+(`modules/emberfall`): the embers that fall on the outer waste. Every player starts with
 Firebolt (see Skills).
 
 ## Art

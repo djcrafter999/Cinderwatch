@@ -325,6 +325,7 @@ const folk = (file, colours) => {
 folk('delver', { h: '#5b3b26', c: '#8c4a2f', t: '#d8b070' });
 folk('warden', { h: '#b9b4ae', c: '#34455c', t: '#d9722e' });
 folk('quartermaster', { h: '#2b2327', c: '#5f6b3c', t: '#c9b487', s: '#a86f4c' });
+folk('cook', { h: '#a3482a', c: '#d8cfc0', t: '#8c2f1c', b: '#6b4729' });
 
 // --- Vermin (idle, step, step) -------------------------------------------
 
@@ -421,6 +422,13 @@ gather(
   { k: '#1d1a1c', g: '#a3a7b0', G: '#6d717b', r: '#a3522e', R: '#70331f', b: '#c99a4a', B: '#8a6430' },
 );
 
+// What falls on the outer waste: a cracked shell, still burning inside.
+gather(
+  'fallen_ember',
+  ['', '.......y', '....f..r..f', '.....r...r', '......kkkk', '....kkaaaakk', '...kaaofoaack', '..kaaofwfoaack', '..kaofwwwfoack', '.kaaaofwwfaaack', '.kaocaofwoacock', '.kcaacaofaaacck', 'kkccaaaooacccckk', 'krkccccccccckrrk', '.krrkkkkkkkkrrk', '..kkkk....kkkk'],
+  { k: '#1d1113', a: '#5a4a52', c: '#3a2e34', o: '#e8641f', f: '#ffb040', w: '#fff3c0', r: '#b8401c', y: '#ffd35c' },
+);
+
 // --- Items (16x16 each, one row) -----------------------------------------
 
 const K = { k: '#1d1719', y: '#f2c14e', Y: '#fff0a8', o: '#b8862b', p: '#c98a86', P: '#8f5c5a', r: '#d9531e', R: '#8c2f1c', f: '#ffb040', w: '#fff3c0', g: '#c9ccd4', G: '#8a8e99', b: '#7a4e2b', c: '#c9452f', C: '#e8776a', l: '#9a6b42', L: '#6b4729', v: '#1c172c', u: '#4a4268', U: '#9fd8ff', n: '#3f7fb0', t: '#5fae3c', T: '#2f6a2a', q: '#c6f07a' };
@@ -453,6 +461,8 @@ const icons = {
   scrap: ['', '', '.......kkkk', '......kgggGk', '..kk.kgGkgGk', '.kggkkGGGGGk', '.kgkgGkkkkk', '..kgGgGkrRk', '...kgGgGkRRk', '..kkkgGgGkk', '.kGGGkgGgGk', '.kGrGGkgGkgk', '.kGGGk.kggk', '..kkk...kk'],
   brazier_plan: ['', '..kkkkkkkkkkk', '.kuUUUUUUUUUUk', '.kuUUUUrUUUUUk', '..kUUUrfrUUUUk', '..kUUUrffrUUUk', '..kUUrfwfrUUUk', '..kUwwwwwwwUUk', '..kUUwwwwwUUUk', '..kUUUwUwUUUUk', '..kUUwwUwwUUUk', '.kuUUUUUUUUUUk', '.kuUUUUUUUUUUk', '..kkkkkkkkkkk'],
   lamp_plan: ['', '..kkkkkkkkkkk', '.kuUUUUUUUUUUk', '.kuUUUwwwUUUUk', '..kUUwtttwUUUk', '..kUUwtwtwUUUk', '..kUUwtttwUUUk', '..kUUUwwwUUUUk', '..kUUUUwUUUUUk', '..kUUUUwUUUUUk', '..kUUUwwwUUUUk', '.kuUUUUUUUUUUk', '.kuUUUUUUUUUUk', '..kkkkkkkkkkk'],
+  meal: ['', '....G...G', '.....G...G', '....G...G', '', '...kkkkkkkkk', '..kLlrlLlrlLk', '.kbkkkkkkkkkbk', '.kbbbbbbbbbbbk', '.kblbbbbbbbbbk', '..kblbbbbbbbk', '...kbbbbbbbk', '....kkkkkkk'],
+  star_iron: ['', '', '......kkk', '.....kgwgkk', '....kgwwgGGk', '...kgwffgGGk', '...kgfrfGGvk', '..kgGfrfGvGk', '..kgGGfGGGvk', '..kGvGGGvGGk', '...kGGvGGGk', '....kkGGkk', '......kk'],
 };
 const items = new Canvas(Object.keys(icons).length * 16, 16);
 Object.values(icons).forEach((rows, i) => {

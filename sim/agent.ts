@@ -148,6 +148,9 @@ export class Agent {
   /** For a party's leader: false while the others lag behind, and the leader waits for them. */
   pace: () => boolean = () => true;
 
+  /** True when this player's party has given up on the trip: a walk stops there. */
+  turnBack: () => boolean = () => false;
+
   /** Set while another player trades with this one: it stands still. */
   held = false;
 
@@ -176,6 +179,7 @@ export class Agent {
     let stuck = 0;
     while (!this.sim.over && this.sim.world.tick < end) {
       if (this.dead) await this.recover();
+      if (this.turnBack()) return false;
       if (this.health() < this.fleeAt + 0.1) await this.drink();
       const here = this.map;
       const hop = here === map ? undefined : route(here, map)[0];
@@ -273,9 +277,30 @@ export class Agent {
     await this.rest();
   }
 
-  /** Stands about until health is back. */
+  /**
+   * Eats at the bunkhouse: stew for health now, or a delver's supper, which
+   * also lasts. Keeps `keep` gold back for other things. True if it was served.
+   */
+  async eat(meal: 'stew' | 'supper', keep = 0): Promise<boolean> {
+    const price = { stew: 6, supper: 18 }[meal];
+    if (this.gold() < price + keep || !(await this.approach('outpost', COOK, 60_000))) return false;
+    const cook = this.bot.find('Cook Hesta');
+    if (cook === undefined || !(await this.bot.intent('dialogue:talk', { entity: cook.id })).ok) return false;
+    await this.wait(100);
+    const before = this.gold();
+    await this.bot.intent('dialogue:choose', { choice: meal === 'stew' ? 0 : 1 });
+    await this.wait(100);
+    await this.bot.intent('dialogue:close', {});
+    return this.gold() < before;
+  }
+  get wellFed(): boolean {
+    return this.mods.use('skills').statuses(this.id).some((s) => s.id === ID('well_fed'));
+  }
+
+  /** Buys a bowl of stew if badly hurt and it leaves enough for a potion; else stands about until health is back. */
   async rest(): Promise<void> {
     this.doing = 'resting';
+    if (this.map === 'outpost' && !this.dead && this.health() < 0.6) await this.eat('stew', 12);
     for (let i = 0; i < 120 && this.health() < 0.95 && !this.sim.over; i++) {
       if (this.dead) await this.recover();
       await this.wait(1000);
@@ -360,8 +385,14 @@ export class Agent {
           continue;
         }
       } else if (!near(this.at, seen)) await this.bot.intent('core:moveTo', { x: seen.x, y: seen.y, floor: 0 });
-      for (const name of this.skills)
-        if (known.knows(this.id, ID(name)) && (await this.bot.intent('skills:use', { skill: ID(name), entity: target })).ok) break;
+      // Against another player, Frost Nova and the mana for it are kept for the moment they turn to run.
+      const stats = this.mods.use('stats');
+      const hurt = stats.resource(target as EntityId, 'health');
+      const player = npc.npcOf(target as EntityId) === undefined;
+      const turning = player && near(this.at, seen, 2) && hurt !== undefined && hurt.current < hurt.max * 0.4;
+      const saving = player && !turning && this.skills.includes('frost_nova') && (stats.resource(this.id, 'mana')?.current ?? 0) < 24;
+      for (const name of saving ? [] : this.skills)
+        if ((name !== 'frost_nova' || turning) && known.knows(this.id, ID(name)) && (await this.bot.intent('skills:use', { skill: ID(name), entity: target })).ok) break;
       await this.wait(250);
     }
     return 'gone';
@@ -459,10 +490,11 @@ export class Agent {
 }
 
 const row = (y: number, from: number, to: number): At[] => Array.from({ length: to - from + 1 }, (_, i) => ({ x: from + i, y }));
-/** Where players stand to talk: outside the door, in range of the NPC. */
+/** Where players stand to talk: in range of the NPC, never in a doorway, where companions could shut them in. */
 export const WARDEN: readonly At[] = [...row(7, 13, 17), ...row(4, 13, 17), ...row(3, 13, 17), { x: 15, y: 6 }];
-export const TOBIN: readonly At[] = [...row(16, 22, 26), ...row(19, 22, 26), ...row(20, 22, 26), { x: 24, y: 17 }];
+export const TOBIN: readonly At[] = [...row(16, 22, 26), ...row(19, 22, 26), ...row(20, 22, 26)];
+export const COOK: readonly At[] = [...row(16, 3, 5), { x: 7, y: 16 }, ...row(19, 4, 5), { x: 7, y: 19 }, ...row(20, 4, 7)];
 export const BEACON: readonly At[] = [...row(11, 13, 17), ...row(15, 13, 17), { x: 13, y: 13 }, { x: 17, y: 13 }];
 
 /** NPCs that stand still and give materials: attacked, but never a threat. */
-export const GATHERABLE = new Set(['dead_tree', 'rubble', 'scrap_heap'].map(ID));
+export const GATHERABLE = new Set(['dead_tree', 'rubble', 'scrap_heap', 'fallen_ember'].map(ID));

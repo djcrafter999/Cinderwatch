@@ -37,7 +37,7 @@ export function checkTargets(r: Day): TargetResult[] {
   const share = income(r, ['gatherer', 'risky_gatherer']) / Math.max(1, income(r, ['new_delver']));
   const pvp = t.deaths.byPlayer;
   return [
-    { name: 'Gold the shop takes back', wanted: 'at least 60% of gold made', now: pct(sink), ok: sink >= 0.6 },
+    { name: 'Gold the shop and the cook take back', wanted: 'at least 60% of gold made', now: pct(sink), ok: sink >= 0.6 },
     { name: 'Slag Hulk kills by the veterans', wanted: 'at least 1 a day', now: String(hulk), ok: hulk >= 1 },
     { name: 'Gatherer income', wanted: '50% to 80% of a new delver\'s', now: pct(share), ok: share >= 0.5 && share <= 0.8 },
     { name: 'Players killed by players', wanted: '3 to 10 a day', now: String(pvp), ok: pvp >= 3 && pvp <= 10 },

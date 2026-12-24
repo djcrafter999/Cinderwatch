@@ -1,0 +1,11 @@
+{
+  "rolls": 0,
+  "always": [
+    {
+      "item": "cinderwatch:star_iron",
+      "chance": 1,
+      "min": 2,
+      "max": 3
+    }
+  ]
+}

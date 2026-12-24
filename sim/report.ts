@@ -11,6 +11,8 @@ export interface Report {
     goldCreated: number;
     goldDestroyed: number;
     goldTraded: number;
+    /** Where it went: Tobin's shop and the cook's meals. */
+    goldBySink: { shop: number; meals: number };
     goldBySource: { loot: number; sold: number; quests: number };
     picked: Record<string, number>;
     sold: Record<string, number>;
@@ -37,6 +39,7 @@ export function report(ledger: Ledger, agents: readonly Agent[], options: Report
     goldCreated: 0,
     goldDestroyed: 0,
     goldTraded: 0,
+    goldBySink: { shop: 0, meals: 0 },
     goldBySource: { loot: 0, sold: 0, quests: 0 },
     picked: {},
     sold: {},
@@ -52,7 +55,9 @@ export function report(ledger: Ledger, agents: readonly Agent[], options: Report
     totals.goldBySource.loot += h.gold.loot;
     totals.goldBySource.sold += h.gold.sold;
     totals.goldBySource.quests += h.gold.quests;
-    totals.goldDestroyed += h.gold.bought;
+    totals.goldBySink.shop += h.gold.bought;
+    totals.goldBySink.meals += h.gold.meals;
+    totals.goldDestroyed += h.gold.bought + h.gold.meals;
     totals.goldTraded += h.gold.traded;
     for (const k of ['picked', 'sold', 'bought', 'used', 'built', 'kills', 'time'] as const) sum(totals[k], h[k]);
     totals.deaths.byNpc += h.deaths.byNpc;
@@ -101,7 +106,7 @@ export function summary(r: Report): string {
   const lines = [
     `# Sim: ${r.options.bots} bots, ${r.options.minutes} minutes, seed ${r.options.seed}`,
     '',
-    `Gold created ${t.goldCreated} (loot ${t.goldBySource.loot}, sales ${t.goldBySource.sold}, quests ${t.goldBySource.quests}); destroyed ${t.goldDestroyed} at the shop; ${t.goldTraded} moved between players.`,
+    `Gold created ${t.goldCreated} (loot ${t.goldBySource.loot}, sales ${t.goldBySource.sold}, quests ${t.goldBySource.quests}); destroyed ${t.goldDestroyed} (shop ${t.goldBySink.shop}, meals ${t.goldBySink.meals}); ${t.goldTraded} moved between players.`,
     `Deaths: ${t.deaths.byNpc} to enemies, ${t.deaths.byPlayer} to players.`,
     '',
     `- Kills: ${list(t.kills)}`,
@@ -143,7 +148,7 @@ export function summary(r: Report): string {
       const sky = `${h.night ? 'night' : 'day'}${h.storm ? ', storm' : ''}`;
       const kills = Object.values(h.kills).reduce((a, b) => a + b, 0);
       const built = Object.values(h.built).reduce((a, b) => a + b, 0);
-      return `| ${String(h.clock).padStart(2, '0')}:00 | ${sky} | ${h.gold.loot + h.gold.sold + h.gold.quests} | ${h.gold.bought} | ${kills} | ${h.deaths.byNpc + h.deaths.byPlayer} | ${built} | ${Math.round(h.beacon * 100)}% |`;
+      return `| ${String(h.clock).padStart(2, '0')}:00 | ${sky} | ${h.gold.loot + h.gold.sold + h.gold.quests} | ${h.gold.bought + h.gold.meals} | ${kills} | ${h.deaths.byNpc + h.deaths.byPlayer} | ${built} | ${Math.round(h.beacon * 100)}% |`;
     }),
     '',
   ];

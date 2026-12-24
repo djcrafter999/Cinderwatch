@@ -1,0 +1,19 @@
+{
+  "name": "Well Fed",
+  "icon": {
+    "sprite": "cinderwatch:salvage",
+    "animation": "meal"
+  },
+  "durationMs": 600000,
+  "stacking": "refresh",
+  "modifiers": [
+    {
+      "target": "health",
+      "add": 15
+    },
+    {
+      "target": "attack",
+      "add": 1
+    }
+  ]
+}

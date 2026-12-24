@@ -101,6 +101,8 @@ function buildOutpost(b: MapBuilder): void {
   map.place({ id: 'start', type: 'spawn_point', x: 9, y: 13 });
   map.place({ id: 'warden', type: 'npc_spawner', x: 15, y: 5, props: { npc: 'cinderwatch:warden' } });
   map.place({ id: 'quartermaster', type: 'npc_spawner', x: 24, y: 18, props: { npc: 'cinderwatch:quartermaster' } });
+  // Beside the door and not behind it, so nobody is shut in or out.
+  map.place({ id: 'cook', type: 'npc_spawner', x: 5, y: 18, props: { npc: 'cinderwatch:cook' } });
   // Shadow creatures come out of the waste north and south of the road. Shades
   // stay just out of reach of it; the stalkers of a storm at night do not.
   const night = (id: string, npc: string, x: number, y: number, when: 'either' | 'both', respawnMs: number): void => {
@@ -173,15 +175,17 @@ function buildWarren(b: MapBuilder): void {
     map.rect(x + 1, y, w - 2, h, CAVE).rect(x, y + 1, w, h - 2, CAVE);
   };
   chamber(2, 13, 7, 7); // the mouth
-  map.rect(9, 15, 5, 2, CAVE);
+  // The two passages everyone uses are four tiles wide, so parties going both ways get past each other.
+  map.rect(9, 14, 5, 4, CAVE);
   chamber(14, 11, 10, 10); // the crossways
   map.rect(18, 8, 2, 3, CAVE);
   chamber(12, 2, 13, 6); // the north nest
   map.rect(18, 21, 2, 3, CAVE);
   chamber(12, 24, 13, 6); // the south nest
-  map.rect(24, 15, 6, 2, CAVE);
+  map.rect(24, 14, 6, 4, CAVE);
   chamber(30, 12, 10, 9); // the ember gallery
-  map.rect(34, 9, 1, 3, CAVE); // one tile wide: a place to hold
+  // Two ways up, each one tile wide: a place to hold, and a way past whoever holds it.
+  map.rect(34, 9, 1, 3, CAVE).rect(37, 9, 1, 3, CAVE);
   chamber(29, 2, 11, 7); // the brood den
   map.rect(40, 5, 1, 6, CAVE); // behind her: the way down
   // Two pillars to fight around in the crossways.
@@ -326,10 +330,13 @@ function buildWaste(b: MapBuilder): void {
   gathering(map, 'dead_tree', 75, [[6, 9], [14, 14], [38, 10], [48, 14], [20, 21], [34, 27], [16, 37]]);
   gathering(map, 'rubble', 75, [[8, 15], [44, 9], [22, 27], [33, 21], [40, 37], [26, 34]]);
   gathering(map, 'scrap_heap', 100, [[7, 31], [11, 33], [8, 34], [44, 31], [48, 33], [45, 34], [19, 24], [36, 22]]);
-  // Whatever lives out here.
-  enemies(map, 'crawlers_west', 'soot_crawler', 10, 20, 3, 4, 60);
-  enemies(map, 'crawlers_east', 'soot_crawler', 45, 21, 3, 4, 60);
-  enemies(map, 'spitters', 'ember_spitter', 28, 31, 2, 3, 90);
+  // Where an ember may fall (the emberfall module), all past the signs and in the open.
+  for (const [id, x, y, name] of [['west', 10, 13, 'in the west'], ['east', 43, 13, 'in the east'], ['middle', 27, 25, 'in the middle, by the slag pools'], ['southwest', 9, 26, 'north of the western works'], ['southeast', 46, 26, 'north of the eastern works']] as const)
+    map.place({ id: `ember_${id}`, type: 'ember_site', x, y, props: { name } });
+  // Whatever lives out here: a few, so that other players are the danger and not a pack.
+  enemies(map, 'crawlers_west', 'soot_crawler', 10, 20, 2, 4, 60);
+  enemies(map, 'crawlers_east', 'soot_crawler', 45, 21, 2, 4, 60);
+  enemies(map, 'spitters', 'ember_spitter', 28, 33, 1, 2, 90);
   // And at night or in a storm, the shadow creatures; stalkers out in the far south.
   for (const [i, [x, y]] of ([[12, 7], [42, 6], [18, 18], [38, 18]] as const).entries())
     map.place({ id: `shade_${i + 1}`, type: 'night_spawner', x, y, props: { npc: 'cinderwatch:shade', when: 'either', respawnMs: 45_000 } });
