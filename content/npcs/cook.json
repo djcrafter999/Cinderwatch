@@ -1,0 +1,9 @@
+{
+  "name": "Cook Hesta",
+  "sprite": "cinderwatch:cook",
+  "faction": "outpost",
+  "attackable": false,
+  "behaviour": {
+    "fightsBack": false
+  }
+}

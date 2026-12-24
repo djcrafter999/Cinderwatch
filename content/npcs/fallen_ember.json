@@ -1,0 +1,13 @@
+{
+  "name": "Fallen Ember",
+  "sprite": "cinderwatch:fallen_ember",
+  "faction": "land",
+  "level": 1,
+  "bonus": {
+    "health": 190
+  },
+  "loot": "cinderwatch:fallen_ember",
+  "behaviour": {
+    "fightsBack": false
+  }
+}

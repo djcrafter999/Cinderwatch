@@ -39,7 +39,7 @@ const PROFILES: Record<Kind, { level: number; gear: string[]; gold: number; poti
   new_delver: { level: 1, gear: [], gold: 0, potions: 1 },
   trader: { level: 3, gear: ['short_sword', 'scrap_coat'], gold: 40, potions: 2 },
   builder: { level: 2, gear: ['short_sword'], gold: 150, potions: 1 },
-  raider: { level: 4, gear: ['short_sword', 'scrap_coat'], gold: 30, potions: 3, skills: ['venom_strike'] },
+  raider: { level: 4, gear: ['short_sword', 'scrap_coat'], gold: 30, potions: 3, skills: ['frost_nova', 'venom_strike'] },
   veteran: { level: 5, gear: ['emberbrand', 'scrap_coat'], gold: 60, potions: 8, quests: ['warren_tails', 'feed_the_beacon'] },
 };
 

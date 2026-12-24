@@ -3,6 +3,7 @@ import { lighting } from '@flagstone-engine/lighting';
 import { defineGame } from '@flagstone-engine/schema';
 import { weather } from '@flagstone-engine/weather';
 import { bossfight } from '#bossfight';
+import { emberfall } from '#emberfall';
 import { nightwatch } from '#nightwatch';
 import { salvage } from '#salvage';
 
@@ -45,5 +46,6 @@ export default defineGame({
     [bossfight, {}],
     [nightwatch, { sameSky: ['cinderwatch:frontier', 'cinderwatch:outer_waste'] }],
     [salvage, {}],
+    [emberfall, {}],
   ],
 });

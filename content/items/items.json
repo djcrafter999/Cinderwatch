@@ -301,5 +301,17 @@
     "tags": [
       "blueprint"
     ]
+  },
+  {
+    "id": "star_iron",
+    "name": "Star Iron",
+    "description": "It fell burning into the outer waste. Everyone who saw it fall wants it.",
+    "sprite": "cinderwatch:salvage",
+    "animation": "star_iron",
+    "stackable": true,
+    "tags": [
+      "salvage"
+    ],
+    "value": 80
   }
 ]

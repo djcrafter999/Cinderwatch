@@ -1,0 +1,55 @@
+{
+  "npc": "cinderwatch:cook",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "text": "Sit, {player}. You came back up, so you are hungry. Stew is 6 gold and puts you on your feet. A proper supper is 18 and stays with you: eat one before you go anywhere deep.",
+      "choices": [
+        {
+          "text": "Stew, 6 gold. (Full health)",
+          "if": [
+            {
+              "currency": 6
+            }
+          ],
+          "do": [
+            {
+              "script": "cinderwatch:serve_meal",
+              "args": {
+                "price": 6
+              }
+            }
+          ],
+          "to": "served"
+        },
+        {
+          "text": "A delver's supper, 18 gold. (Full health; health +15 and attack +1 for 10 minutes)",
+          "if": [
+            {
+              "currency": 18
+            }
+          ],
+          "do": [
+            {
+              "script": "cinderwatch:serve_meal",
+              "args": {
+                "price": 18,
+                "status": "cinderwatch:well_fed"
+              }
+            }
+          ],
+          "to": "supper"
+        },
+        {
+          "text": "Not now."
+        }
+      ]
+    },
+    "served": {
+      "text": "There. Bring the bowl back."
+    },
+    "supper": {
+      "text": "That will hold you to the bottom of the Warren, if you do not dawdle."
+    }
+  }
+}

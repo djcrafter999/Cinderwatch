@@ -12,7 +12,8 @@ with chat, the player is told what they dropped.
 | `tag` | `salvage` | Items with this tag can be lost. |
 | `share` | 0.5 | Share of each kind that drops, rounded down, so a single piece is safe. |
 
-What drops belongs to its owner for the inventory module's `ownershipMs` (30
+What drops belongs to the dead player (or, where the pvp module's mode is `on`,
+to the player who killed them) for the inventory module's `ownershipMs` (30
 seconds), then to anyone, and is gone after `decayMs` (2 minutes).
 
 ## API (`ctx.use('salvage')`)

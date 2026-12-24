@@ -3,6 +3,7 @@
   {"id":"start","type":"spawn_point","x":9,"y":13},
   {"id":"warden","type":"npc_spawner","x":15,"y":5,"props":{"npc":"cinderwatch:warden"}},
   {"id":"quartermaster","type":"npc_spawner","x":24,"y":18,"props":{"npc":"cinderwatch:quartermaster"}},
+  {"id":"cook","type":"npc_spawner","x":5,"y":18,"props":{"npc":"cinderwatch:cook"}},
   {"id":"shade_north","type":"night_spawner","x":34,"y":3,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":45000}},
   {"id":"shade_north_wall","type":"night_spawner","x":31,"y":5,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":45000}},
   {"id":"shade_south","type":"night_spawner","x":35,"y":22,"props":{"npc":"cinderwatch:shade","when":"either","respawnMs":45000}},

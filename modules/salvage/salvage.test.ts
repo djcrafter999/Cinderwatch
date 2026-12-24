@@ -48,3 +48,24 @@ scenario('dying drops half of each kind of salvage, never gear, and wakes you at
   expect(await bob.intent('inventory:pickUp', { entity })).toEqual({ ok: true });
   expect(inventory.count(bob.self().id as EntityId, 'cinderwatch:ember_shard')).toBe(2);
 });
+
+scenario('in the outer waste the killer may take the drop at once; below ground they may not', async (t) => {
+  const world = await t.startGame(game);
+  const inventory = world.server.modules.use('inventory');
+  const alice = await world.bot('alice');
+  const bob = await world.bot('bob');
+  const [a, b] = [alice.self().id as EntityId, bob.self().id as EntityId];
+  for (const [map, code] of [['cinderwatch:outer_waste', undefined], [WARREN, 'not_yours']] as const) {
+    inventory.give(a, 'cinderwatch:star_iron', 4 - inventory.count(a, 'cinderwatch:star_iron'));
+    const y = map === WARREN ? 16 : 12;
+    await world.command(`teleport alice 6 ${y} 0 ${map}`);
+    await world.command(`teleport bob 7 ${y} 0 ${map}`);
+    await bob.waitFor(() => bob.mapId() === map && bob.find('alice') !== undefined, { what: 'alice' });
+    world.server.modules.use('combat').damage(b, a, 9999);
+    await world.advance({ ticks: 2 });
+    const drop = bob.entities().find((e) => e.components['inventory:ground'] !== undefined);
+    expect(await bob.intent('inventory:pickUp', { entity: drop?.id })).toMatchObject(code === undefined ? { ok: true } : { ok: false, code });
+    await world.advance({ ms: 4000 });
+  }
+  expect(inventory.count(b, 'cinderwatch:star_iron')).toBe(2);
+});
