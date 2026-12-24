@@ -29,7 +29,7 @@ export const spots = (map: string, npc: string): At[] =>
   placedOn(map).filter((e) => e.props?.npc === ID(npc)).map((e) => ({ x: e.x, y: e.y }));
 
 const MATERIALS = ['timber', 'stone', 'scrap'] as const;
-/** What a builder pays another player for a material, above Tobin's 1, 1 and 3. */
+/** What a builder pays another player for a material, above Tobin's 1, 2 and 3. */
 export const MATERIAL_PRICE: Record<string, number> = { timber: 3, stone: 3, scrap: 8 };
 const BLUEPRINT_PRICE = 90;
 

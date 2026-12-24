@@ -169,7 +169,9 @@ two sunken works.
 
 Everyone shares the same spots. Materials count as salvage, so half of them
 stay behind when their carrier dies. Tobin takes them, but pays only 1 gold for
-timber or stone and 3 for scrap: they are for building, not for selling.
+timber, 2 for stone and 3 for scrap: they are for building, not for selling,
+and builders pay more. Stone brings 2 because it is all a gatherer can safely
+fetch at night or in a storm, about half the day.
 
 They are ordinary NPCs with loot tables. If that feels wrong in play, the next
 step is to propose a gathering module for the engine.
