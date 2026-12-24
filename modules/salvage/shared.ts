@@ -12,7 +12,7 @@ export const salvageModule = defineModule({
   id: 'salvage',
   version: '0.1.0',
   dependsOn: ['combat', 'inventory'],
-  optionalDependsOn: ['chat'],
+  optionalDependsOn: ['chat', 'pvp'],
   configSchema: SalvageConfigSchema,
 });
 
