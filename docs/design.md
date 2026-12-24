@@ -295,7 +295,7 @@ good to about 10 points either way, and any change to a map moves it a little.
 | Ash Stalker, three players | About 60% | 57% |
 | Ash Stalker, four players | Safe | 100% |
 | Broodmother, one player | About 0% | 0% |
-| Broodmother, two players | About 60% | 72% |
+| Broodmother, two players | About 60% | 57% |
 | Broodmother, three players | About 90% | 100% |
 
 The deep Warren is measured at the level players reach it, with a short sword
