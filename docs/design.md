@@ -290,14 +290,14 @@ good to about 10 points either way, and any change to a map moves it a little.
 
 | Fight | Target | Now |
 |-------|--------|-----|
-| Cinder Rat, one player | Safe | 95% |
-| Shade, one player | A gamble | 53% |
+| Cinder Rat, one player | Safe | 98% |
+| Shade, one player | A gamble | 67% |
 | Shade, two players | Safe | 100% |
 | Ash Stalker, two players | Hopeless | 0% |
-| Ash Stalker, three players | About 60% | 57% |
+| Ash Stalker, three players | About 60% | 55% |
 | Ash Stalker, four players | Safe | 100% |
 | Broodmother, one player | About 0% | 0% |
-| Broodmother, two players | About 60% | 57% |
+| Broodmother, two players | About 60% | 52% |
 | Broodmother, three players | About 90% | 100% |
 
 The deep Warren is measured at the level players reach it, with a short sword
@@ -306,12 +306,12 @@ and a scrap coat: level 3 for floor 2, level 4 for floor 3.
 | Fight | Target | Now |
 |-------|--------|-----|
 | Soot Crawler, one player | Safe, one at a time | 100% |
-| Works Husk, one player | A gamble | 42% |
+| Works Husk, one player | A gamble | 50% |
 | Works Husk, two players | Safe | 100% |
-| Ember Spitter, one player | A gamble | 40% |
+| Ember Spitter, one player | A gamble | 53% |
 | Ember Spitter, two players | Safe | 100% |
 | Slag Hulk, two players | Hopeless | 0% |
-| Slag Hulk, three players | About 60% | 53% |
+| Slag Hulk, three players | About 60% | 55% |
 | Slag Hulk, four players | Safe | 100% |
 
 The Old Stoker is measured at level 5 with the Emberbrand and a scrap coat.
@@ -320,7 +320,7 @@ The bots need 0.6 seconds to notice marked tiles, then walk off them.
 | Fight | Target | Now |
 |-------|--------|-----|
 | Old Stoker, one or two players | Hopeless | 0% |
-| Old Stoker, three players | About half | 48% |
+| Old Stoker, three players | About half | 40% |
 | Old Stoker, four players | About 90% | 100% |
 | Old Stoker, five players | Safe | 100% |
 | Old Stoker, four players who ignore the marked tiles | Hopeless | 0% |
@@ -329,24 +329,24 @@ With one player who knows Venom Strike, at the same level and gear:
 
 | Fight | Without | With |
 |-------|---------|------|
-| Works Husk, one player | 42% | 98% |
-| Broodmother, two players | 72% | 95% |
+| Works Husk, one player | 50% | 100% |
+| Broodmother, two players | 52% | 92% |
 | Slag Hulk, two players | 0% | 0% |
-| Slag Hulk, three players | 53% | 95% |
+| Slag Hulk, three players | 55% | 92% |
 | Old Stoker, two players | 0% | 0% |
-| Old Stoker, three players | 48% | 57% |
+| Old Stoker, three players | 40% | 55% |
 
 With everyone Well Fed from a delver's supper, at the same level and gear:
 
 | Fight | Without | With |
 |-------|---------|------|
 | Slag Hulk, two players | 0% | 0% |
-| Slag Hulk, three players | 53% | 100% |
+| Slag Hulk, three players | 55% | 100% |
 | Old Stoker, two players | 0% | 0% |
-| Old Stoker, three players | 48% | 75% |
+| Old Stoker, three players | 40% | 92% |
 
 When all three know Venom Strike and use it whenever they can, they beat the Old Stoker
-only 30% of the time.
+only 15% of the time.
 
 Engine 1.1.3 changed how enemies walk: they plan their own paths, around
 portals, and the Stoker now truly stands still while a move is marked. That
@@ -354,6 +354,10 @@ made the Stoker easier (96% for three) and the Hulk harder (16% for three),
 so the Stoker's health went from 850 to 1100 and the Hulk's bonus health from
 264 to 215. Venom now helps three players against the Hulk far more than
 before, but two players still never win.
+
+Engine 1.2.2 made walkers wait for one that is moving on, instead of going
+round it. The Hulk then lost a swing or two while players surrounded it, and
+three of them always won, so its bonus health went from 215 to 250.
 
 Ash rats may also drop a potion or a short sword.
 
