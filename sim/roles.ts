@@ -288,8 +288,11 @@ export class Party {
   /** Set while the leader has each member do something alone (talk to the warden): the others stay put. */
   hold = false;
   readonly members: Agent[];
-  constructor(members: Agent[]) {
+  /** A careful party rests where it stands until everyone is above this share of health; 0 never waits. */
+  readonly restTo: number;
+  constructor(members: Agent[], restTo = 0) {
     this.members = members;
+    this.restTo = restTo;
     // The leader walks no faster than the slowest member: nobody arrives alone.
     this.leader.engage = (target) => {
       this.target = target;
@@ -297,7 +300,15 @@ export class Party {
     // It never waits next to a way in, where it would stand on the tile the others arrive on.
     this.leader.pace = () =>
       Object.values(LINKS[this.leader.map] ?? {}).some((p) => near(p, this.leader.at, 3)) ||
-      this.followers.every((f) => f.dead || (f.map === this.leader.map && near(f.at, this.leader.at, 3)));
+      (this.followers.every((f) => f.dead || (f.map === this.leader.map && near(f.at, this.leader.at, 3))) && this.rested);
+  }
+  /** Everyone alive has their breath back (see `restTo`). */
+  get rested(): boolean {
+    return this.members.every((m) => m.dead || m.health() >= this.restTo);
+  }
+  /** Somebody died, went home or cannot heal any more: a careful party goes home together and comes back whole. */
+  get broken(): boolean {
+    return this.members.some((m) => m.dead || (m.map === 'outpost' && !['outpost', 'ash_warren'].includes(this.leader.map)) || (m.health() < m.fleeAt && m.count('potion') === 0));
   }
   get leader(): Agent {
     return this.members[0] as Agent;
@@ -330,7 +341,8 @@ export async function follow(agent: Agent, party: Party, dodge: boolean): Promis
       agent.trace(`helps ${leader.name} with ${agent.bot.see(target)?.name}`);
       const end = await agent.fight(target, 5000, dodge);
       if (end === 'won') await agent.loot();
-      if (end === 'fled') await agent.flee();
+      // A careful party goes home together; the leader sees that somebody is hurt.
+      if (end === 'fled' && party.restTo === 0) await agent.flee();
       continue;
     }
     // Whatever attacks this player or anyone in the party.
@@ -368,7 +380,7 @@ async function lead(party: Party, target: number, dodge = false): Promise<'won' 
 async function go(party: Party, map: string, at: At): Promise<boolean> {
   party.goal = { map, at };
   const ok = await party.leader.travel(map, at.x, at.y, 240_000, 2);
-  await party.gather();
+  if (!party.leader.turnBack()) await party.gather();
   return ok;
 }
 
@@ -497,8 +509,13 @@ export async function veterans(party: Party, roster: Roster): Promise<void> {
     }
     if (party.members.some((m) => quests.state(m.id, ID('first_ember')) === 'active')) {
       leader.doing = 'going down for the First Ember';
-      await go(party, 'ember_deep', { x: 36, y: 18 });
-      const hulk = leader.find(['slag_hulk'], 10);
+      if (!(await descend(party, 'ember_deep', HEARTH_LEDGE))) {
+        await restock(party, roster);
+        continue;
+      }
+      // Out of its reach until everyone has their breath back, then in together.
+      await settle(party);
+      const hulk = leader.find(['slag_hulk'], 12);
       if (hulk !== undefined && (await lead(party, hulk)) === 'won') for (const m of party.members) await m.loot();
       else if (hulk === undefined) await leader.wait(15_000);
       await restock(party, roster);
@@ -506,7 +523,10 @@ export async function veterans(party: Party, roster: Roster): Promise<void> {
     }
     // The vault.
     leader.doing = 'going down to the Old Stoker';
-    await go(party, 'kiln_vault', { x: 12, y: 12 });
+    if (!(await descend(party, 'kiln_vault', { x: 12, y: 12 }))) {
+      await restock(party, roster);
+      continue;
+    }
     const stoker = leader.find(['old_stoker'], 20);
     if (stoker !== undefined && npc.state(stoker as EntityId) !== 'dead') {
       const end = await lead(party, stoker, true);
@@ -516,12 +536,58 @@ export async function veterans(party: Party, roster: Roster): Promise<void> {
   }
 }
 
+/** The ledge north of the last hearth: in sight of the Slag Hulk, and out of its reach. */
+const HEARTH_LEDGE: At = { x: 38, y: 10 };
+
+/** Waits up to a minute for everyone's breath, fighting off whatever comes by meanwhile. */
+async function settle(party: Party): Promise<void> {
+  const { leader } = party;
+  const end = leader.sim.world.tick + leader.sim.ticks(60_000);
+  while (!leader.sim.over && leader.sim.world.tick < end && !party.broken && !leader.dead) {
+    const attacker = party.members.map((m) => leader.attacker(m.id)).find((a) => a !== undefined);
+    if (attacker !== undefined) await lead(party, attacker);
+    else if (party.members.every((m) => m.health() >= 0.9)) return;
+    else await leader.wait(500);
+  }
+}
+
+/**
+ * The way down, for a party that turns back together when it has lost
+ * somebody. Whoever leads takes most of the blows, so on the way the others
+ * hand the leader potions. False if the party turned back.
+ */
+async function descend(party: Party, map: string, at: At): Promise<boolean> {
+  const { leader } = party;
+  const from = leader.sim.world.tick;
+  let below = false;
+  const lost = (): boolean => {
+    below ||= leader.map !== 'outpost';
+    return party.broken || (below && leader.map === 'outpost');
+  };
+  const spare = (): Agent | undefined => {
+    if (leader.count('potion') > 1 || leader.attacker() !== undefined) return undefined;
+    const most = [...party.followers].sort((a, b) => b.count('potion') - a.count('potion'))[0];
+    return most !== undefined && most.count('potion') > 3 && most.map === leader.map && near(most.at, leader.at, 4) ? most : undefined;
+  };
+  leader.turnBack = () => lost() || spare() !== undefined;
+  let there = false;
+  for (let tries = 0; tries < 12 && !there && !lost() && !leader.sim.over; tries++) {
+    there = await go(party, map, at);
+    const giver = there ? undefined : spare();
+    if (giver === undefined) continue;
+    party.hold = true;
+    await tradeWith(giver, leader, { potion: Math.floor(giver.count('potion') / 2) }, 0);
+    party.hold = false;
+  }
+  leader.turnBack = () => false;
+  leader.trace(`${there ? 'reached' : 'turned back from'} ${map} after ${Math.round((leader.sim.world.tick - from) / leader.sim.ticks(1000))}s: ${party.members.map((m) => `${m.map} ${Math.round(m.health() * 100)}% ${m.count('potion')}p`).join(', ')}`);
+  return there;
+}
+
 /** Up to the stores: everyone sells and buys potions, and blueprints go to builders. */
 async function restock(party: Party, roster: Roster): Promise<void> {
-  for (const m of party.members) {
-    await m.shop({}, [{ item: 'potion', upTo: 8 }]);
-    await offerBlueprints(m, roster);
-  }
+  await Promise.all(party.members.map((m) => m.shop({}, [{ item: 'potion', upTo: 8 }])));
+  for (const m of party.members) await offerBlueprints(m, roster);
   await Promise.all(party.members.map((m) => m.rest()));
   await party.gather(60_000);
 }

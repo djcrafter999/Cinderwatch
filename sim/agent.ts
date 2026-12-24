@@ -148,6 +148,9 @@ export class Agent {
   /** For a party's leader: false while the others lag behind, and the leader waits for them. */
   pace: () => boolean = () => true;
 
+  /** True when this player's party has given up on the trip: a walk stops there. */
+  turnBack: () => boolean = () => false;
+
   /** Set while another player trades with this one: it stands still. */
   held = false;
 
@@ -176,6 +179,7 @@ export class Agent {
     let stuck = 0;
     while (!this.sim.over && this.sim.world.tick < end) {
       if (this.dead) await this.recover();
+      if (this.turnBack()) return false;
       if (this.health() < this.fleeAt + 0.1) await this.drink();
       const here = this.map;
       const hop = here === map ? undefined : route(here, map)[0];
@@ -459,9 +463,9 @@ export class Agent {
 }
 
 const row = (y: number, from: number, to: number): At[] => Array.from({ length: to - from + 1 }, (_, i) => ({ x: from + i, y }));
-/** Where players stand to talk: outside the door, in range of the NPC. */
+/** Where players stand to talk: in range of the NPC, never in a doorway, where companions could shut them in. */
 export const WARDEN: readonly At[] = [...row(7, 13, 17), ...row(4, 13, 17), ...row(3, 13, 17), { x: 15, y: 6 }];
-export const TOBIN: readonly At[] = [...row(16, 22, 26), ...row(19, 22, 26), ...row(20, 22, 26), { x: 24, y: 17 }];
+export const TOBIN: readonly At[] = [...row(16, 22, 26), ...row(19, 22, 26), ...row(20, 22, 26)];
 export const BEACON: readonly At[] = [...row(11, 13, 17), ...row(15, 13, 17), { x: 13, y: 13 }, { x: 17, y: 13 }];
 
 /** NPCs that stand still and give materials: attacked, but never a threat. */
