@@ -26,8 +26,11 @@ export interface Hour {
   clock: number;
   night: boolean;
   storm: boolean;
-  /** `gained` is every gold piece any player got; loot is what is left after sales, quests and trades. */
-  gold: { gained: number; loot: number; sold: number; quests: number; bought: number; traded: number };
+  /**
+   * `gained` is every gold piece any player got, and loot what is left of it after sales, quests and trades.
+   * `spent` is every piece any player gave, and meals what is left of it after the shop and trades.
+   */
+  gold: { gained: number; loot: number; sold: number; quests: number; spent: number; bought: number; meals: number; traded: number };
   picked: Record<string, number>;
   sold: Record<string, number>;
   bought: Record<string, number>;
@@ -89,6 +92,7 @@ export class Ledger {
     // Gold that appears and is not a sale, a trade or a quest came from loot:
     // all gold gained is counted here, and the others are taken off in `gold()`.
     sim.onEvent(CurrencyChanged, (_i, e) => {
+      if (e.delta < 0) this.hour.gold.spent -= e.delta;
       if (e.delta <= 0) return;
       this.hour.gold.gained += e.delta;
       this.income.set(e.entity, (this.income.get(e.entity) ?? 0) + e.delta);
@@ -138,7 +142,7 @@ export class Ledger {
         clock: (8 + this.hours.length) % 24,
         night: watch.isNight(),
         storm: watch.isStorm(),
-        gold: { gained: 0, loot: 0, sold: 0, quests: 0, bought: 0, traded: 0 },
+        gold: { gained: 0, loot: 0, sold: 0, quests: 0, spent: 0, bought: 0, meals: 0, traded: 0 },
         picked: {},
         sold: {},
         bought: {},
@@ -153,9 +157,12 @@ export class Ledger {
     return this.hours[index] as Hour;
   }
 
-  /** Settles each hour's loot gold: what was gained and is not a sale, a quest or a trade. */
+  /** Settles each hour's loot (gained, and not a sale, a quest or a trade) and meals (spent, and not at the shop or in a trade). */
   settle(): void {
-    for (const h of this.hours) h.gold.loot = Math.max(0, h.gold.gained - h.gold.sold - h.gold.quests - h.gold.traded);
+    for (const h of this.hours) {
+      h.gold.loot = Math.max(0, h.gold.gained - h.gold.sold - h.gold.quests - h.gold.traded);
+      h.gold.meals = Math.max(0, h.gold.spent - h.gold.bought - h.gold.traded);
+    }
   }
 
   /** Called once a second: who is where. */
