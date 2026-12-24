@@ -103,16 +103,17 @@ export async function run(options: RunOptions) {
   for (const [n, a] of of('trader').entries()) loops.push(trader(a, roster, n));
   for (const [n, a] of of('builder').entries()) loops.push(builder(a, PLOTS[n % PLOTS.length] ?? { x: 5, y: 5 }, n));
   for (const [n, a] of of('raider').entries()) loops.push(raider(a, roster, n));
-  const parties = (members: Agent[], size: number) => {
+  const parties = (members: Agent[], size: number, restTo: number) => {
     const out: Party[] = [];
-    for (let i = 0; i < members.length; i += size) out.push(new Party(members.slice(i, i + size)));
+    for (let i = 0; i < members.length; i += size) out.push(new Party(members.slice(i, i + size), restTo));
     return out;
   };
   const parties_ = mods.use('parties');
-  for (const [kind, size] of [['new_delver', 3], ['veteran', 4]] as const)
-    for (const party of parties(of(kind), size)) {
-      // In a party nobody runs off alone: they drink late and leave only when nearly dead.
-      for (const m of party.members) m.fleeAt = 0.15;
+  // In a party nobody runs off alone: they drink late and leave only when nearly dead. Veterans know
+  // that one blow of the Hulk is a third of their health: they drink sooner, and rest between fights.
+  for (const [kind, size, fleeAt, restTo] of [['new_delver', 3, 0.15, 0], ['veteran', 4, 0.35, 0.6]] as const)
+    for (const party of parties(of(kind), size, restTo)) {
+      for (const m of party.members) m.fleeAt = fleeAt;
       for (const m of party.followers) {
         parties_.invite(party.leader.id, m.id);
         parties_.answer(m.id, party.leader.id, true);

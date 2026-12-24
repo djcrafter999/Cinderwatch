@@ -360,6 +360,10 @@ Players who have played before start with what they would have saved; the
 log counts only what happens during the day. Parties keep together: the
 leader waits for the others, they fight what the leader fights, and nobody
 leaves until nearly dead. Players who meet in a narrow place step aside.
+Veterans also play as a group that knows the way: they drink at a third of
+their health and not at the last moment, wait for each other's breath, hand
+the leader potions (who leads takes most of the blows), gather on the ledge
+before the Slag Hulk, and turn back together when they lose somebody.
 
 The `Sim` workflow plays a day every night (seed: the day of the year) and
 on demand from the Actions tab, with any seed and length. It fails when the
