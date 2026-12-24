@@ -122,5 +122,5 @@ scenario('Tobin takes materials too, for next to nothing', async (t) => {
   expect(await alice.intent('dialogue:talk', { entity: alice.find('Quartermaster Tobin')?.id })).toEqual({ ok: true });
   expect(await alice.intent('dialogue:choose', { choice: 0 })).toEqual({ ok: true }); // "Let me see."
   for (const slot of [0, 1, 2]) expect(await alice.intent('shops:sell', { slot, count: 2 })).toEqual({ ok: true });
-  expect(inventory.currency(id)).toBe(10); // 1 each for timber and stone, 3 for scrap
+  expect(inventory.currency(id)).toBe(12); // 1 for timber, 2 for stone, 3 for scrap
 });
