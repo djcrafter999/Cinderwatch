@@ -408,14 +408,15 @@ before the Slag Hulk, and turn back together when they lose somebody.
 Whoever is badly hurt in the outpost buys stew if a potion's worth of gold is
 left; traders, raiders and parties buy a supper before they go out again.
 
-The `Sim` workflow plays a day every night (seed: the day of the year) and
-on demand from the Actions tab, with any seed and length. It fails when the
-economy misses a target, and keeps the log as an artifact and in the run's
-summary. Pull requests do not wait for it.
+The `Sim` workflow plays 32 days every night (`node sim/nightly.ts --check`),
+each night with 32 new seeds, and judges them together. It also runs on demand
+from the Actions tab, with any seed, number of days and length. Its summary
+shows how many days met each target and every day's numbers; each day's log is
+in the artifact. Pull requests do not wait for it.
 
 ### Targets
 
-A sim day should meet these (`sim/targets.ts`; `--check` fails a run that misses one):
+A sim day should meet these (`sim/targets.ts`):
 
 | Target | Wanted |
 |--------|--------|
@@ -423,6 +424,13 @@ A sim day should meet these (`sim/targets.ts`; `--check` fails a run that misses
 | Slag Hulk | The veteran party beats it at least once a day |
 | Gatherer income | 50% to 80% of what a new delver earns |
 | PvP | 3 to 10 players killed by players a day, in the outer waste |
+
+One day's luck moves every number, so a missed day says little. The nightly sim
+fails when any target is met on fewer than 19 of its 32 days, when a bot
+crashes, or when a day does not finish. `node sim/run.ts --check` judges its
+one day alone. Estimated from 160 days, a night fails by chance about once in
+40. Before the bots' play was mended in pull request 71, 98 nights in 100 would
+have failed (64 days). A night takes 13 to 19 minutes on GitHub.
 
 The log, per game hour (100 real seconds): gold created (loot, sales,
 quests) and destroyed (the shop, meals), gold moved between players, items picked

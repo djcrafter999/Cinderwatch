@@ -43,3 +43,30 @@ export function checkTargets(r: Day): TargetResult[] {
     { name: 'Players killed by players', wanted: '3 to 10 a day', now: String(pvp), ok: pvp >= 3 && pvp <= 10 },
   ];
 }
+
+/**
+ * One day's luck moves every target, so a night plays several days and judges
+ * them together: each target must be met on at least this share of the days.
+ * The nightly sim plays 32 days, so 19 must meet it. Measured:
+ * healthy, the weakest target is met on 3 days of 4 (160 days); before PR 71,
+ * on fewer than half (64 days). With one day, that day must meet all four.
+ */
+export const DAYS_MET = 19 / 32;
+
+export interface NightResult {
+  readonly name: string;
+  readonly wanted: string;
+  /** Days that met the target, and how many must. */
+  readonly met: number;
+  readonly needed: number;
+  readonly ok: boolean;
+}
+
+/** Judges several days together. */
+export function judgeNight(days: readonly Pick<Report, 'targets'>[]): NightResult[] {
+  const needed = Math.ceil(days.length * DAYS_MET);
+  return (days[0]?.targets ?? []).map(({ name, wanted }, i) => {
+    const met = days.filter((d) => d.targets[i]?.ok === true).length;
+    return { name, wanted, met, needed, ok: met >= needed };
+  });
+}

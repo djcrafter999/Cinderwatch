@@ -1,7 +1,9 @@
 import type {} from '@flagstone-engine/combat/shared';
 import { scenario } from '@flagstone-engine/testkit';
-import { expect } from 'vitest';
+import { expect, test } from 'vitest';
 import { near, Sim, TOBIN } from '../sim/agent.ts';
+import { type Day, verdict } from '../sim/nightly.ts';
+import type { Report } from '../sim/report.ts';
 import { run } from '../sim/run.ts';
 import { game, idOf } from './balance.ts';
 
@@ -108,4 +110,41 @@ scenario("a crowd of shoppers never shuts anybody in at the stores' doorway", as
   expect(TOBIN.filter((p) => !near(p, tobin, 2)).map(key), 'places too far to talk').toEqual([]);
   expect(TOBIN.map(key).filter((p) => !crowded.has(p)), 'places nobody can walk to').toEqual([]);
   expect([...reach(new Set())].filter((p) => !crowded.has(p)), 'tiles the crowd shuts in').toEqual([]);
+});
+
+/** A night of made-up days: how many of them met each of two targets. */
+const night = (count: number, metA: number, metB: number): Day[] =>
+  Array.from({ length: count }, (_, i) => ({
+    seed: 100 + i,
+    report: {
+      errors: [] as string[],
+      targets: [
+        { name: 'A', wanted: 'a', now: String(i), ok: i < metA },
+        { name: 'B', wanted: 'b', now: String(i), ok: i >= count - metB },
+      ],
+    } as unknown as Report,
+  }));
+
+test('a night passes when every target is met on 19 of 32 days, whichever days they are', () => {
+  expect(verdict(night(32, 32, 32)).ok).toBe(true);
+  expect(verdict(night(32, 19, 19)).ok).toBe(true);
+  expect(verdict(night(32, 18, 32)).ok).toBe(false);
+  const failed = verdict(night(32, 32, 18));
+  expect(failed.ok).toBe(false);
+  expect(failed.text).toContain('| A | a | 32 of 32 | 19 | met |');
+  expect(failed.text).toContain('| B | b | 18 of 32 | 19 | **missed** |');
+  // One day alone must meet them all.
+  expect(verdict(night(1, 1, 1)).ok).toBe(true);
+  expect(verdict(night(1, 1, 0)).ok).toBe(false);
+});
+
+test('a night fails when a bot crashed, or a day did not finish, however good the other days are', () => {
+  const crashed = night(32, 32, 32);
+  crashed[3]?.report?.errors.push('loop 2: boom');
+  expect(verdict(crashed).ok).toBe(false);
+  expect(verdict(crashed).text).toContain('seed 103: loop 2: boom');
+  const unfinished = [...night(31, 31, 31), { seed: 131, failure: 'killed' }];
+  expect(verdict(unfinished).ok).toBe(false);
+  expect(verdict(unfinished).text).toContain('seed 131: killed');
+  expect(verdict([]).ok).toBe(false);
 });
