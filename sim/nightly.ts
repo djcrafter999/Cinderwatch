@@ -11,7 +11,7 @@ import { judgeNight } from './targets.ts';
  * process per processor, judged together (`judgeNight` in sim/targets.ts).
  * Each day's log goes to <out>/seed-<n>/, the verdict to <out>/nightly.md.
  *
- *   node sim/nightly.ts [--seed 1] [--days 24] [--minutes 40] [--out data/sim] [--check]
+ *   node sim/nightly.ts [--seed 1] [--days 32] [--minutes 40] [--out data/sim] [--check]
  *
  * --seed is the first day's; the others follow it.
  */
@@ -69,7 +69,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { values } = parseArgs({
     options: {
       seed: { type: 'string', default: '1' },
-      days: { type: 'string', default: '24' },
+      days: { type: 'string', default: '32' },
       minutes: { type: 'string', default: '40' },
       out: { type: 'string', default: 'data/sim' },
       check: { type: 'boolean', default: false },

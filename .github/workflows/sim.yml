@@ -1,4 +1,4 @@
-# The nightly sim (docs/design.md, "The full sim"): 26 bots play 24 game days,
+# The nightly sim (docs/design.md, "The full sim"): 26 bots play 32 game days,
 # each with its own seed, and the days are judged together. Nightly and on
 # demand, so pull requests do not wait on it. It fails when a target
 # (sim/targets.ts) is met on too few of the days; the logs are the artifact.
@@ -10,13 +10,13 @@ on:
   workflow_dispatch:
     inputs:
       seed:
-        description: Seed of the first day (each night has 24 new ones)
+        description: Seed of the first day (each night has 32 new ones)
         required: false
         default: ''
       days:
         description: Days to play (1 judges one day alone)
         required: false
-        default: '24'
+        default: '32'
       minutes:
         description: Real minutes per day (40 is one game day)
         required: false
@@ -36,9 +36,9 @@ jobs:
       - name: Play the days
         env:
           SEED: ${{ inputs.seed }}
-          DAYS: ${{ inputs.days || '24' }}
+          DAYS: ${{ inputs.days || '32' }}
           MINUTES: ${{ inputs.minutes || '40' }}
-        run: node sim/nightly.ts --seed "${SEED:-$(( $(date +%s) / 86400 * 24 ))}" --days "$DAYS" --minutes "$MINUTES" --out data/sim --check
+        run: node sim/nightly.ts --seed "${SEED:-$(( $(date +%s) / 86400 * 32 ))}" --days "$DAYS" --minutes "$MINUTES" --out data/sim --check
       - name: Verdict in the summary
         if: always()
         run: cat data/sim/nightly.md >> "$GITHUB_STEP_SUMMARY" || true
