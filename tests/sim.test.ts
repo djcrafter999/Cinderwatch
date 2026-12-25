@@ -1,7 +1,7 @@
 import type {} from '@flagstone-engine/combat/shared';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect, test } from 'vitest';
-import { Sim } from '../sim/agent.ts';
+import { near, Sim, TOBIN } from '../sim/agent.ts';
 import { type Day, verdict } from '../sim/nightly.ts';
 import type { Report } from '../sim/report.ts';
 import { run } from '../sim/run.ts';
@@ -81,6 +81,35 @@ scenario('a player killed by another stays out of the outer waste for a while, l
   expect(sim.wary(idOf(alice))).toBe(true);
   await world.advance({ seconds: 240 });
   expect(sim.wary(idOf(alice))).toBe(false);
+});
+
+scenario("a crowd of shoppers never shuts anybody in at the stores' doorway", async (t) => {
+  const world = await t.startGame(game, { seed: 3 });
+  const bot = await world.bot('alice');
+  const instance = world.server.world.instanceOf(idOf(bot));
+  const start = { x: bot.self().x, y: bot.self().y };
+  const key = (at: { x: number; y: number }) => `${at.x},${at.y}`;
+  /** Every tile a player can walk to while others stand on the `taken` ones (which count as reached, not as a way through). */
+  const reach = (taken: ReadonlySet<string>): Set<string> => {
+    const seen = new Set([key(start)]);
+    const queue = [start];
+    for (let at = queue.shift(); at !== undefined; at = queue.shift()) {
+      if (taken.has(key(at))) continue;
+      for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]] as const) {
+        const next = { x: at.x + dx, y: at.y + dy };
+        if (seen.has(key(next)) || instance?.isFree(next.x, next.y, 0, idOf(bot)) !== true) continue;
+        seen.add(key(next));
+        queue.push(next);
+      }
+    }
+    return seen;
+  };
+  const tobin = bot.find('Quartermaster Tobin');
+  if (tobin === undefined) throw new Error('no Tobin');
+  const crowded = reach(new Set(TOBIN.map(key)));
+  expect(TOBIN.filter((p) => !near(p, tobin, 2)).map(key), 'places too far to talk').toEqual([]);
+  expect(TOBIN.map(key).filter((p) => !crowded.has(p)), 'places nobody can walk to').toEqual([]);
+  expect([...reach(new Set())].filter((p) => !crowded.has(p)), 'tiles the crowd shuts in').toEqual([]);
 });
 
 /** A night of made-up days: how many of them met each of two targets. */

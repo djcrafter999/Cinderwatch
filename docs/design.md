@@ -33,7 +33,6 @@ back salvage, and keep the town's beacon fed.
 | `frontier` | The frontier, down the trail south from the waste strip: twelve plots to claim along the trails, wild ash south of them |
 | `outer_waste` | The outer waste, at the south end of the frontier trail: a safe trail head, then open ash, slag pools and two sunken works full of scrap. Players fight players here |
 | `ash_warren` | The Ash-Warren, through the tunnel mouth east of the gate. Going in: the crossways, ash-rat nests north and south, the ember gallery east, and the brood den north of that. The passages from the mouth to the gallery are four tiles wide, so parties going both ways get past each other |
-
 | `sunken_works` | Floor 2, the Sunken Works: halls somebody built long before the outpost, behind the brood den. The pillar hall, then two ways round to the shaft hall: east through the furnace room or south over the cistern walk. The bunks to the west are a dead end |
 | `ember_deep` | Floor 3, the Ember Deep: caverns over the fire. A river of slag with a narrow crossing (north) and a wide one (south); each leads over a ledge to the last hearth. The way down is behind the Slag Hulk |
 | `kiln_vault` | The Kiln Vault, under the last hearth: an anteroom to gather in, then the kiln hall, with four pillars round the Old Stoker. Every party has a copy of its own |
