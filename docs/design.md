@@ -113,7 +113,7 @@ party shares his 1500 XP and owns what he drops together, also the members who
 never hit him.
 
 He fights like any enemy, but his three moves decide it. Each marks its tiles
-before it lands, yellow and then red, and he stands still meanwhile:
+before it lands, yellow and then red with a white cross on each, and he stands still meanwhile:
 
 | Move | Warning | Where | What to do |
 |------|---------|-------|------------|
