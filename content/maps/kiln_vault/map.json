@@ -13,6 +13,7 @@
   "properties": {
     "lighting": {
       "ambient": "#3a2f2a"
-    }
+    },
+    "music": "cinderwatch:music_kiln_vault"
   }
 }

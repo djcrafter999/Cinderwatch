@@ -474,6 +474,22 @@ everything, music, effects and ambient sound, and the browser remembers them.
 
 "Everyone" means on every map, like the chat line that comes with it.
 
+### Music
+
+One theme of 16 bars, written in `sound-scripts/music.mjs` and played another
+way on each map. It loops, and fades over when a player changes maps. The key
+is D, the note of the watchtower's horn.
+
+| Map | Music |
+|-----|-------|
+| `outpost` | A lute and quiet strings: home, if a worn one |
+| `frontier` | The theme in major on a pipe, a little faster |
+| `outer_waste` | Wind, a low drone and the theme's notes far apart |
+| `ash_warren` | A careful piano over a slow heartbeat |
+| `sunken_works` | A broken music box, with machinery ticking |
+| `ember_deep` | Slow, low brass over the fire's rumble |
+| `kiln_vault` | The fight: drums, driving strings and brass |
+
 ## Open questions
 
 - None yet.

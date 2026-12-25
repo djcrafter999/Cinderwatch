@@ -26,6 +26,15 @@ test('every sound has its files, and every file is used', () => {
   expect(used.toSorted()).toEqual(readdirSync(folder).filter((f) => f.endsWith('.ogg')).toSorted());
 });
 
+test('every map has music of its own, on the music slider', () => {
+  const maps = fileURLToPath(new URL('../content/maps/', import.meta.url));
+  for (const map of readdirSync(maps)) {
+    const { properties } = JSON.parse(readFileSync(`${maps}${map}/map.json`, 'utf8')) as { properties?: { music?: string } };
+    expect(properties?.music, map).toBe(`cinderwatch:music_${map}`);
+    expect(defs.get(`music_${map}`), map).toMatchObject({ channel: 'music', positional: false });
+  }
+});
+
 type World = Awaited<ReturnType<Parameters<Parameters<typeof scenario>[1]>[0]['startGame']>>;
 type Bot = Awaited<ReturnType<World['bot']>>;
 

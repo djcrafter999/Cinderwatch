@@ -10,6 +10,7 @@
     }
   ],
   "properties": {
+    "music": "cinderwatch:music_outpost",
     "weather": {
       "kinds": [
         {

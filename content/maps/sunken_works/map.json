@@ -12,6 +12,7 @@
   "properties": {
     "lighting": {
       "ambient": "#12151a"
-    }
+    },
+    "music": "cinderwatch:music_sunken_works"
   }
 }

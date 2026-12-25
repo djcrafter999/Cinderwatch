@@ -61,6 +61,7 @@ function buildOutpost(b: MapBuilder): void {
   const map = b.newMap('outpost', { width: 38, height: 26, tilesets: ['cinderwatch:ash'], layers });
   map.props({
     properties: {
+      music: 'cinderwatch:music_outpost',
       weather: {
         kinds: [
           { id: 'clear', weight: 7 },
@@ -133,7 +134,7 @@ function buildOutpost(b: MapBuilder): void {
  */
 function buildFrontier(b: MapBuilder): void {
   const map = b.newMap('frontier', { width: 60, height: 42, tilesets: ['cinderwatch:ash'], layers });
-  map.props({ persistence: { tiles: true, entities: true } });
+  map.props({ persistence: { tiles: true, entities: true }, properties: { music: 'cinderwatch:music_frontier' } });
   map.fill(DEEP_ASH);
   // Where the wind has scoured the ash thin: easier going, and where the trees stood.
   for (const [x, y, w, h] of [[2, 32, 13, 8], [17, 33, 11, 7], [33, 32, 12, 8], [47, 33, 11, 7], [13, 1, 10, 3], [40, 1, 12, 3], [24, 15, 5, 4], [32, 25, 3, 5]] as const)
@@ -167,7 +168,7 @@ function buildFrontier(b: MapBuilder): void {
 
 function buildWarren(b: MapBuilder): void {
   const map = b.newMap('ash_warren', { width: 42, height: 32, tilesets: ['cinderwatch:ash'], layers });
-  map.props({ properties: { lighting: { ambient: '#1d1720' } } }); // always dark
+  map.props({ properties: { lighting: { ambient: '#1d1720' }, music: 'cinderwatch:music_ash_warren' } }); // always dark
   map.fill(ROCK).scatter(EMBER_VEIN, { count: 60, seed: 11, onTile: ROCK });
 
   /** A chamber with its corners left as rock, so it looks dug and not built. */
@@ -209,7 +210,7 @@ function buildWarren(b: MapBuilder): void {
 /** Floor 2: halls somebody built here long before the outpost. Two ways round to the shaft. */
 function buildWorks(b: MapBuilder): void {
   const map = b.newMap('sunken_works', { width: 48, height: 34, tilesets: ['cinderwatch:ash'], layers });
-  map.props({ properties: { lighting: { ambient: '#12151a' } } });
+  map.props({ properties: { lighting: { ambient: '#12151a' }, music: 'cinderwatch:music_sunken_works' } });
   map.fill(ROCK).scatter(EMBER_VEIN, { count: 14, seed: 21, onTile: ROCK });
   const hall = (x: number, y: number, w: number, h: number): void => {
     map.room(x, y, w, h, { floor: WORKS_FLOOR, wall: WORKS_WALL });
@@ -258,7 +259,7 @@ function buildWorks(b: MapBuilder): void {
 /** Floor 3: caverns over the fire. A river of slag splits the first; two crossings, and two roads to the last. */
 function buildDeep(b: MapBuilder): void {
   const map = b.newMap('ember_deep', { width: 46, height: 36, tilesets: ['cinderwatch:ash'], layers });
-  map.props({ properties: { lighting: { ambient: '#150d10' }, weather: 'cinderwatch:ember_haze' } });
+  map.props({ properties: { lighting: { ambient: '#150d10' }, weather: 'cinderwatch:ember_haze', music: 'cinderwatch:music_ember_deep' } });
   map.fill(DEEP_ROCK);
   const cavern = (x: number, y: number, w: number, h: number): void => {
     map.rect(x + 2, y, w - 4, h, DEEP_FLOOR).rect(x + 1, y + 1, w - 2, h - 2, DEEP_FLOOR).rect(x, y + 2, w, h - 4, DEEP_FLOOR);
@@ -309,6 +310,7 @@ function buildDeep(b: MapBuilder): void {
  */
 function buildWaste(b: MapBuilder): void {
   const map = b.newMap('outer_waste', { width: 56, height: 40, tilesets: ['cinderwatch:ash'], layers });
+  map.props({ properties: { music: 'cinderwatch:music_outer_waste' } });
   map.fill(DEEP_ASH);
   for (const [x, y, w, h] of [[22, 0, 13, 6], [4, 8, 14, 9], [36, 9, 15, 8], [18, 20, 18, 9], [3, 29, 15, 9], [40, 28, 13, 10]] as const)
     map.rect(x + 1, y, w - 2, h, ASH).rect(x, y + 1, w, h - 2, ASH);
@@ -346,7 +348,7 @@ function buildWaste(b: MapBuilder): void {
 
 function buildVault(b: MapBuilder): void {
   const map = b.newMap('kiln_vault', { width: 34, height: 25, tilesets: ['cinderwatch:ash'], layers });
-  map.props({ instancePolicy: 'perParty', properties: { lighting: { ambient: '#3a2f2a' } } });
+  map.props({ instancePolicy: 'perParty', properties: { lighting: { ambient: '#3a2f2a' }, music: 'cinderwatch:music_kiln_vault' } });
   map.fill(ROCK).scatter(EMBER_VEIN, { count: 10, seed: 41, onTile: ROCK });
   map.room(2, 8, 9, 9, { floor: WORKS_FLOOR, wall: WORKS_WALL }); // the anteroom
   map.room(13, 4, 19, 17, { floor: WORKS_FLOOR, wall: WORKS_WALL }); // the kiln hall
