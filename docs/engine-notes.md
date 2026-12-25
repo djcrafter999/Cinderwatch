@@ -42,6 +42,19 @@ check each entry against the new version. Last checked on engine 1.3.0, on
   measure them again over 32 seeds when it is fixed.
 - **Issue here:** #68.
 
+### A double click in a conversation also answers the next question
+
+- **Problem:** a double click on an answer or on "Continue" also picks the
+  answer with the same number in the next step. Confirmed by flagstone-engine,
+  and seen here on 1.3.0 in a scenario test and in the browser. At worst, a
+  player who feeds the beacon their last ember shard also feeds it a cinder
+  heart they were keeping for the warden. Handing in the rat tails can also
+  accept the next quest. No conversation charges gold twice. #69 has the full
+  list.
+- **Stand-in:** none. The fix comes with the engine upgrade round that brings
+  it, after 1.4.0, with no date yet.
+- **Issue here:** #69.
+
 ### Capture scripts can't press a button in a panel
 
 - **Problem:** a `flagstone capture` script can read a panel's text but not
