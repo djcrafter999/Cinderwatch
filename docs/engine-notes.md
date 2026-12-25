@@ -10,24 +10,30 @@ check each entry against the new version. Last checked on engine 1.3.0, on
 ### Bots get stuck when others are in their way
 
 - **Problem:** with 26 bots in the full sim, a walk to a tile often stops
-  because another walker is in the way, and asking again does not get past.
-  Most of it is in the Ash-Warren. Nobody has traced yet how much of this is
-  the engine's and how much is plain crowding, so there is no engine issue
-  for it.
+  because somebody stands in a tunnel or doorway one tile wide, and asking
+  again does not get past.
+- **Cause: crowding, not an engine bug.** Traced on 2026-12-25: in 356 of the
+  366 stuck walks without the stand-in, no free way to the goal existed at
+  that moment. The other 10 are too few to matter; some had only a long
+  detour, which the engine does not search for on purpose. So an engine
+  update alone is not likely to end the need for the stand-in.
 - **Stand-in:** the step-aside code in `travel()` in `sim/agent.ts`: a bot
   that has not moved for a while steps to a free tile next to it, waits a
   moment and tries again. Only the sim uses it; players are not affected.
 - **Still needed on 1.3.0.** Times a bot was stuck for 15 seconds or more
   (`is stuck on` lines with `SIM_TRACE=all`), over one sim day each on seeds
-  1 to 4, counted on 2026-12-24 with the wider Warren of #65:
+  1 to 4:
 
-  | Engine | With step-aside | Without |
-  |--------|-----------------|---------|
-  | 1.2.1 | 0 + 1 + 7 + 0 = 8 | 127 + 105 + 47 + 88 = 367 |
-  | 1.3.0 | 0 + 1 + 11 + 1 = 13 | 98 + 115 + 43 + 26 = 282 |
+  | Counted | Engine | With step-aside | Without |
+  |---------|--------|-----------------|---------|
+  | 2026-12-24 | 1.2.1 | 0 + 1 + 7 + 0 = 8 | 127 + 105 + 47 + 88 = 367 |
+  | 2026-12-24 | 1.3.0 | 0 + 1 + 11 + 1 = 13 | 98 + 115 + 43 + 26 = 282 |
+  | 2026-12-25, new bots of #71 | 1.3.0 | 3 + 10 + 58 + 2 = 73 | 21 + 82 + 201 + 62 = 366 |
 
-  Without it, most are still in the Ash-Warren (203 of 282 on 1.3.0), now
-  between the ember gallery and the brood den (x 34 to 40, y 7 to 11).
+  Without it, most are in the Ash-Warren (255 of 366), above all in the
+  tunnel to the brood den (x 36 to 40, y 6 to 12). With it, 63 of the 73 are
+  at the stores' doorway in the outpost, which is a mistake in the bots
+  (#72).
 - **Remove it when** the count without it is about as low as with it.
 - **Issue here:** #62.
 
