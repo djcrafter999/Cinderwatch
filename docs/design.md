@@ -429,9 +429,9 @@ A sim day should meet these (`sim/targets.ts`):
 One day's luck moves every number, so a missed day says little. The nightly sim
 fails when any target is met on fewer than 19 of its 32 days, when a bot
 crashes, or when a day does not finish. `node sim/run.ts --check` judges its
-one day alone. By the days measured (seeds 1 to 64), that fails about one night
-in 100 by chance. Before the bots' play was mended in pull request 71, it would
-have failed 96 nights in 100 (seeds 1 to 32).
+one day alone. Estimated from 120 days, a night fails by chance about once in
+90. Before the bots' play was mended in pull request 71, 98 nights in 100 would
+have failed (64 days). A night takes 13 to 17 minutes on GitHub.
 
 The log, per game hour (100 real seconds): gold created (loot, sales,
 quests) and destroyed (the shop, meals), gold moved between players, items picked
