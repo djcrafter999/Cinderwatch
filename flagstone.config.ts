@@ -1,3 +1,4 @@
+import { audio } from '@flagstone-engine/audio';
 import { kitRpg } from '@flagstone-engine/kit-rpg';
 import { lighting } from '@flagstone-engine/lighting';
 import { defineGame } from '@flagstone-engine/schema';
@@ -43,6 +44,7 @@ export default defineGame({
       },
     ],
     [weather, { fadeMs: 6000 }],
+    [audio, {}],
     [bossfight, {}],
     [nightwatch, { sameSky: ['cinderwatch:frontier', 'cinderwatch:outer_waste'] }],
     [salvage, {}],

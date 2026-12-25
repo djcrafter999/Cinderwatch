@@ -43,6 +43,18 @@ export const NightwatchConfigSchema = z.strictObject({
     })
     .prefault({})
     .describe('The beacon: its fuel sets how far its light reaches.'),
+  sounds: z
+    .strictObject({
+      nightfall: z.string().default('cinderwatch:nightfall').describe('Everyone hears it when the Shades come out.'),
+      stalkers: z.string().default('cinderwatch:stalkers').describe('Everyone hears it when a storm at night brings the stalkers.'),
+      lightBack: z.string().default('cinderwatch:light_back').describe('Everyone hears it when the dark is over.'),
+      beaconLow: z.string().default('cinderwatch:beacon_low').describe('Everyone hears it when the beacon gets low.'),
+      beaconFed: z.string().default('cinderwatch:beacon_fed').describe('Heard round the beacon when fuel goes on it.'),
+      beaconFire: z.string().default('cinderwatch:beacon_fire').describe('The fire itself, heard near the beacon.'),
+      beaconFireMs: z.number().int().min(500).default(4400).describe('Time from one clip of the fire to the next.'),
+    })
+    .prefault({})
+    .describe('Sounds (content/sounds) that go with all this, when the audio module is enabled.'),
 });
 export type NightwatchConfig = z.output<typeof NightwatchConfigSchema>;
 
@@ -61,7 +73,7 @@ export const nightwatchModule = defineModule({
   id: 'nightwatch',
   version: '0.1.0',
   dependsOn: ['lighting', 'weather', 'npc', 'inventory', 'dialogue'],
-  optionalDependsOn: ['chat'],
+  optionalDependsOn: ['chat', 'audio'],
   configSchema: NightwatchConfigSchema,
   entityTypes: { night_spawner: NightSpawnerSchema },
 });

@@ -1,0 +1,13 @@
+{
+  "file": "rake_coals.ogg",
+  "range": 20,
+  "on": [
+    {
+      "event": "skills:used",
+      "at": "caster",
+      "when": {
+        "skill": "cinderwatch:rake_the_coals"
+      }
+    }
+  ]
+}

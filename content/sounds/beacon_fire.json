@@ -1,0 +1,9 @@
+{
+  "files": [
+    "beacon_fire_1.ogg",
+    "beacon_fire_2.ogg",
+    "beacon_fire_3.ogg"
+  ],
+  "range": 9,
+  "channel": "ambient"
+}

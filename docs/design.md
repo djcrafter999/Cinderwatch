@@ -433,7 +433,7 @@ and fought by the number of players in them, and where each role ended.
 ## Modules
 
 The RPG kit (`kitRpg()` in `flagstone.config.ts`), `lighting`,
-`weather`, the kit's `pvp` set per map (off in the outpost and on the
+`weather`, `audio`, the kit's `pvp` set per map (off in the outpost and on the
 frontier, on in the outer waste, duels elsewhere), and the game's own `nightwatch` (`modules/nightwatch`): night,
 storms, lanterns, the beacon and the shadow creatures; `salvage`
 (`modules/salvage`): what dying costs; `bossfight` (`modules/bossfight`):
@@ -445,6 +445,34 @@ Firebolt (see Skills).
 
 Original pixel art, drawn by `art-scripts/ash.mjs`: edit the script and run
 `node art-scripts/ash.mjs` again.
+
+## Sound
+
+Original, made in code by `sound-scripts/`: edit a script and run
+`sh sound-scripts/build.sh`. The settings are in `content/sounds/`. Every
+sound goes with something players can already see or read, so nobody misses
+anything with the sound off. The Sound window (`O`) has a slider each for
+everything, music, effects and ambient sound, and the browser remembers them.
+
+| Sound | When | Who hears it |
+|-------|------|--------------|
+| `hit` | A blow lands, also an axe on a tree or rubble (3 variations) | Nearby |
+| `sear` | A skill, a spat gland, burning or poison hurts somebody | Nearby |
+| `fall` | Somebody or something dies or gives way | Nearby |
+| `firebolt`, `frost_nova`, `venom_strike` | The three skills | Nearby |
+| `ignite` | Somebody starts to burn | Nearby |
+| `stoker_warning` | The Old Stoker marks tiles for Rake the Coals or Slag Throw | His hall |
+| `backdraft_warning` | The kilns breathe in, as long as the Backdraft is marked: hide | His hall |
+| `rake_coals`, `slag_burst`, `backdraft` | His three moves land | His hall |
+| `beacon_fire` | The beacon burns (3 clips that overlap) | Within 9 tiles |
+| `beacon_fed` | Fuel goes on the beacon | Within 20 tiles |
+| `beacon_low` | The beacon falls below 34%: a small bell, twice | Everyone |
+| `nightfall` | The Shades come out, at night or in a storm by day: a horn, two long notes | Everyone |
+| `stalkers` | A storm at night: the horn, three short blasts and a long one | Everyone |
+| `light_back` | The dark is over: rising bells | Everyone |
+| `ash_rain` | While ash rain falls (loop) | On the maps where it falls |
+
+"Everyone" means on every map, like the chat line that comes with it.
 
 ## Open questions
 

@@ -1,0 +1,11 @@
+{
+  "file": "fall.ogg",
+  "pitchSpread": 0.1,
+  "volume": 0.9,
+  "on": [
+    {
+      "event": "combat:died",
+      "at": "."
+    }
+  ]
+}

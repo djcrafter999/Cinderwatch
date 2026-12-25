@@ -1,0 +1,14 @@
+{
+  "file": "firebolt.ogg",
+  "pitchSpread": 0.08,
+  "volume": 0.8,
+  "on": [
+    {
+      "event": "skills:used",
+      "at": "caster",
+      "when": {
+        "skill": "cinderwatch:firebolt"
+      }
+    }
+  ]
+}

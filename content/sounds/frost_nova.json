@@ -1,0 +1,14 @@
+{
+  "file": "frost_nova.ogg",
+  "pitchSpread": 0.04,
+  "volume": 0.8,
+  "on": [
+    {
+      "event": "skills:used",
+      "at": "caster",
+      "when": {
+        "skill": "cinderwatch:frost_nova"
+      }
+    }
+  ]
+}

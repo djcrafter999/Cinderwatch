@@ -1,0 +1,13 @@
+{
+  "file": "ignite.ogg",
+  "pitchSpread": 0.1,
+  "volume": 0.7,
+  "on": [
+    {
+      "event": "skills:statusApplied",
+      "when": {
+        "status": "cinderwatch:burning"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "file": "sear.ogg",
+  "pitchSpread": 0.15,
+  "volume": 0.6,
+  "on": [
+    {
+      "event": "combat:hit",
+      "at": "target",
+      "when": {
+        "ranged": true
+      }
+    }
+  ]
+}

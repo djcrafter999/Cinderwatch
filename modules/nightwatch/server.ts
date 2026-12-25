@@ -1,4 +1,5 @@
 import { minutesOf } from '@flagstone-engine/lighting/shared';
+import type {} from '@flagstone-engine/audio/server';
 import type {} from '@flagstone-engine/chat/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import type {} from '@flagstone-engine/dialogue/shared';
@@ -38,6 +39,11 @@ export const nightwatch = defineServer(nightwatchModule, (ctx): NightwatchApi =>
   const say = (text: string): void => {
     if (ctx.has('chat')) ctx.use('chat').system(text, 'all');
   };
+  /** Sounds from `content/sounds/`; without an entity, everyone hears it, on every map. */
+  const sound = (id: string, at: EntityId | null = null): void => {
+    if (ctx.has('audio')) ctx.use('audio').play(id, at);
+  };
+  const { sounds } = config;
 
   const { beacon } = config;
   const saved = ctx.store.get('fuel');
@@ -46,7 +52,6 @@ export const nightwatch = defineServer(nightwatchModule, (ctx): NightwatchApi =>
     fuel = Math.min(1, Math.max(0, amount));
     ctx.store.set('fuel', fuel);
   };
-  const addFuel = (amount: number): void => setFuel(fuel + amount);
   const fuelOf = (item: string): number => beacon.fuel[item] ?? 0;
   /** In half tiles, so the light changes in steps and not every second. */
   const beaconRadius = (): number => {
@@ -55,6 +60,10 @@ export const nightwatch = defineServer(nightwatchModule, (ctx): NightwatchApi =>
   };
 
   let lit: { entity: EntityId; radius: number } | null = null;
+  const addFuel = (amount: number): void => {
+    setFuel(fuel + amount);
+    if (amount > 0 && lit !== null) sound(sounds.beaconFed, lit.entity);
+  };
   let beaconAt: { x: number; y: number } | null = null;
   let warned = fuel < beacon.low;
   /** Once a second: burns, lights the beacon and warns when it gets low. */
@@ -70,7 +79,10 @@ export const nightwatch = defineServer(nightwatchModule, (ctx): NightwatchApi =>
       lit = { entity, radius };
     }
     const low = fuel < beacon.low;
-    if (low && !warned) say('The beacon is burning low. Feed it, or the Shades will come inside the walls.');
+    if (low && !warned) {
+      say('The beacon is burning low. Feed it, or the Shades will come inside the walls.');
+      sound(sounds.beaconLow);
+    }
     warned = low;
   };
 
@@ -173,10 +185,16 @@ export const nightwatch = defineServer(nightwatchModule, (ctx): NightwatchApi =>
         for (const map of config.sameSky) if (weather.current(map) !== sky) weather.set(sky, map);
         const nowDark = active('either');
         const nowWorst = active('both');
-        if (nowWorst && !worst) say('A storm in the dark. Ash Stalkers are coming: everyone to the gate!');
-        else if (nowDark && !dark)
+        if (nowWorst && !worst) {
+          say('A storm in the dark. Ash Stalkers are coming: everyone to the gate!');
+          sound(sounds.stalkers);
+        } else if (nowDark && !dark) {
           say(isNight() ? 'Night falls. Shades gather outside the walls.' : 'Ash rolls in, and there are Shades in it.');
-        else if (!nowDark && dark) say('The light is back, and the Shades come apart.');
+          sound(sounds.nightfall);
+        } else if (!nowDark && dark) {
+          say('The light is back, and the Shades come apart.');
+          sound(sounds.lightBack);
+        }
         dark = nowDark;
         worst = nowWorst;
       }
