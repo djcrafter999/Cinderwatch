@@ -92,6 +92,7 @@ the walls. Feeding it drives them out again.
   while somebody is online. A new world starts at 60%.
 - Players feed it by talking to it: an ember shard gives 5%, a cinder heart
   40%. Finishing Feed the Beacon burns what the warden was given (55%).
+  Chat tells whoever feeds it how full it is.
 - Chat warns everyone when it falls below 34%.
 
 ## Dying
@@ -113,7 +114,7 @@ party shares his 1500 XP and owns what he drops together, also the members who
 never hit him.
 
 He fights like any enemy, but his three moves decide it. Each marks its tiles
-before it lands, yellow and then red, and he stands still meanwhile:
+before it lands, yellow and then red with a white cross on each, and he stands still meanwhile:
 
 | Move | Warning | Where | What to do |
 |------|---------|-------|------------|

@@ -1,5 +1,5 @@
 {
   "name": "Ash Fog",
-  "fog": { "color": "#8f8782", "alpha": 0.6, "drift": 0.25 },
+  "fog": { "color": "#8f8782", "alpha": 0.45, "drift": 0.25 },
   "ambient": "#b0aaa6"
 }

@@ -2,7 +2,8 @@
 
 Special moves for bosses that players can see coming: the tiles a move will
 hit light up, the boss stands still, and then the move lands on whoever is
-still there. Needs the stats, combat, npc and skills modules. With the chat
+still there. The tiles are yellow, and for the last 0.6 seconds red with a white
+cross on each, so the change does not depend on colour. Needs the stats, combat, npc and skills modules. With the chat
 module, a move can shout a line to everyone in the fight.
 
 ```ts

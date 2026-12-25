@@ -58,8 +58,9 @@ check each entry against the new version. Last checked on engine 1.3.0, on
   heart they were keeping for the warden. Handing in the rat tails can also
   accept the next quest. No conversation charges gold twice. #69 has the full
   list.
-- **Stand-in:** none. The fix comes with the engine upgrade round that brings
-  it, after 1.4.0, with no date yet.
+- **Stand-in:** none. The engine's changelog lists the fix under 1.4.0, which
+  was not on npm yet on 2026-12-25. It comes with the upgrade round that
+  brings it.
 - **Issue here:** #69.
 
 ### Capture scripts can't press a button in a panel
@@ -76,9 +77,25 @@ check each entry against the new version. Last checked on engine 1.3.0, on
 - **Problem:** the engine's `building` module has no containers. This is a
   missing feature, not a bug. The same in 1.3.0. Asked for in
   [flagstone-engine issue 6](https://github.com/djcrafter999/flagstone-engine/issues/6).
+  The engine's changelog lists containers under 1.4.0, not on npm yet on
+  2026-12-25.
 - **Stand-in:** the Storage Shed (`content/buildables/storage_shed.json`) can
   be built and blocks the way, but stores nothing.
 - **Issue here:** #43, which waits on flagstone-engine issue 6.
+
+### The interface is hard to read or use for some players
+
+- **Problem:** found in the comfort and readability check of 2026-12-25, in
+  the engine's own client:
+  - On a phone the page is shrunk until the text is tiny, in a narrow window
+    the chat covers the skill bar, and windows open only with a key (#81).
+  - Names, damage and boss move names are drawn under fog and darkness (#82).
+  - Players can't make text larger, and the "Safe zone" line is faint (#83).
+  - Hostile names, the health and mana bars and the build marker are told by
+    colour alone (#84).
+  - The build window shows item IDs instead of names (#85).
+- **Stand-in:** none.
+- **Issues here:** #81, #82, #83, #84 and #85.
 
 ## Fixed, with nothing left to remove
 
