@@ -8,5 +8,8 @@
       "id": "ground",
       "pass": "ground"
     }
-  ]
+  ],
+  "properties": {
+    "music": "cinderwatch:music_outer_waste"
+  }
 }

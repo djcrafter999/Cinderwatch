@@ -12,5 +12,8 @@
   "persistence": {
     "entities": true,
     "tiles": true
+  },
+  "properties": {
+    "music": "cinderwatch:music_frontier"
   }
 }

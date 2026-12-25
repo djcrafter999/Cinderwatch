@@ -12,6 +12,7 @@
   "properties": {
     "lighting": {
       "ambient": "#1d1720"
-    }
+    },
+    "music": "cinderwatch:music_ash_warren"
   }
 }

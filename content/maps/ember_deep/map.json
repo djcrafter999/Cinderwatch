@@ -13,6 +13,7 @@
     "lighting": {
       "ambient": "#150d10"
     },
-    "weather": "cinderwatch:ember_haze"
+    "weather": "cinderwatch:ember_haze",
+    "music": "cinderwatch:music_ember_deep"
   }
 }
