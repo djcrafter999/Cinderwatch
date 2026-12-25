@@ -48,7 +48,7 @@ export function checkTargets(r: Day): TargetResult[] {
  * One day's luck moves every target, so a night plays several days and judges
  * them together: each target must be met on at least this share of the days.
  * The nightly sim plays 32 days, so 19 must meet it. Measured:
- * healthy, the weakest target is met on 3 days of 4 (120 days); before PR 71,
+ * healthy, the weakest target is met on 3 days of 4 (160 days); before PR 71,
  * on fewer than half (64 days). With one day, that day must meet all four.
  */
 export const DAYS_MET = 19 / 32;
