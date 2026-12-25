@@ -29,11 +29,12 @@ check each entry against the new version. Last checked on engine 1.3.0, on
   | 2026-12-24 | 1.2.1 | 0 + 1 + 7 + 0 = 8 | 127 + 105 + 47 + 88 = 367 |
   | 2026-12-24 | 1.3.0 | 0 + 1 + 11 + 1 = 13 | 98 + 115 + 43 + 26 = 282 |
   | 2026-12-25, new bots of #71 | 1.3.0 | 3 + 10 + 58 + 2 = 73 | 21 + 82 + 201 + 62 = 366 |
+  | 2026-12-25, stores' doorway kept clear (#72) | 1.3.0 | 2 + 2 + 5 + 0 = 9 | 189 + 62 + 76 + 107 = 434 |
 
-  Without it, most are in the Ash-Warren (255 of 366), above all in the
-  tunnel to the brood den (x 36 to 40, y 6 to 12). With it, 63 of the 73 are
-  at the stores' doorway in the outpost, which is a mistake in the bots
-  (#72).
+  In the count of 366, most were in the Ash-Warren (255), above all in the
+  tunnel to the brood den (x 36 to 40, y 6 to 12). Of the 73, 63 were at the
+  stores' doorway in the outpost: a mistake in the bots, fixed in #72. None
+  of the 9 left are there.
 - **Remove it when** the count without it is about as low as with it.
 - **Issue here:** #62.
 

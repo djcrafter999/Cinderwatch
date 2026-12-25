@@ -536,7 +536,8 @@ export const KEEP_FOR_QUESTS = { rat_tail: 3, ember_shard: 3, cinder_heart: 1 };
 const row = (y: number, from: number, to: number): At[] => Array.from({ length: to - from + 1 }, (_, i) => ({ x: from + i, y }));
 /** Where players stand to talk: in range of the NPC, never in a doorway, where companions could shut them in. */
 export const WARDEN: readonly At[] = [...row(7, 13, 17), ...row(4, 13, 17), ...row(3, 13, 17), { x: 15, y: 6 }];
-export const TOBIN: readonly At[] = [...row(16, 22, 26), ...row(19, 22, 26), ...row(20, 22, 26)];
+/** Tobin fills the way in behind the stores' door (24,17), so everyone stands outside; 24,16 stays clear, it is the only way out of the doorway. */
+export const TOBIN: readonly At[] = [...row(16, 22, 23), ...row(16, 25, 26)];
 export const COOK: readonly At[] = [...row(16, 3, 5), { x: 7, y: 16 }, ...row(19, 4, 5), { x: 7, y: 19 }, ...row(20, 4, 7)];
 export const BEACON: readonly At[] = [...row(11, 13, 17), ...row(15, 13, 17), { x: 13, y: 13 }, { x: 17, y: 13 }];
 
