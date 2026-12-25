@@ -31,6 +31,17 @@ check each entry against the new version. Last checked on engine 1.3.0, on
 - **Remove it when** the count without it is about as low as with it.
 - **Issue here:** #62.
 
+### Mana that reaches 0 never comes back
+
+- **Problem:** a player who spends their mana to exactly 0 gets none back
+  until they die or level up: the `stats` module skips a resource at 0, and
+  its default mana does not opt out (`regenWhenEmpty`). Found on 1.3.0. In
+  the full sim, raiders spent about 96% of the day at 0 mana (seeds 2 and 8,
+  2026-12-25).
+- **Stand-in:** none, because it is a bug. The sim's targets are met with it;
+  measure them again over 32 seeds when it is fixed.
+- **Issue here:** #68.
+
 ### A double click in a conversation also answers the next question
 
 - **Problem:** a double click on an answer or on "Continue" also picks the

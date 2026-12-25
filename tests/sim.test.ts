@@ -1,6 +1,9 @@
+import type {} from '@flagstone-engine/combat/shared';
 import { scenario } from '@flagstone-engine/testkit';
 import { expect } from 'vitest';
+import { Sim } from '../sim/agent.ts';
 import { run } from '../sim/run.ts';
+import { game, idOf } from './balance.ts';
 
 /**
  * The full sim (`node sim/run.ts`) in short: every role does its job, the
@@ -40,3 +43,40 @@ scenario(
   },
   180_000,
 );
+
+scenario(
+  "new delvers finish the warden's first two quests: a companion's spare heart goes to whoever still needs one",
+  async () => {
+    const r = await run({ seed: 1, bots: 6, minutes: 25, only: ['new_delver'] });
+    expect(r.errors).toEqual([]);
+    // All six are paid for both: 25 and 60 gold.
+    expect(r.totals.goldBySource.quests).toBe(6 * (25 + 60));
+  },
+  180_000,
+);
+
+scenario('a player killed by another stays out of the outer waste for a while, longer each time', async (t) => {
+  const world = await t.startGame(game, { seed: 3 });
+  const sim = new Sim(world, Number.MAX_SAFE_INTEGER);
+  const [alice, bob] = await world.bots('alice', 'bob');
+  if (alice === undefined || bob === undefined) throw new Error('no bots');
+  const { modules } = world.server;
+  const killed = async () => {
+    await world.command('teleport alice 28 12 0 cinderwatch:outer_waste');
+    await world.command('teleport bob 29 12 0 cinderwatch:outer_waste');
+    await world.advance({ ms: 1100 });
+    modules.use('combat').damage(idOf(bob), idOf(alice), 1000);
+    await world.advance({ ms: 5000 });
+  };
+  expect(sim.wary(idOf(alice))).toBe(false);
+  await killed();
+  expect(sim.wary(idOf(alice))).toBe(true);
+  expect(sim.wary(idOf(bob))).toBe(false);
+  await world.advance({ seconds: 240 });
+  expect(sim.wary(idOf(alice))).toBe(false);
+  await killed();
+  await world.advance({ seconds: 240 });
+  expect(sim.wary(idOf(alice))).toBe(true);
+  await world.advance({ seconds: 240 });
+  expect(sim.wary(idOf(alice))).toBe(false);
+});

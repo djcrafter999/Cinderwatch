@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { EntityId } from '@flagstone-engine/schema';
 import type {} from '#emberfall';
 import type {} from '#nightwatch';
-import { Agent, type At, BEACON, ID, LINKS, near, WARDEN } from './agent.ts';
+import { Agent, type At, BEACON, ID, KEEP_FOR_QUESTS, LINKS, near, WARDEN } from './agent.ts';
 
 /**
  * The five kinds of player the sim plays. Each role is a loop that runs
@@ -142,6 +142,8 @@ export async function gatherer(agent: Agent, roster: Roster, risky: boolean, n: 
     ...spots('outer_waste', 'rubble').map((at) => ({ map: 'outer_waste', at, kind: 'rubble' })),
     ...spots('outer_waste', 'scrap_heap').map((at) => ({ map: 'outer_waste', at, kind: 'scrap_heap' })),
   ];
+  /** Rats fought since the last spot that still stood. */
+  let rats = 0;
   const next = { day: round(day, n * 5), below: round(below, n * 2), waste: round(waste, n * 3) };
   while (!agent.sim.over) {
     await agent.wait(100);
@@ -149,15 +151,23 @@ export async function gatherer(agent: Agent, roster: Roster, risky: boolean, n: 
     if (carried(agent) >= 14 || (agent.health() < 0.5 && carried(agent) > 0)) {
       if (!(await sellToBuilder(agent, roster)))
         await agent.shop({}, [{ item: 'potion', upTo: 2, spendAtMost: 16 }]);
+      if (agent.map === 'outpost') await agent.outfit();
       continue;
     }
     if (agent.health() < 0.5) await agent.flee();
     // The dark brings Shades out above ground: a careful gatherer goes below.
     const dark = watch.isNight() || watch.isStorm();
-    if (risky && !dark && (await chaseEmber(agent))) continue;
-    const pick = (risky && !dark ? next.waste : dark ? next.below : next.day).next().value as { map: string; at: At; kind: string };
+    const bold = risky && !dark && !agent.wary;
+    if (bold && (await chaseEmber(agent))) continue;
+    const pick = (bold ? next.waste : dark ? next.below : next.day).next().value as { map: string; at: At; kind: string };
     agent.doing = `gathering ${pick.kind} (${pick.map})`;
-    await gatherOne(agent, pick.map, pick.at, pick.kind);
+    if (await gatherOne(agent, pick.map, pick.at, pick.kind)) rats = 0;
+    else if (rats < 2 && agent.map === 'ash_warren' && agent.health() >= 0.6) {
+      // Six heaps are not enough for everyone the dark sends below: an ash rat or two, while they come back.
+      rats++;
+      const rat = agent.find(['ash_rat'], 8);
+      if (rat !== undefined && (await agent.fight(rat, 30_000)) === 'won') await agent.loot(3);
+    }
     await agent.wait(300);
   }
 }
@@ -289,9 +299,12 @@ export async function trader(agent: Agent, roster: Roster, n: number): Promise<v
     await offerBlueprints(agent, roster);
     if (!agent.wellFed) await agent.eat('supper', 24);
     // Sword, coat and level 4: strong enough to try for an ember.
-    if (agent.level() >= 4) await chaseEmber(agent);
+    if (agent.level() >= 4 && !agent.wary) await chaseEmber(agent);
   }
 }
+
+/** How long a party's leader waits for a straggler before walking on a little. */
+const PATIENCE_MS = 20_000;
 
 /** A party: the leader picks what to fight; the others follow and fight it too. */
 export class Party {
@@ -312,8 +325,23 @@ export class Party {
     };
     // It never waits next to a way in, where it would stand on the tile the others arrive on.
     this.leader.pace = () =>
-      Object.values(LINKS[this.leader.map] ?? {}).some((p) => near(p, this.leader.at, 3)) ||
-      (this.followers.every((f) => f.dead || (f.map === this.leader.map && near(f.at, this.leader.at, 3))) && this.rested);
+      Object.values(LINKS[this.leader.map] ?? {}).some((p) => near(p, this.leader.at, 3)) || (this.together() && this.rested);
+  }
+  /** Since when the leader has been waiting for a straggler. */
+  private waiting: number | undefined;
+  /**
+   * The others are close, or the leader has waited long enough and walks on for a
+   * while. Two parties that meet in a tunnel one tile wide, each waiting for
+   * somebody behind the other, would otherwise stand there for good.
+   */
+  private together(): boolean {
+    const { sim } = this.leader;
+    if (this.followers.every((f) => f.dead || (f.map === this.leader.map && near(f.at, this.leader.at, 3)))) this.waiting = undefined;
+    else this.waiting ??= sim.world.tick;
+    if (this.waiting === undefined) return true;
+    const waited = sim.world.tick - this.waiting;
+    if (waited > sim.ticks(PATIENCE_MS + 10_000)) this.waiting = undefined;
+    return waited > sim.ticks(PATIENCE_MS);
   }
   /** Everyone alive has their breath back (see `restTo`). */
   get rested(): boolean {
@@ -371,14 +399,11 @@ export async function follow(agent: Agent, party: Party, dodge: boolean): Promis
       await agent.travel(leader.map, leader.at.x, leader.at.y, 10_000, 2);
     } else {
       agent.doing = `with ${leader.name}`;
-      if (agent.count('rat_tail') + agent.count('ember_shard') > 0 && leader.doing === 'shopping') await agent.shop(KEEP_FOR_QUESTS, [{ item: 'potion', upTo: 3 }]);
+      if (leader.doing === 'shopping' && agent.salvage(KEEP_FOR_QUESTS) > 0) await agent.shop(KEEP_FOR_QUESTS, [{ item: 'potion', upTo: 3 }]);
       await agent.wait(1000);
     }
   }
 }
-
-/** Quest items a new delver keeps instead of selling. */
-const KEEP_FOR_QUESTS = { rat_tail: 3, ember_shard: 3, cinder_heart: 1 };
 
 /** The leader of a party fights one enemy with the others. */
 async function lead(party: Party, target: number, dodge = false): Promise<'won' | 'lost' | 'fled' | 'gone'> {
@@ -445,10 +470,11 @@ export async function newDelvers(party: Party): Promise<void> {
       await partyHunt(party, 'ash_warren', [{ x: 18, y: 6 }, { x: 18, y: 25 }, { x: 19, y: 14 }], ['ash_rat'], () => all((m) => m.count('rat_tail') >= 3), 6);
       if (all((m) => m.count('rat_tail') >= 3)) await atWarden();
       else await sharePotions(party);
-    } else if (party.members.some((m) => state(m, 'feed_the_beacon') === 'none')) await atWarden();
+    } else if (party.members.some((m) => ['none', 'ready'].includes(state(m, 'feed_the_beacon')))) await atWarden();
     else if (party.members.some((m) => state(m, 'feed_the_beacon') === 'active')) {
-      if (!all((m) => m.count('ember_shard') >= 3))
-        await partyHunt(party, 'ash_warren', [{ x: 33, y: 17 }, { x: 36, y: 14 }], ['cinder_rat'], () => all((m) => m.count('ember_shard') >= 3), 5);
+      const shards = () => all((m) => state(m, 'feed_the_beacon') !== 'active' || m.count('ember_shard') >= 3);
+      if (!shards()) await partyHunt(party, 'ash_warren', [{ x: 33, y: 17 }, { x: 36, y: 14 }], ['cinder_rat'], shards, 5);
+      else if (await shareHeart(party, (m) => state(m, 'feed_the_beacon') === 'active')) continue;
       else {
         // The Broodmother, once per heart that is still missing.
         leader.doing = 'leading the party to the Broodmother';
@@ -457,13 +483,24 @@ export async function newDelvers(party: Party): Promise<void> {
         if (brood === undefined) await leader.wait(10_000);
         else if ((await lead(party, brood)) !== 'won') await regroup(party);
       }
-      if (party.members.some((m) => m.count('cinder_heart') > 0 && m.count('ember_shard') >= 3)) await atWarden();
     } else {
       // Done with the warden's errands: salvage from the deeper Warren.
       await partyHunt(party, 'sunken_works', [{ x: 21, y: 9 }, { x: 15, y: 27 }, { x: 26, y: 23 }], ['soot_crawler', 'works_husk'], () => false, 5);
+      await regroup(party);
     }
     if (leader.health() < 0.4 || leader.count('potion') === 0) await regroup(party);
   }
+}
+
+/** Whoever holds a cinder heart too many hands it to a companion whose quest (`needs`) still wants one. */
+async function shareHeart(party: Party, needs: (m: Agent) => boolean): Promise<boolean> {
+  const to = party.members.find((m) => !m.dead && needs(m) && m.count('cinder_heart') === 0);
+  const from = party.members.find((m) => !m.dead && m !== to && m.map === to?.map && m.count('cinder_heart') > (needs(m) ? 1 : 0));
+  if (to === undefined || from === undefined) return false;
+  party.hold = true;
+  const done = await tradeWith(from, to, { cinder_heart: 1 }, 0);
+  party.hold = false;
+  return done;
 }
 
 /** Everyone home to sell, buy potions and heal. */
@@ -471,6 +508,10 @@ async function regroup(party: Party): Promise<void> {
   const leader = party.leader;
   leader.doing = 'shopping';
   await leader.shop(KEEP_FOR_QUESTS, [{ item: 'potion', upTo: 3 }]);
+  // Better gear for whoever has saved up for it, before supper takes the gold.
+  party.hold = true;
+  await Promise.all(party.members.map((m) => (m.map === 'outpost' && !m.dead ? m.outfit() : undefined)));
+  party.hold = false;
   await Promise.all(party.members.map((m) => (m.map !== 'outpost' || m.wellFed ? false : m.eat('supper', 24))));
   await leader.rest();
   await party.gather(30_000);
@@ -580,7 +621,7 @@ async function descend(party: Party, map: string, at: At): Promise<boolean> {
     return party.broken || (below && leader.map === 'outpost');
   };
   const spare = (): Agent | undefined => {
-    if (leader.count('potion') > 1 || leader.attacker() !== undefined) return undefined;
+    if (leader.count('potion') > 3 || leader.attacker() !== undefined) return undefined;
     const most = [...party.followers].sort((a, b) => b.count('potion') - a.count('potion'))[0];
     return most !== undefined && most.count('potion') > 3 && most.map === leader.map && near(most.at, leader.at, 4) ? most : undefined;
   };
@@ -603,6 +644,9 @@ async function descend(party: Party, map: string, at: At): Promise<boolean> {
 async function restock(party: Party, roster: Roster): Promise<void> {
   await Promise.all(party.members.map((m) => m.shop({}, [{ item: 'potion', upTo: 8 }])));
   for (const m of party.members) await offerBlueprints(m, roster);
+  // One of them learns Venom Strike: poison is shared, so a second poisoner adds little.
+  if (!party.members.some((m) => m.skills.includes('venom_strike')))
+    await [...party.members].filter((m) => !m.dead && m.gold() >= 180).sort((x, y) => y.gold() - x.gold())[0]?.outfit();
   // Supper for whoever has the potions already and the gold left.
   await Promise.all(
     party.members.map(async (m) => {
@@ -621,6 +665,7 @@ export async function raider(agent: Agent, roster: Roster, n: number): Promise<v
   const pvp = agent.sim.server.modules.use('pvp');
   const heaps = spots('outer_waste', 'scrap_heap');
   const next = round(heaps, n * 3);
+  const quiet = round(spots('sunken_works', 'scrap_heap'), n * 2);
   /** Somebody near who looks beatable. */
   const findPrey = (): Agent | undefined => {
     if (agent.map !== 'outer_waste') return undefined;
@@ -653,6 +698,12 @@ export async function raider(agent: Agent, roster: Roster, n: number): Promise<v
         if (end === 'fled' || end === 'lost') await agent.flee();
         continue;
       }
+    }
+    // Robbed: scrap from below, until whoever did it has moved on.
+    if (agent.wary) {
+      agent.doing = 'breaking scrap in the Sunken Works';
+      await gatherOne(agent, 'sunken_works', quiet.next().value as At, 'scrap_heap');
+      continue;
     }
     // On the way to an ember or a heap a raider keeps looking round, and stops for prey.
     agent.turnBack = () => agent.health() >= 0.5 && findPrey() !== undefined;
