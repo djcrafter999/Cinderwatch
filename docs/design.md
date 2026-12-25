@@ -386,10 +386,10 @@ economy log to `data/sim/economy.json` and `economy.md`. `--seed`,
 
 | Role | Bots | Starts as | Plays |
 |------|------|-----------|-------|
-| Gatherer | 4 | New | Timber and stone by day, stone in the Warren by night; sells to builders who asked, the rest to Tobin |
-| Risky gatherer | 2 | Level 2, short sword | The same in the outer waste, by day; goes for embers |
-| New delvers | 2 parties of 3 | New | The warden's quests: tails, then shards and the Broodmother, then the Sunken Works |
-| Veterans | 1 party of 4 | Level 5, Emberbrand, scrap coat, 8 potions, first two quests done | The First Ember, then the Old Stoker again and again |
+| Gatherer | 4 | New | Timber and stone by day, stone in the Warren by night, and an ash rat or two while the rubble comes back; sells to builders who asked, the rest to Tobin; buys a short sword and a scrap coat |
+| Risky gatherer | 2 | Level 2, short sword | The same in the outer waste, by day; goes for embers; gathers with the others for a while after another player killed it |
+| New delvers | 2 parties of 3 | New | The warden's quests: tails, then shards and the Broodmother, a heart each, then the Sunken Works, five minutes at a time; buy a short sword, a scrap coat and the Venom Primer |
+| Veterans | 1 party of 4 | Level 5, Emberbrand, scrap coat, 8 potions, first two quests done | The First Ember, then the Old Stoker again and again; one of them learns Venom Strike |
 | Trader | 4 | Level 3, short sword, scrap coat | Salvage in the Warren and the Sunken Works for Tobin; potions, a primer; feeds the beacon below a third; sells blueprints to builders; from level 4 goes for embers |
 | Builder | 3 | Level 2, short sword, 150 gold | A plot on the frontier built from a plan; buys materials from other players (3 gold for timber or stone, 8 for scrap), gathers the rest |
 | Raider | 3 | Level 4, short sword, scrap coat, Venom Strike, Frost Nova | Scrap and embers in the outer waste; attacks weaker players it meets on the way; freezes whoever turns to run |
@@ -397,7 +397,11 @@ economy log to `data/sim/economy.json` and `economy.md`. `--seed`,
 Players who have played before start with what they would have saved; the
 log counts only what happens during the day. Parties keep together: the
 leader waits for the others, they fight what the leader fights, and nobody
-leaves until nearly dead. Players who meet in a narrow place step aside.
+leaves until nearly dead. Players who meet in a narrow place step aside, and a leader who has waited 20 seconds
+for somebody walks on a little, so two parties cannot shut each other in.
+Whoever is killed by another player stays out of the outer waste for 4 minutes,
+8 after the second time, and so on; a raider breaks scrap in the Sunken Works
+meanwhile.
 Veterans also play as a group that knows the way: they drink at a third of
 their health and not at the last moment, wait for each other's breath, hand
 the leader potions (who leads takes most of the blows), gather on the ledge

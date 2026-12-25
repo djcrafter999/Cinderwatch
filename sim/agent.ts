@@ -3,6 +3,7 @@ import { OpenDialogue } from '@flagstone-engine/dialogue/shared';
 import { Bag } from '@flagstone-engine/inventory/shared';
 import type {} from '@flagstone-engine/npc/shared';
 import type {} from '@flagstone-engine/parties/shared';
+import { PlayerKilled } from '@flagstone-engine/pvp/shared';
 import type { EntityId } from '@flagstone-engine/schema';
 import type {} from '@flagstone-engine/shops/shared';
 import type {} from '@flagstone-engine/skills/shared';
@@ -62,11 +63,19 @@ const dist = (a: At, b: At): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.
 export class Sim {
   /** Builders who want materials, with what they still need (the trade channel, as players would shout it). */
   readonly wanted = new Map<string, Map<string, number>>();
+  /** Players killed by another: when it last happened and how often, by entity. */
+  private readonly robbed = new Map<number, { at: number; times: number }>();
   readonly world: World;
   readonly endTick: number;
   constructor(world: World, endTick: number) {
     this.world = world;
     this.endTick = endTick;
+    world.server.world.onEvent(PlayerKilled, (_i, e) => this.robbed.set(e.victim, { at: world.tick, times: (this.robbed.get(e.victim)?.times ?? 0) + 1 }));
+  }
+  /** True for a while after another player killed this one, longer each time. */
+  wary(id: EntityId): boolean {
+    const last = this.robbed.get(id);
+    return last !== undefined && this.world.tick - last.at < last.times * this.ticks(WARY_MS);
   }
   get over(): boolean {
     return this.world.tick >= this.endTick;
@@ -78,6 +87,9 @@ export class Sim {
     return this.world.server.world.ticksFor(ms);
   }
 }
+
+/** How long a player who was killed by another stays out of the outer waste; twice as long the second time, and so on. */
+const WARY_MS = 4 * 60_000;
 
 export type FightEnd = 'won' | 'lost' | 'fled' | 'gone';
 
@@ -113,6 +125,10 @@ export class Agent {
   private get mods() {
     return this.sim.server.modules;
   }
+  /** Killed by another player not long ago: stays out of the outer waste until it has cooled off. */
+  get wary(): boolean {
+    return this.sim.wary(this.id);
+  }
   get dead(): boolean {
     return this.mods.use('combat').isDead(this.id);
   }
@@ -128,6 +144,12 @@ export class Agent {
   }
   count(item: string): number {
     return this.mods.use('inventory').count(this.id, ID(item));
+  }
+  /** How much Tobin would buy of what this player carries, apart from what `keep` names, up to its count. */
+  salvage(keep: Record<string, number> = {}): number {
+    const inventory = this.mods.use('inventory');
+    const all = this.bag().reduce((n, s) => n + (s !== null && (inventory.item(s.item)?.tags.includes('salvage') ?? false) ? s.count : 0), 0);
+    return all - Object.entries(keep).reduce((n, [item, max]) => n + Math.min(max, this.count(item)), 0);
   }
   bag(): ({ item: string; count: number } | null)[] {
     return this.bot.self().get(Bag)?.slots ?? [];
@@ -326,13 +348,11 @@ export class Agent {
     return this.mods.use('combat').canAttack(this.id, entity as EntityId) && !GATHERABLE.has(kind);
   }
 
-  /** Something attacking this player (or `who`, a companion) now. */
+  /** The nearest thing attacking this player (or `who`, a companion) now: one further off may stand behind it, out of reach. */
   attacker(who?: number): number | undefined {
     const combat = this.mods.use('combat');
     const me = who ?? this.id;
-    return this.bot
-      .entities()
-      .find((e) => e.id !== me && combat.target(e.id as EntityId) === me && !combat.isDead(e.id as EntityId) && near(this.at, e, 6))?.id;
+    return this.nearest((e) => e.id !== me && combat.target(e.id as EntityId) === me && !combat.isDead(e.id as EntityId), 6)?.id;
   }
 
   nearest(test: (e: ReturnType<Bot['entities']>[number]) => boolean, range = 99): ReturnType<Bot['entities']>[number] | undefined {
@@ -482,12 +502,36 @@ export class Agent {
     return (await this.bot.intent('inventory:move', { from: { bag: slot }, to: { equip: def.slot } })).ok;
   }
 
+  /**
+   * Better gear for a player who has the gold for it, with a potion's worth
+   * kept back: a short sword, a scrap coat, then the Venom Primer (which a
+   * gatherer has no use for).
+   */
+  async outfit(): Promise<void> {
+    const worn = this.mods.use('inventory').equipped(this.id);
+    const gear = [
+      { item: 'short_sword', price: 20, has: worn.main_hand !== undefined },
+      { item: 'scrap_coat', price: 45, has: worn.chest !== undefined },
+    ];
+    for (const { item, price, has } of gear) {
+      if (has) continue;
+      if (this.count(item) === 0 && this.gold() >= price + 12) await this.shop(KEEP_FOR_QUESTS, [{ item, upTo: 1 }]);
+      await this.wear(item);
+    }
+    if (this.role.endsWith('gatherer') || this.skills.includes('venom_strike')) return;
+    if (this.gold() >= 132) await this.shop(KEEP_FOR_QUESTS, [{ item: 'venom_primer', upTo: 1 }]);
+    if (this.count('venom_primer') > 0 && (await this.read('venom_primer'))) this.skills.unshift('venom_strike');
+  }
+
   /** Reads a primer from the bag. */
   async read(primer: string): Promise<boolean> {
     const slot = this.bag().findIndex((s) => s?.item === ID(primer));
     return slot >= 0 && (await this.bot.intent('inventory:use', { bag: slot })).ok;
   }
 }
+
+/** Quest items a new delver keeps instead of selling. */
+export const KEEP_FOR_QUESTS = { rat_tail: 3, ember_shard: 3, cinder_heart: 1 };
 
 const row = (y: number, from: number, to: number): At[] => Array.from({ length: to - from + 1 }, (_, i) => ({ x: from + i, y }));
 /** Where players stand to talk: in range of the NPC, never in a doorway, where companions could shut them in. */
