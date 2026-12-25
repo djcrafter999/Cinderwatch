@@ -71,6 +71,8 @@ scenario('players feed the beacon by talking to it, and it takes no more than it
   expect(inventory.count(id, SHARD)).toBe(5);
   expect(watch.fuel()).toBeCloseTo(0.05, 2);
   await world.advance({ ticks: 1 });
+  expect(JSON.stringify(alice.heard())).toContain('The beacon flares up. It is 5% full.');
+  await world.advance({ ticks: 1 });
   expect(alice.self().get(OpenDialogue)?.text).toContain('The beacon is low');
   expect(await alice.intent('dialogue:choose', { choice: 2 })).toEqual({ ok: true }); // the heart
   expect(inventory.count(id, HEART)).toBe(0);

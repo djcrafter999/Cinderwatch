@@ -92,6 +92,7 @@ the walls. Feeding it drives them out again.
   while somebody is online. A new world starts at 60%.
 - Players feed it by talking to it: an ember shard gives 5%, a cinder heart
   40%. Finishing Feed the Beacon burns what the warden was given (55%).
+  Chat tells whoever feeds it how full it is.
 - Chat warns everyone when it falls below 34%.
 
 ## Dying

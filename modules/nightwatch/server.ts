@@ -95,7 +95,10 @@ export const nightwatch = defineServer(nightwatchModule, (ctx): NightwatchApi =>
     const each = fuelOf(item);
     // Never burns more than it has room for.
     const n = each === 0 ? 0 : Math.min(count, Math.ceil((1 - fuel) / each));
-    if (n > 0 && inventory.take(player, item, n)) addFuel(n * each);
+    if (n === 0 || !inventory.take(player, item, n)) return;
+    addFuel(n * each);
+    // What the sound says, for whoever has it off.
+    if (ctx.has('chat')) ctx.use('chat').system(`The beacon flares up. It is ${Math.round(fuel * 100)}% full.`, [player]);
   });
   ctx.command({
     name: 'nightwatch:fuel',
