@@ -1,6 +1,7 @@
-# The full sim (docs/design.md, "The full sim"): 26 bots through a game day and
-# night. Nightly and on demand, so pull requests do not wait on it. It fails
-# when the economy misses a target (sim/targets.ts); the log is the artifact.
+# The nightly sim (docs/design.md, "The full sim"): 26 bots play 24 game days,
+# each with its own seed, and the days are judged together. Nightly and on
+# demand, so pull requests do not wait on it. It fails when a target
+# (sim/targets.ts) is met on too few of the days; the logs are the artifact.
 name: Sim
 
 on:
@@ -9,11 +10,15 @@ on:
   workflow_dispatch:
     inputs:
       seed:
-        description: Seed (the nightly run uses the day of the year)
+        description: Seed of the first day (each night has 24 new ones)
         required: false
         default: ''
+      days:
+        description: Days to play (1 judges one day alone)
+        required: false
+        default: '24'
       minutes:
-        description: Real minutes to play (40 is one game day)
+        description: Real minutes per day (40 is one game day)
         required: false
         default: '40'
 
@@ -28,14 +33,15 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: Play a day
+      - name: Play the days
         env:
           SEED: ${{ inputs.seed }}
+          DAYS: ${{ inputs.days || '24' }}
           MINUTES: ${{ inputs.minutes || '40' }}
-        run: node sim/run.ts --seed "${SEED:-$(date +%-j)}" --minutes "$MINUTES" --out data/sim --quiet --check
-      - name: Economy log in the summary
+        run: node sim/nightly.ts --seed "${SEED:-$(( $(date +%s) / 86400 * 24 ))}" --days "$DAYS" --minutes "$MINUTES" --out data/sim --check
+      - name: Verdict in the summary
         if: always()
-        run: cat data/sim/economy.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: cat data/sim/nightly.md >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v7
         if: always()
         with:
