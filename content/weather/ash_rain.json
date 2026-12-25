@@ -10,5 +10,6 @@
     "size": 0.12
   },
   "fog": { "color": "#6e5d55", "alpha": 0.35, "drift": 0.8 },
-  "ambient": "#9c857a"
+  "ambient": "#9c857a",
+  "sound": "cinderwatch:ash_rain"
 }

@@ -4,7 +4,8 @@ What the dark means in Cinderwatch: when it is night, when a storm is over the
 surface, the lantern every player carries, the beacon and its
 fuel, and the creatures that come out. Needs the lighting (the clock and
 the light), weather, npc, inventory and dialogue modules. With
-the chat module, everyone is told when the dark comes and goes.
+the chat module, everyone is told when the dark comes and goes; with the audio
+module they hear it too, and the beacon crackles for whoever is near it.
 
 ```ts
 import { nightwatch } from '#nightwatch';
@@ -29,6 +30,9 @@ modules: [[lighting, { dayLengthMs: 40 * 60_000 }], [weather, {}], [nightwatch, 
 | `beacon.radius` | `[5, 14]` | Tiles it lights when empty and when full. |
 | `beacon.color` | `#ffb060` | Colour of its light. |
 | `beacon.fuel` | ember shard 0.05, cinder heart 0.4 | What it burns, and how much of a full beacon each gives. |
+| `sounds.nightfall`, `sounds.stalkers`, `sounds.lightBack`, `sounds.beaconLow` | `cinderwatch:nightfall`, ... | Everyone hears these, on every map, with the chat line of the same moment. |
+| `sounds.beaconFed`, `sounds.beaconFire` | `cinderwatch:beacon_fed`, `cinderwatch:beacon_fire` | Heard near the beacon: fuel going on, and the fire itself. |
+| `sounds.beaconFireMs` | 4400 | Time from one clip of the fire to the next; the clips last 5 s, so they overlap. |
 
 The fuel is saved, so a restart keeps it.
 

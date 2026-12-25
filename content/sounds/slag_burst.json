@@ -1,0 +1,13 @@
+{
+  "file": "slag_burst.ogg",
+  "range": 20,
+  "on": [
+    {
+      "event": "skills:used",
+      "at": ".",
+      "when": {
+        "skill": "cinderwatch:slag_throw"
+      }
+    }
+  ]
+}

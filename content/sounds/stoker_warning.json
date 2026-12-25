@@ -1,0 +1,20 @@
+{
+  "file": "stoker_warning.ogg",
+  "range": 20,
+  "on": [
+    {
+      "event": "bossfight:warned",
+      "at": "caster",
+      "when": {
+        "skill": "cinderwatch:rake_the_coals"
+      }
+    },
+    {
+      "event": "bossfight:warned",
+      "at": "caster",
+      "when": {
+        "skill": "cinderwatch:slag_throw"
+      }
+    }
+  ]
+}

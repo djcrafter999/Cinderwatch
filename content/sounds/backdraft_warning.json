@@ -1,0 +1,13 @@
+{
+  "file": "backdraft_warning.ogg",
+  "positional": false,
+  "on": [
+    {
+      "event": "bossfight:warned",
+      "at": "caster",
+      "when": {
+        "skill": "cinderwatch:backdraft"
+      }
+    }
+  ]
+}

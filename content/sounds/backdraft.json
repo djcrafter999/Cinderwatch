@@ -1,0 +1,13 @@
+{
+  "file": "backdraft.ogg",
+  "positional": false,
+  "on": [
+    {
+      "event": "skills:used",
+      "at": "caster",
+      "when": {
+        "skill": "cinderwatch:backdraft"
+      }
+    }
+  ]
+}
